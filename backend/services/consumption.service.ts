@@ -11,13 +11,16 @@ import { runInTransaction } from '../utils/transaction';
 import { nextTransactionCode } from './counter.service';
 import { writeAuditLog } from './audit.service';
 import { resolveConsumer, type ConsumerType } from './customer.service';
+import { resolveOrderServing, type ServingSize } from './serving.util';
 import type { CurrentAdmin } from '../middleware/auth';
 
 export interface RecordConsumptionInput {
   consumerType: ConsumerType;
   consumerId: string;
   itemId: string;
-  /** HALF or FULL; omitted by old clients and treated as FULL. */
+  /** Stable id of the chosen serving option. Preferred over `servingSize`. */
+  servingKey?: string;
+  /** Legacy HALF/FULL selector; omitted by new clients. */
   servingSize?: ServingSize;
   quantity: number;
   notes?: string;
@@ -25,7 +28,7 @@ export interface RecordConsumptionInput {
   businessDate?: string;
 }
 
-export type ServingSize = 'HALF' | 'FULL';
+export type { ServingSize };
 
 export interface ConsumerResolution {
   khataId: string;
@@ -37,22 +40,17 @@ export interface ConsumerResolution {
 }
 
 /**
- * Resolves the TRUSTED unit price for a serving size from the item's own
- * configuration. The client never submits a price — it only names the serving
- * size, and a HALF request against a FULL_ONLY item is rejected outright.
+ * Legacy half/full resolver, kept for backward compatibility. Delegates to the
+ * flexible resolver so there is a single pricing path: a HALF request against
+ * an item that does not offer it is rejected outright, and the price always
+ * comes from the item's configuration — never the client.
  */
 export function resolveServing(
   item: { name: string; servingMode?: string | null; sellingPricePaisa: number; halfPlatePricePaisa?: number | null },
   requested: ServingSize
 ): { servingSize: ServingSize; unitPricePaisa: number } {
-  const servingMode = item.servingMode ?? 'FULL_ONLY';
-  if (requested === 'HALF') {
-    if (servingMode !== 'HALF_AND_FULL' || item.halfPlatePricePaisa == null) {
-      throw ApiError.conflict('SERVING_SIZE_NOT_AVAILABLE', `"${item.name}" is not available as a half plate.`);
-    }
-    return { servingSize: 'HALF', unitPricePaisa: item.halfPlatePricePaisa };
-  }
-  return { servingSize: 'FULL', unitPricePaisa: item.sellingPricePaisa };
+  const resolved = resolveOrderServing(item, { servingSize: requested });
+  return { servingSize: resolved.servingSize, unitPricePaisa: resolved.unitPricePaisa };
 }
 
 function assertActiveKhata(consumer: ConsumerResolution) {
@@ -104,9 +102,14 @@ export async function recordConsumption(input: RecordConsumptionInput, admin: Cu
   }
 
   const transactionCode = await nextTransactionCode();
-  // Server-side price. `input.servingSize` only selects WHICH configured price
-  // applies; no client-supplied amount is ever trusted (PLAN §6).
-  const { servingSize, unitPricePaisa } = resolveServing(item, input.servingSize ?? 'FULL');
+  // Server-side price. The client only names WHICH configured serving it wants
+  // (`servingKey`, or a legacy HALF/FULL `servingSize`); no client-supplied
+  // amount is ever trusted (PLAN §6).
+  const resolved = resolveOrderServing(item, {
+    servingKey: input.servingKey,
+    servingSize: input.servingSize,
+  });
+  const { servingKey, servingLabel, servingUnit, servingSize, unitPricePaisa } = resolved;
   const totalPaisa = multiplyPaisa(unitPricePaisa, input.quantity);
 
   // Hoisted out of the transaction callback so the response can return the
@@ -127,6 +130,9 @@ export async function recordConsumption(input: RecordConsumptionInput, admin: Cu
           consumerContextSnapshot: consumer.context,
           itemId: item._id,
           itemNameSnapshot: item.name,
+          servingKey,
+          servingLabel,
+          servingUnit,
           servingSize,
           unitPricePaisa,
           unitCostPaisa: item.costPricePaisa ?? null,
@@ -149,7 +155,7 @@ export async function recordConsumption(input: RecordConsumptionInput, admin: Cu
         payerStaffId: consumer.payerStaffId ?? null,
         businessDate,
         itemId: item._id,
-        servingSize,
+        servingKey,
         unitPricePaisa,
       },
       {
@@ -161,6 +167,9 @@ export async function recordConsumption(input: RecordConsumptionInput, admin: Cu
           consumerNameSnapshot: consumer.consumerName,
           consumerContextSnapshot: consumer.context,
           itemNameSnapshot: item.name,
+          servingLabel,
+          servingUnit,
+          servingSize,
           unitCostPaisa: item.costPricePaisa ?? null,
         },
         $set: { updatedAt: new Date() },
@@ -183,7 +192,8 @@ export async function recordConsumption(input: RecordConsumptionInput, admin: Cu
         consumerId: input.consumerId,
         consumerName: consumer.consumerName,
         item: item.name,
-        servingSize,
+        servingKey,
+        servingLabel,
         quantity: input.quantity,
         totalPaisa,
       },
@@ -202,6 +212,9 @@ export async function recordConsumption(input: RecordConsumptionInput, admin: Cu
     consumerName: consumer.consumerName,
     context: consumer.context,
     itemName: item.name,
+    servingKey,
+    servingLabel,
+    servingUnit,
     servingSize,
     quantity: input.quantity,
     totalPaisa,
@@ -262,6 +275,9 @@ export async function voidConsumption(transactionId: string, reason: string, adm
           consumerContextSnapshot: tx.consumerContextSnapshot,
           itemId: tx.itemId,
           itemNameSnapshot: tx.itemNameSnapshot,
+          servingKey: tx.servingKey ?? 'FULL',
+          servingLabel: tx.servingLabel ?? '',
+          servingUnit: tx.servingUnit ?? '',
           servingSize: tx.servingSize ?? 'FULL',
           unitPricePaisa: tx.unitPricePaisa,
           unitCostPaisa: tx.unitCostPaisa,
@@ -294,7 +310,7 @@ export async function voidConsumption(transactionId: string, reason: string, adm
         payerStaffId: tx.payerStaffId ?? null,
         businessDate: tx.businessDate,
         itemId: tx.itemId,
-        servingSize: tx.servingSize ?? 'FULL',
+        servingKey: tx.servingKey ?? 'FULL',
         unitPricePaisa: tx.unitPricePaisa,
       },
       {
@@ -368,6 +384,9 @@ export interface DailyRow {
   consumerContext: string;
   itemId: string;
   itemName: string;
+  servingKey: string;
+  servingLabel: string;
+  servingUnit: string;
   servingSize: ServingSize;
   unitPricePaisa: number;
   quantity: number;
@@ -389,22 +408,32 @@ export async function getDailyConsumption(params: { date?: string; khataId?: str
   if (params.bossId) filter.bossId = params.bossId;
 
   const rows = await DailyConsumption.find(filter).sort({ consumerNameSnapshot: 1, itemNameSnapshot: 1 }).lean();
-  return rows.map<DailyRow>((r) => ({
-    _id: String(r._id),
-    khataId: String(r.khataId),
-    bossId: r.bossId ? String(r.bossId) : null,
-    payerStaffId: r.payerStaffId ? String(r.payerStaffId) : null,
-    consumerType: r.consumerType,
-    consumerId: String(r.consumerId),
-    consumerName: r.consumerNameSnapshot,
-    consumerContext: r.consumerContextSnapshot,
-    itemId: String(r.itemId),
-    itemName: r.itemNameSnapshot,
-    servingSize: (r.servingSize ?? 'FULL') as ServingSize,
-    unitPricePaisa: r.unitPricePaisa,
-    quantity: r.quantity,
-    totalPaisa: r.totalPaisa,
-  }));
+  return rows.map<DailyRow>((r) => {
+    // Legacy rows written before flexible servings carry only servingSize.
+    const legacySize = (r.servingSize ?? 'FULL') as ServingSize;
+    const servingKey = r.servingKey ?? legacySize;
+    const servingSize: ServingSize = servingKey === 'HALF' ? 'HALF' : legacySize;
+    const servingLabel = r.servingLabel || (servingSize === 'HALF' ? 'Half Plate' : 'Full Plate');
+    return {
+      _id: String(r._id),
+      khataId: String(r.khataId),
+      bossId: r.bossId ? String(r.bossId) : null,
+      payerStaffId: r.payerStaffId ? String(r.payerStaffId) : null,
+      consumerType: r.consumerType,
+      consumerId: String(r.consumerId),
+      consumerName: r.consumerNameSnapshot,
+      consumerContext: r.consumerContextSnapshot,
+      itemId: String(r.itemId),
+      itemName: r.itemNameSnapshot,
+      servingKey,
+      servingLabel,
+      servingUnit: r.servingUnit || 'plate',
+      servingSize,
+      unitPricePaisa: r.unitPricePaisa,
+      quantity: r.quantity,
+      totalPaisa: r.totalPaisa,
+    };
+  });
 }
 
 export async function sumSalesInRange(from: string, to: string) {

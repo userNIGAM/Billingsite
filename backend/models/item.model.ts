@@ -1,19 +1,37 @@
 import mongoose, { Schema, InferSchemaType } from 'mongoose';
 
 /**
- * Serving configuration. Item.sellingPricePaisa is always the FULL-plate
- * price (the field's original meaning), so items created before this feature
- * existed keep working as FULL_ONLY. HALF_AND_FULL additionally exposes
- * `halfPlatePricePaisa`, which is required whenever it is selected.
+ * Serving configuration.
+ *
+ * `servings` is the source of truth: an ordered list of the sizes an item is
+ * offered in, each with its own label ("Full Plate", "500 ml", "1 Cup"), unit
+ * ("plate", "bottle", "cup") and price. It expresses half/full plates, multiple
+ * bottle sizes, a single cup — anything — without a schema change per product.
+ *
+ * The legacy fields (`servingMode` = FULL_ONLY/HALF_AND_FULL,
+ * `sellingPricePaisa` = full-plate price, `halfPlatePricePaisa`,
+ * `unit`) are kept as a mirror for backward compatibility and are derived on
+ * every write. Items created before this feature have no `servings` and are
+ * read through `effectiveServings` (see services/serving.util.ts).
  */
 export const SERVING_MODES = ['FULL_ONLY', 'HALF_AND_FULL'] as const;
 export const SERVING_SIZES = ['HALF', 'FULL'] as const;
+
+const servingOptionSchema = new Schema(
+  {
+    label: { type: String, required: true, trim: true, maxlength: 60 },
+    unit: { type: String, default: '', trim: true, maxlength: 30 },
+    pricePaisa: { type: Number, required: true, min: 0 },
+  },
+  { _id: true }
+);
 
 const itemSchema = new Schema(
   {
     name: { type: String, required: true, trim: true, maxlength: 120 },
     searchName: { type: String, required: true, lowercase: true, trim: true },
     category: { type: String, default: 'Food', trim: true, maxlength: 60 },
+    servings: { type: [servingOptionSchema], default: [] },
     servingMode: { type: String, enum: SERVING_MODES, default: 'FULL_ONLY' },
     // Full-plate price (unchanged field name for backward compatibility).
     sellingPricePaisa: { type: Number, required: true, min: 0 },

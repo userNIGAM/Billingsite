@@ -34,3 +34,36 @@ export function nextPaymentCode(): Promise<string> {
     (seq) => `PAY-${year}-${String(seq).padStart(6, '0')}`
   );
 }
+
+/** Staff user code, e.g. STF-000007. Global (not per-year) — it is an identity. */
+export function nextStaffCode(): Promise<string> {
+  return nextSequence('staff').then((seq) => `STF-${String(seq).padStart(6, '0')}`);
+}
+
+export function nextOrderCode(): Promise<string> {
+  const year = businessNow().year();
+  return nextSequence(`order-${year}`).then(
+    (seq) => `ORD-${year}-${String(seq).padStart(6, '0')}`
+  );
+}
+
+export function nextPaymentRequestCode(): Promise<string> {
+  const year = businessNow().year();
+  return nextSequence(`prq-${year}`).then(
+    (seq) => `PRQ-${year}-${String(seq).padStart(6, '0')}`
+  );
+}
+
+export function nextCustomerRequestCode(): Promise<string> {
+  const year = businessNow().year();
+  return nextSequence(`crq-${year}`).then(
+    (seq) => `CRQ-${year}-${String(seq).padStart(6, '0')}`
+  );
+}
+
+export function nextVisitCode(): Promise<string> {
+  const year = businessNow().year();
+  return nextSequence(`tv-${year}`).then(
+    (seq) => `TV-${year}-${String(seq).padStart(6, '0')}`
+  );
+}

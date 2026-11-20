@@ -1,6 +1,13 @@
 import { apiClient } from '../apiClient';
 import { paged, unwrap, type ListResult } from './base';
-import type { CanteenProfile, CustomerSearchResult, PageMeta, ServingSize } from '../../types/api';
+import type {
+  CanteenProfile,
+  ConsumerType,
+  CustomerOutstanding,
+  CustomerSearchResult,
+  PageMeta,
+  ServingSize,
+} from '../../types/api';
 
 export interface OutstandingRow {
   khataId: string;
@@ -34,7 +41,17 @@ export interface DashboardOverview {
     cashSurplusPaisa: number;
   };
   salesExpenseSeries: Array<{ date: string; salesPaisa: number; expensePaisa: number }>;
-  topItems: Array<{ itemId: string; name: string; servingSize: ServingSize; quantity: number; revenuePaisa: number; costPaisa: number }>;
+  topItems: Array<{
+    itemId: string;
+    name: string;
+    servingKey?: string | null;
+    servingLabel?: string | null;
+    servingUnit?: string | null;
+    servingSize: ServingSize;
+    quantity: number;
+    revenuePaisa: number;
+    costPaisa: number;
+  }>;
 }
 
 export const dashboardService = {
@@ -65,6 +82,19 @@ export const customerService = {
     );
     return data.customers ?? [];
   },
+
+  /**
+   * Live balance for one consumer: billed due plus opening balance (only when
+   * nothing has been billed yet, so the opening balance is never counted
+   * twice). Mirrors the ledger's own rules.
+   */
+  async outstanding(
+    consumerType: ConsumerType,
+    consumerId: string,
+    signal?: AbortSignal
+  ): Promise<CustomerOutstanding> {
+    return apiClient.get<CustomerOutstanding>('/customers/outstanding', { consumerType, consumerId }, signal);
+  },
 };
 
 export const settingsService = {
@@ -90,6 +120,9 @@ export interface SalesReport {
   groups: Array<{
     date?: string;
     itemName?: string;
+    servingKey?: string | null;
+    servingLabel?: string | null;
+    servingUnit?: string | null;
     servingSize?: ServingSize;
     quantity?: number;
     revenuePaisa: number;
@@ -135,6 +168,9 @@ export interface CollectionsReport {
 
 export interface ItemReportRow {
   itemName: string;
+  servingKey?: string | null;
+  servingLabel?: string | null;
+  servingUnit?: string | null;
   servingSize: ServingSize;
   quantity: number;
   revenuePaisa: number;

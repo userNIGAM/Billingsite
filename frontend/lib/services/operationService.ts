@@ -15,11 +15,19 @@ import type {
 
 // ---- Items ----
 
+export interface ItemServingInput {
+  label: string;
+  unit?: string;
+  pricePaisa: number;
+}
+
 export interface CreateItemInput {
   name: string;
   category: string;
+  /** Flexible serving sizes. Preferred over the legacy fields below. */
+  servings?: ItemServingInput[];
   servingMode?: ServingMode;
-  sellingPricePaisa: number;
+  sellingPricePaisa?: number;
   halfPlatePricePaisa?: number | null;
   costPricePaisa?: number | null;
   unit?: string;
@@ -60,10 +68,29 @@ export const itemService = {
     return unwrap<Item>(data, 'item');
   },
 
-  /** Active items only — the set the Khaja Record screen offers. */
+  /**
+   * Every active item, for the item pickers on Khaja, staff orders and visitor
+   * sales. The API defaults to 20 rows a page, so fetching just page 1 hid
+   * everything past the first 20 catalog items (Tea included) from the
+   * "Find an item" search. Walk all pages and de-duplicate by id.
+   */
   async listActive(signal?: AbortSignal): Promise<Item[]> {
-    const res = await this.list({ isActive: true, }, signal);
-    return res.rows;
+    const limit = 100; // backend cap
+    const first = await this.list({ isActive: true, page: 1, limit }, signal);
+    const rows = [...first.rows];
+    const seen = new Set(rows.map((item) => item._id));
+    // Guard against a malformed page count turning this into a runaway loop.
+    const totalPages = Math.min(Math.max(1, first.meta.totalPages), 100);
+    for (let page = 2; page <= totalPages; page++) {
+      const next = await this.list({ isActive: true, page, limit }, signal);
+      for (const item of next.rows) {
+        if (!seen.has(item._id)) {
+          seen.add(item._id);
+          rows.push(item);
+        }
+      }
+    }
+    return rows;
   },
 };
 
@@ -73,6 +100,8 @@ export interface RecordConsumptionInput {
   consumerType: ConsumerType;
   consumerId: string;
   itemId: string;
+  /** The chosen serving option's `_id`. Preferred over the legacy `servingSize`. */
+  servingKey?: string;
   servingSize?: ServingSize;
   quantity: number;
   businessDate?: string;
@@ -87,6 +116,9 @@ export interface RecordConsumptionResult {
   consumerName: string;
   context: string;
   itemName: string;
+  servingKey?: string | null;
+  servingLabel?: string | null;
+  servingUnit?: string | null;
   servingSize: ServingSize;
   quantity: number;
   totalPaisa: number;

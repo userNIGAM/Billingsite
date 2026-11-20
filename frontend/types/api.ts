@@ -36,6 +36,53 @@ export function servingSizeLabel(size: ServingSize | null | undefined): string {
   return size === 'HALF' ? 'Half Plate' : 'Full Plate';
 }
 
+/**
+ * One configurable serving of an item: a label ("Half Plate", "500 ml", "1 Cup"),
+ * an optional unit, and its own price. `_id` is the stable order key.
+ */
+export interface ServingOption {
+  _id: string;
+  label: string;
+  unit: string;
+  pricePaisa: number;
+}
+
+/**
+ * The serving options an item offers, reading the new flexible `servings` list
+ * and falling back to the legacy half/full fields for items created before it.
+ * Mirrors the backend's `effectiveServings`.
+ */
+export function itemServings(item: Item): ServingOption[] {
+  if (item.servings && item.servings.length > 0) return item.servings;
+  const unit = item.unit?.trim() || 'plate';
+  const full: ServingOption = { _id: 'FULL', label: 'Full Plate', unit, pricePaisa: item.sellingPricePaisa };
+  if (item.servingMode === 'HALF_AND_FULL' && item.halfPlatePricePaisa != null) {
+    return [
+      { _id: 'HALF', label: 'Half Plate', unit, pricePaisa: item.halfPlatePricePaisa },
+      full,
+    ];
+  }
+  return [full];
+}
+
+/**
+ * The label to show next to an ordered line, preferring the snapshotted serving
+ * label + unit and falling back to the legacy half/full text. Returns null for a
+ * plain full plate so single-serving items stay uncluttered.
+ */
+export function servingLineLabel(row: {
+  servingLabel?: string | null;
+  servingUnit?: string | null;
+  servingSize?: ServingSize | null;
+}): string | null {
+  const label = row.servingLabel?.trim();
+  if (label) {
+    if (label.toLowerCase() === 'full plate') return null;
+    return row.servingUnit?.trim() ? `${label} (${row.servingUnit})` : label;
+  }
+  return row.servingSize === 'HALF' ? servingSizeLabel('HALF') : null;
+}
+
 export interface Khata {
   _id: string;
   khataCode: string;
@@ -110,6 +157,9 @@ export interface Item {
   _id: string;
   name: string;
   category: string;
+  /** Flexible source of truth. Empty/absent for pre-flexible items. */
+  servings?: ServingOption[];
+  /** Legacy mirror, derived from `servings` on write. */
   servingMode: ServingMode;
   sellingPricePaisa: number;
   halfPlatePricePaisa: number | null;
@@ -131,6 +181,10 @@ export interface ConsumptionTransaction {
   consumerContextSnapshot: string;
   itemId: string;
   itemNameSnapshot: string;
+  /** Order key of the chosen serving (option `_id`, or legacy HALF/FULL). */
+  servingKey?: string | null;
+  servingLabel?: string | null;
+  servingUnit?: string | null;
   servingSize: ServingSize;
   unitPricePaisa: number;
   unitCostPaisa: number | null;
@@ -156,6 +210,9 @@ export interface DailyConsumptionRow {
   consumerContext: string;
   itemId: string;
   itemName: string;
+  servingKey?: string | null;
+  servingLabel?: string | null;
+  servingUnit?: string | null;
   servingSize: ServingSize;
   unitPricePaisa: number;
   unitCostPaisa: number | null;
@@ -168,6 +225,9 @@ export interface BillLineItem {
   businessDate: string;
   itemId: string;
   itemNameSnapshot: string;
+  servingKey?: string | null;
+  servingLabel?: string | null;
+  servingUnit?: string | null;
   servingSize?: ServingSize;
   quantity: number;
   unitPricePaisa: number;
@@ -271,13 +331,255 @@ export interface Admin {
   _id: string;
   name: string;
   email: string;
-  role: string;
-  isActive: boolean;
+  role: AdminRole;
+  /** Absent from the live session payload — only present on admin CRUD reads. */
+  isActive?: boolean;
   lastLoginAt?: string | null;
+  /** Staff-only identity fields; empty/absent for admin accounts. */
+  username?: string;
+  staffCode?: string;
+  phone?: string;
+  jobTitle?: string;
+  joiningDate?: string;
+  employmentStatus?: EmploymentStatus;
+  /** True when an admin reset the password — the portal forces a change. */
+  mustChangePassword?: boolean;
 }
 
 /** Payer key — PLAN §2. */
 export interface PayerRef {
   khataId: string;
   bossId: string | null;
+}
+
+// ---- Staff portal ----
+
+export type AdminRole = 'ADMIN' | 'STAFF';
+export type EmploymentStatus = 'ACTIVE' | 'INACTIVE';
+export type PaymentRequestStatus = 'PENDING' | 'APPROVED' | 'REJECTED' | 'CANCELLED';
+export type CustomerRequestType = 'INDIVIDUAL' | 'OFFICE' | 'EMPLOYEE';
+export type CustomerRequestStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
+
+/** A staff LOGIN account (canteen worker), not the ledger staff of an office. */
+export interface StaffUser {
+  _id: string;
+  name: string;
+  email: string;
+  role: AdminRole;
+  username: string;
+  staffCode: string;
+  phone: string;
+  address: string;
+  jobTitle: string;
+  salaryPaisa: number;
+  employmentStatus: EmploymentStatus;
+  joiningDate: string;
+  emergencyContact: string;
+  notes: string;
+  isActive: boolean;
+  mustChangePassword: boolean;
+  lastLoginAt: string | null;
+  createdAt: string | null;
+}
+
+export interface StaffOrderLine {
+  itemId: string;
+  itemNameSnapshot: string;
+  servingKey: string;
+  servingLabel: string;
+  servingUnit: string;
+  servingSize: ServingSize;
+  quantity: number;
+  unitPricePaisa: number;
+  totalPaisa: number;
+  /** ConsumptionTransaction this line wrote — traceability for the receipt. */
+  transactionId: string | null;
+}
+
+/** Receipt header grouping the lines of one staff-entered order. */
+export interface StaffOrder {
+  _id: string;
+  orderCode: string;
+  khataId: string;
+  bossId: string | null;
+  staffId: string | null;
+  consumerType: ConsumerType;
+  consumerId: string;
+  consumerNameSnapshot: string;
+  consumerContextSnapshot: string;
+  lines: StaffOrderLine[];
+  totalPaisa: number;
+  businessDate: string;
+  paidImmediately: boolean;
+  paymentRequestId: string | null;
+  recordedBy: string | null;
+  recordedByNameSnapshot: string;
+  notes: string;
+  createdAt: string | null;
+}
+
+export interface StaffOrderSummary {
+  todayOrderCount: number;
+  todaySalesPaisa: number;
+  pendingPaymentRequests: number;
+  pendingCustomerRequests: number;
+  recentOrders: StaffOrder[];
+}
+
+/** A receipt handed in for verification; it becomes a Payment on approval. */
+export interface PaymentRequest {
+  _id: string;
+  requestCode: string;
+  khataId: string;
+  bossId: string | null;
+  staffId: string | null;
+  payerNameSnapshot: string;
+  amountPaisa: number;
+  method: PaymentMethod;
+  digitalChannel: DigitalChannel;
+  paymentDate: string;
+  reference: string;
+  note: string;
+  sourceOrderId: string | null;
+  status: PaymentRequestStatus;
+  submittedBy: string | null;
+  submittedByNameSnapshot: string;
+  reviewedByNameSnapshot: string;
+  reviewedAt: string | null;
+  decisionReason: string;
+  paymentId: string | null;
+  createdAt: string | null;
+}
+
+/** A proposed new customer/office/employee awaiting admin approval. */
+export interface CustomerRequest {
+  _id: string;
+  requestCode: string;
+  requestType: CustomerRequestType;
+  name: string;
+  phone: string;
+  address: string;
+  notes: string;
+  officeKhataId: string | null;
+  bossId: string | null;
+  billingMode: BillingMode | null;
+  billingStartDay: number | null;
+  startDate: string;
+  status: CustomerRequestStatus;
+  duplicateReference: string;
+  submittedBy: string | null;
+  submittedByNameSnapshot: string;
+  reviewedByNameSnapshot: string;
+  reviewedAt: string | null;
+  decisionReason: string;
+  createdKhataId: string | null;
+  createdStaffId: string | null;
+  createdAt: string | null;
+}
+
+export interface VisitorOrderLine {
+  itemId: string;
+  itemNameSnapshot: string;
+  servingKey: string;
+  servingLabel: string;
+  servingUnit: string;
+  servingSize: ServingSize;
+  quantity: number;
+  unitPricePaisa: number;
+  totalPaisa: number;
+}
+
+/** Walk-in sale kept out of the credit ledger, pruned after its month. */
+export interface VisitorOrder {
+  _id: string;
+  visitCode: string;
+  designation: string;
+  visitorName: string;
+  visitorPhone: string;
+  notes: string;
+  businessDate: string;
+  lines: VisitorOrderLine[];
+  totalPaisa: number;
+  amountPaidPaisa: number;
+  duePaisa: number;
+  recordedBy: string | null;
+  recordedByNameSnapshot: string;
+  retentionDeleteAfter: string;
+  createdAt: string | null;
+}
+
+export interface CustomerOutstanding {
+  consumerType: ConsumerType;
+  consumerId: string;
+  name: string;
+  context: string;
+  khataId: string;
+  bossId: string | null;
+  staffId: string | null;
+  billedPaisa: number;
+  paidPaisa: number;
+  duePaisa: number;
+  openingBalancePaisa: number;
+  billCount: number;
+  status: 'ACTIVE' | 'OFFLINE';
+}
+
+export interface AnalyticsOverview {
+  from: string;
+  to: string;
+  outstandingDuesPaisa: number;
+  creditSalesPaisa: number;
+  visitorSalesPaisa: number;
+  totalSalesPaisa: number;
+  verifiedCollectionsPaisa: number;
+  visitorPaidPaisa: number;
+  visitorDuePaisa: number;
+  orderCount: number;
+  visitorCount: number;
+  dailySeries: Array<{
+    date: string;
+    creditSalesPaisa: number;
+    visitorSalesPaisa: number;
+    collectionsPaisa: number;
+  }>;
+}
+
+export interface MonthlySummary {
+  _id: string;
+  periodKey: string;
+  periodStart: string;
+  periodEnd: string;
+  totalSalesPaisa: number;
+  creditSalesPaisa: number;
+  temporaryVisitorSalesPaisa: number;
+  temporaryVisitorPaidPaisa: number;
+  verifiedCollectionsPaisa: number;
+  orderCount: number;
+  temporaryVisitorCount: number;
+  isFinalized: boolean;
+  generatedAt: string;
+  finalizedAt?: string | null;
+}
+
+export interface RetentionRun {
+  _id: string;
+  jobName: string;
+  status: 'RUNNING' | 'SUCCESS' | 'FAILED';
+  dryRun: boolean;
+  startedAt: string;
+  finishedAt?: string | null;
+  scanned: number;
+  deleted: number;
+  details?: Record<string, unknown> | null;
+  error?: string | null;
+}
+
+/** Result of a retention job run (backend/services/retention.service). */
+export interface RetentionResult {
+  dryRun: boolean;
+  summarizedMonths: string[];
+  visitorOrdersScanned: number;
+  visitorOrdersDeleted: number;
+  paidDetailsScanned: number;
+  paidDetailsDeleted: number;
 }

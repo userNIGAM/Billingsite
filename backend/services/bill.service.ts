@@ -26,6 +26,9 @@ interface LineItemRow {
   businessDate: string;
   itemId: mongoose.Types.ObjectId;
   itemNameSnapshot: string;
+  servingKey: string;
+  servingLabel: string;
+  servingUnit: string;
   servingSize: 'HALF' | 'FULL';
   quantity: number;
   unitPricePaisa: number;
@@ -251,12 +254,15 @@ export async function generateBill(input: GenerateBillInput, admin: CurrentAdmin
         _id: {
           businessDate: '$businessDate',
           itemId: '$itemId',
-          servingSize: '$servingSize',
+          servingKey: { $ifNull: ['$servingKey', { $ifNull: ['$servingSize', 'FULL'] }] },
           unitPricePaisa: '$unitPricePaisa',
         },
         businessDate: { $first: '$businessDate' },
         itemId: { $first: '$itemId' },
         itemNameSnapshot: { $first: '$itemNameSnapshot' },
+        servingKey: { $first: { $ifNull: ['$servingKey', { $ifNull: ['$servingSize', 'FULL'] }] } },
+        servingLabel: { $first: { $ifNull: ['$servingLabel', ''] } },
+        servingUnit: { $first: { $ifNull: ['$servingUnit', ''] } },
         servingSize: { $first: { $ifNull: ['$servingSize', 'FULL'] } },
         quantity: { $sum: '$quantity' },
         unitPricePaisa: { $first: '$unitPricePaisa' },
@@ -340,6 +346,9 @@ export async function generateBill(input: GenerateBillInput, admin: CurrentAdmin
             businessDate: r.businessDate,
             itemId: r.itemId,
             itemNameSnapshot: r.itemNameSnapshot,
+            servingKey: r.servingKey ?? 'FULL',
+            servingLabel: r.servingLabel ?? '',
+            servingUnit: r.servingUnit ?? '',
             servingSize: r.servingSize ?? 'FULL',
             quantity: r.quantity,
             unitPricePaisa: r.unitPricePaisa,

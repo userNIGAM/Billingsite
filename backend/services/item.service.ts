@@ -2,15 +2,28 @@ import { Item } from '../models/item.model';
 import { ApiError } from '../utils/ApiError';
 import { normalizeSearch, escapeRegex, buildPageMeta } from '../utils/pagination';
 import { writeAuditLog } from './audit.service';
+import {
+  normalizeServings,
+  deriveLegacyFromServings,
+  deriveServingsFromLegacy,
+} from './serving.util';
 import type { CurrentAdmin } from '../middleware/auth';
 
 type ServingMode = 'FULL_ONLY' | 'HALF_AND_FULL';
 
+export interface ServingInput {
+  label: string;
+  unit?: string;
+  pricePaisa: number;
+}
+
 export interface CreateItemInput {
   name: string;
   category?: string;
+  /** Flexible size options (preferred). Takes precedence over legacy fields. */
+  servings?: ServingInput[];
   servingMode?: ServingMode;
-  sellingPricePaisa: number;
+  sellingPricePaisa?: number;
   halfPlatePricePaisa?: number | null;
   costPricePaisa?: number | null;
   unit?: string;
@@ -21,6 +34,7 @@ export interface CreateItemInput {
 export interface UpdateItemInput {
   name?: string;
   category?: string;
+  servings?: ServingInput[];
   servingMode?: ServingMode;
   sellingPricePaisa?: number;
   halfPlatePricePaisa?: number | null;
@@ -42,17 +56,51 @@ function resolveHalfPlatePrice(servingMode: ServingMode, halfPlatePricePaisa: nu
   return halfPlatePricePaisa;
 }
 
-export async function createItem(input: CreateItemInput, admin: CurrentAdmin) {
+/**
+ * Resolves the servings list + legacy mirror for a create request. Either an
+ * explicit `servings` list (preferred) or the legacy mode/price fields may be
+ * supplied; the returned legacy fields always agree with the servings list.
+ */
+function resolveServingsForCreate(input: CreateItemInput): {
+  servings: Array<{ label: string; unit: string; pricePaisa: number }>;
+  servingMode: ServingMode;
+  sellingPricePaisa: number;
+  halfPlatePricePaisa: number | null;
+  unit: string;
+} {
+  if (Array.isArray(input.servings) && input.servings.length > 0) {
+    const servings = normalizeServings(input.servings);
+    return { servings, ...deriveLegacyFromServings(servings) };
+  }
+
   const servingMode: ServingMode = input.servingMode ?? 'FULL_ONLY';
+  if (input.sellingPricePaisa == null) {
+    throw ApiError.validation('Provide either a serving size list or a selling price.');
+  }
+  const unit = input.unit ?? 'plate';
+  const halfPlatePricePaisa = resolveHalfPlatePrice(servingMode, input.halfPlatePricePaisa);
+  const servings = deriveServingsFromLegacy({
+    servingMode,
+    sellingPricePaisa: input.sellingPricePaisa,
+    halfPlatePricePaisa,
+    unit,
+  });
+  return { servings, servingMode, sellingPricePaisa: input.sellingPricePaisa, halfPlatePricePaisa, unit };
+}
+
+export async function createItem(input: CreateItemInput, admin: CurrentAdmin) {
+  const resolved = resolveServingsForCreate(input);
+
   const item = await Item.create({
     name: input.name.trim(),
     searchName: normalizeSearch(input.name),
     category: input.category ?? 'Food',
-    servingMode,
-    sellingPricePaisa: input.sellingPricePaisa,
-    halfPlatePricePaisa: resolveHalfPlatePrice(servingMode, input.halfPlatePricePaisa),
+    servings: resolved.servings,
+    servingMode: resolved.servingMode,
+    sellingPricePaisa: resolved.sellingPricePaisa,
+    halfPlatePricePaisa: resolved.halfPlatePricePaisa,
     costPricePaisa: input.costPricePaisa ?? null,
-    unit: input.unit ?? 'plate',
+    unit: resolved.unit,
     isActive: input.isActive ?? true,
     description: input.description ?? '',
     createdBy: admin.adminId ? admin.adminId : null,
@@ -66,6 +114,7 @@ export async function createItem(input: CreateItemInput, admin: CurrentAdmin) {
     entityId: String(item._id),
     after: {
       name: item.name,
+      servings: item.servings,
       servingMode: item.servingMode,
       sellingPricePaisa: item.sellingPricePaisa,
       halfPlatePricePaisa: item.halfPlatePricePaisa,
@@ -108,6 +157,7 @@ export async function updateItem(id: string, input: UpdateItemInput, admin: Curr
   const before = {
     name: item.name,
     category: item.category,
+    servings: item.servings,
     servingMode: item.servingMode,
     sellingPricePaisa: item.sellingPricePaisa,
     halfPlatePricePaisa: item.halfPlatePricePaisa,
@@ -122,20 +172,49 @@ export async function updateItem(id: string, input: UpdateItemInput, admin: Curr
     item.searchName = normalizeSearch(input.name);
   }
   if (input.category !== undefined) item.category = input.category;
-  if (input.sellingPricePaisa !== undefined) item.sellingPricePaisa = input.sellingPricePaisa;
   if (input.costPricePaisa !== undefined) item.costPricePaisa = input.costPricePaisa;
-  if (input.unit !== undefined) item.unit = input.unit;
   if (input.isActive !== undefined) item.isActive = input.isActive;
   if (input.description !== undefined) item.description = input.description;
 
-  // Serving configuration is validated against the MERGED document: a PATCH
-  // may change the mode, the half price, or both independently.
-  if (input.servingMode !== undefined || input.halfPlatePricePaisa !== undefined) {
+  // Serving configuration. An explicit `servings` list replaces the whole set
+  // and the legacy mirror is re-derived from it. Otherwise a legacy PATCH
+  // (mode / full price / half price / unit) is merged with the current document
+  // and the servings list is re-derived from the legacy fields.
+  const servingFieldsTouched =
+    input.servingMode !== undefined ||
+    input.sellingPricePaisa !== undefined ||
+    input.halfPlatePricePaisa !== undefined ||
+    input.unit !== undefined;
+
+  if (input.servings !== undefined) {
+    const servings = normalizeServings(input.servings);
+    const legacy = deriveLegacyFromServings(servings);
+    item.set('servings', servings);
+    item.servingMode = legacy.servingMode;
+    item.sellingPricePaisa = legacy.sellingPricePaisa;
+    item.halfPlatePricePaisa = legacy.halfPlatePricePaisa;
+    item.unit = legacy.unit;
+  } else if (servingFieldsTouched) {
     const servingMode: ServingMode = (input.servingMode ?? item.servingMode ?? 'FULL_ONLY') as ServingMode;
+    const sellingPricePaisa =
+      input.sellingPricePaisa !== undefined ? input.sellingPricePaisa : item.sellingPricePaisa;
     const halfPlatePricePaisa =
       input.halfPlatePricePaisa !== undefined ? input.halfPlatePricePaisa : item.halfPlatePricePaisa;
+    const unit = input.unit !== undefined ? input.unit : item.unit;
+
     item.servingMode = servingMode;
+    item.sellingPricePaisa = sellingPricePaisa;
     item.halfPlatePricePaisa = resolveHalfPlatePrice(servingMode, halfPlatePricePaisa);
+    item.unit = unit;
+    item.set(
+      'servings',
+      deriveServingsFromLegacy({
+        servingMode,
+        sellingPricePaisa,
+        halfPlatePricePaisa: item.halfPlatePricePaisa,
+        unit,
+      })
+    );
   }
 
   await item.save();
@@ -149,6 +228,7 @@ export async function updateItem(id: string, input: UpdateItemInput, admin: Curr
     before,
     after: {
       name: item.name,
+      servings: item.servings,
       servingMode: item.servingMode,
       sellingPricePaisa: item.sellingPricePaisa,
       halfPlatePricePaisa: item.halfPlatePricePaisa,

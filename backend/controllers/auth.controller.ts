@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { env } from '../config/env';
 import { asyncHandler } from '../utils/asyncHandler';
 import { sendSuccess } from '../utils/response';
-import { loginAdmin, setupFirstAdmin, getMe } from '../services/auth.service';
+import { loginByIdentifier, setupFirstAdmin, getMe, changeOwnPassword } from '../services/auth.service';
 import { currentAdminInfo } from '../middleware/auth';
 
 function setAuthCookie(res: Response, token: string): void {
@@ -27,8 +27,8 @@ export const setupAdmin = asyncHandler(async (req: Request, res: Response) => {
 });
 
 export const login = asyncHandler(async (req: Request, res: Response) => {
-  const { email, password } = req.body;
-  const result = await loginAdmin(email, password);
+  const { email, identifier, password } = req.body;
+  const result = await loginByIdentifier(String(identifier ?? email), password);
   setAuthCookie(res, result.token);
   sendSuccess(res, { admin: result.admin });
 });
@@ -46,4 +46,10 @@ export const logout = asyncHandler(async (_req: Request, res: Response) => {
 export const me = asyncHandler(async (req: Request, res: Response) => {
   const admin = await getMe(currentAdminInfo(req).adminId);
   sendSuccess(res, { admin });
+});
+
+export const changePassword = asyncHandler(async (req: Request, res: Response) => {
+  const { currentPassword, newPassword } = req.body;
+  await changeOwnPassword(currentAdminInfo(req).adminId, currentPassword, newPassword);
+  sendSuccess(res, { message: 'Password updated.' });
 });

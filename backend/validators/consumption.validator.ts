@@ -5,8 +5,11 @@ export const createConsumptionSchema = z.object({
   consumerType: z.enum(['INDIVIDUAL', 'BOSS', 'STAFF', 'OFFICE']),
   consumerId: objectId,
   itemId: objectId,
-  // Omitted by old clients / full-plate-only items → treated as FULL. The
-  // service rejects HALF for an item that does not offer it.
+  // Stable id of the chosen serving option (Item.servings subdocument id).
+  // Preferred; when present it takes precedence over the legacy selector.
+  servingKey: z.string().trim().min(1).max(64).optional(),
+  // Legacy selector, omitted by new clients / single-size items → treated as
+  // FULL. The service rejects a serving the item does not offer.
   servingSize: z.enum(['HALF', 'FULL']).optional().default('FULL'),
   quantity: z.coerce.number().int().min(1, 'Quantity must be at least 1').max(1000),
   // Must be in the schema: validate() replaces req.body with the Zod parse

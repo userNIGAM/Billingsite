@@ -14,14 +14,14 @@ import { useDebounced } from '../../../hooks/useDebounce';
 import { itemService, consumptionService } from '../../../lib/services/operationService';
 import { customerService } from '../../../lib/services/insightService';
 import { ApiError } from '../../../lib/apiClient';
-import { servingSizeLabel, type CustomerSearchResult, type Item, type ServingSize } from '../../../types/api';
+import { itemServings, servingLineLabel, type CustomerSearchResult, type Item, type ServingOption } from '../../../types/api';
 import { formatNPR } from '../../../utils/money';
 import { formatDate, todayBusinessDate } from '../../../utils/date';
 
 interface CartLine {
   key: string;
   item: Item;
-  servingSize: ServingSize;
+  option: ServingOption;
   quantity: number;
   consumer: CustomerSearchResult;
   businessDate: string;
@@ -29,39 +29,30 @@ interface CartLine {
 
 interface SelectedItem {
   item: Item;
-  servingSize: ServingSize;
+  option: ServingOption;
   quantity: number;
 }
 
-function servingOptions(item: Item): ServingSize[] {
-  return item.servingMode === 'HALF_AND_FULL' ? ['HALF', 'FULL'] : ['FULL'];
-}
-
-function servingPrice(item: Item, size: ServingSize): number {
-  if (size === 'HALF') return item.halfPlatePricePaisa ?? item.sellingPricePaisa;
-  return item.sellingPricePaisa;
-}
-
-function lineKey(itemId: string, size: ServingSize): string {
-  return `${itemId}:${size}`;
+function lineKey(itemId: string, servingKey: string): string {
+  return `${itemId}:${servingKey}`;
 }
 
 /** Item picker cells — one button per available serving size. */
-function ItemChoices({ item, onAdd }: { item: Item; onAdd: (item: Item, size: ServingSize) => void }) {
-  const options = servingOptions(item);
+function ItemChoices({ item, onAdd }: { item: Item; onAdd: (item: Item, option: ServingOption) => void }) {
+  const options = itemServings(item);
   return (
     <>
-      {options.map((size) => (
+      {options.map((option) => (
         <button
-          key={size}
+          key={option._id}
           type="button"
-          onClick={() => onAdd(item, size)}
+          onClick={() => onAdd(item, option)}
           className="flex min-h-20 flex-col items-start justify-center rounded-lg border border-gray-200 bg-white px-3 py-2 text-left transition hover:border-brand-500 hover:bg-brand-50 focus:outline-none focus:ring-2 focus:ring-brand-200"
         >
           <span className="font-medium text-gray-900">{item.name}</span>
           <span className="mt-1 text-xs text-gray-500">
-            {options.length > 1 ? `${servingSizeLabel(size)} · ` : ''}
-            {formatNPR(servingPrice(item, size))}
+            {options.length > 1 ? `${option.label} · ` : ''}
+            {formatNPR(option.pricePaisa)}
           </span>
         </button>
       ))}
@@ -112,7 +103,7 @@ export default function KhajaRecordPage() {
     item.name.toLocaleLowerCase().includes(itemQuery.trim().toLocaleLowerCase())
   );
   const cartTotal = cart.reduce(
-    (sum, line) => sum + servingPrice(line.item, line.servingSize) * line.quantity,
+    (sum, line) => sum + line.option.pricePaisa * line.quantity,
     0
   );
   const cartPeople = new Set(
@@ -126,22 +117,22 @@ export default function KhajaRecordPage() {
     setSelectedItems([]);
   }
 
-  function addItem(item: Item, size: ServingSize) {
-    const key = lineKey(item._id, size);
+  function addItem(item: Item, option: ServingOption) {
+    const key = lineKey(item._id, option._id);
     setSelectedItems((previous) => {
-      const existing = previous.find((row) => lineKey(row.item._id, row.servingSize) === key);
+      const existing = previous.find((row) => lineKey(row.item._id, row.option._id) === key);
       return existing
         ? previous.map((row) =>
-            lineKey(row.item._id, row.servingSize) === key ? { ...row, quantity: row.quantity + 1 } : row
+            lineKey(row.item._id, row.option._id) === key ? { ...row, quantity: row.quantity + 1 } : row
           )
-        : [...previous, { item, servingSize: size, quantity: 1 }];
+        : [...previous, { item, option, quantity: 1 }];
     });
   }
 
   function reduceItem(key: string) {
     setSelectedItems((previous) =>
       previous.flatMap((row) => {
-        if (lineKey(row.item._id, row.servingSize) !== key) return [row];
+        if (lineKey(row.item._id, row.option._id) !== key) return [row];
         return row.quantity > 1 ? [{ ...row, quantity: row.quantity - 1 }] : [];
       })
     );
@@ -154,10 +145,10 @@ export default function KhajaRecordPage() {
       return;
     }
 
-    const lines = selectedItems.map(({ item, servingSize, quantity }) => ({
+    const lines = selectedItems.map(({ item, option, quantity }) => ({
       key: crypto.randomUUID(),
       item,
-      servingSize,
+      option,
       quantity,
       consumer: selected,
       businessDate,
@@ -181,7 +172,7 @@ export default function KhajaRecordPage() {
           consumerType: line.consumer.consumerType,
           consumerId: line.consumer.consumerId,
           itemId: line.item._id,
-          servingSize: line.servingSize,
+          servingKey: line.option._id,
           quantity: line.quantity,
           businessDate: line.businessDate,
         });
@@ -281,9 +272,9 @@ export default function KhajaRecordPage() {
               {selectedItems.length > 0 && (
               <div className="flex flex-col gap-2 rounded-xl border border-gray-200 p-3">
                 <h3 className="text-sm font-semibold text-gray-900">Order items</h3>
-                {selectedItems.map(({ item, servingSize, quantity }) => {
-                  const key = lineKey(item._id, servingSize);
-                  const label = item.servingMode === 'HALF_AND_FULL' ? servingSizeLabel(servingSize) : null;
+                {selectedItems.map(({ item, option, quantity }) => {
+                  const key = lineKey(item._id, option._id);
+                  const label = itemServings(item).length > 1 ? option.label : null;
                   return (
                   <div key={key} className="flex items-center justify-between gap-3 text-sm">
                     <span className="min-w-0 truncate text-gray-800">
@@ -301,13 +292,13 @@ export default function KhajaRecordPage() {
                       </Button>
                       <span className="min-w-5 text-center font-medium">×{quantity}</span>
                       <span className="w-20 text-right text-gray-600">
-                        {formatNPR(servingPrice(item, servingSize) * quantity)}
+                        {formatNPR(option.pricePaisa * quantity)}
                       </span>
                       <Button
                         variant="secondary"
                         size="sm"
                         aria-label={`Add ${item.name}`}
-                        onClick={() => addItem(item, servingSize)}
+                        onClick={() => addItem(item, option)}
                       >
                         +
                       </Button>
@@ -387,12 +378,12 @@ export default function KhajaRecordPage() {
                   <Td>{line.consumer.name}</Td>
                   <Td>
                     {line.item.name}
-                    {line.item.servingMode === 'HALF_AND_FULL' ? (
-                      <span className="ml-2 text-xs text-gray-500">{servingSizeLabel(line.servingSize)}</span>
+                    {itemServings(line.item).length > 1 ? (
+                      <span className="ml-2 text-xs text-gray-500">{line.option.label}</span>
                     ) : null}
                   </Td>
                   <Td align="right">{line.quantity}</Td>
-                  <Td align="right">{formatNPR(servingPrice(line.item, line.servingSize) * line.quantity)}</Td>
+                  <Td align="right">{formatNPR(line.option.pricePaisa * line.quantity)}</Td>
                   <Td align="right">
                     <Button
                       variant="ghost"
@@ -438,7 +429,7 @@ export default function KhajaRecordPage() {
                 <Tr
                   key={
                     row._id ??
-                    `${row.consumerType}:${row.consumerId}:${row.bossId ?? 'direct'}:${row.businessDate}:${row.itemId}:${row.servingSize}:${row.unitPricePaisa}`
+                    `${row.consumerType}:${row.consumerId}:${row.bossId ?? 'direct'}:${row.businessDate}:${row.itemId}:${row.servingKey ?? row.servingSize}:${row.unitPricePaisa}`
                   }
                 >
                   <Td>
@@ -447,8 +438,8 @@ export default function KhajaRecordPage() {
                   </Td>
                   <Td>
                     {row.itemName}
-                    {row.servingSize === 'HALF' ? (
-                      <span className="ml-2 text-xs text-gray-500">{servingSizeLabel(row.servingSize)}</span>
+                    {servingLineLabel(row) ? (
+                      <span className="ml-2 text-xs text-gray-500">{servingLineLabel(row)}</span>
                     ) : null}
                   </Td>
                   <Td align="right">{row.quantity}</Td>

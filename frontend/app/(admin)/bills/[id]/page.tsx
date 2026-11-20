@@ -19,7 +19,7 @@ import { settingsService } from '../../../../lib/services/insightService';
 import { ApiError } from '../../../../lib/apiClient';
 import { formatNPR } from '../../../../utils/money';
 import { formatDate, formatDateTime } from '../../../../utils/date';
-import { servingSizeLabel } from '../../../../types/api';
+import { servingLineLabel } from '../../../../types/api';
 
 export default function BillDetailPage() {
   const params = useParams<{ id: string }>();
@@ -141,8 +141,8 @@ export default function BillDetailPage() {
                   <Td>{formatDate(line.businessDate)}</Td>
                   <Td>
                     {line.itemNameSnapshot}
-                    {line.servingSize === 'HALF' ? (
-                      <span className="ml-2 text-xs text-gray-500">{servingSizeLabel(line.servingSize)}</span>
+                    {servingLineLabel(line) ? (
+                      <span className="ml-2 text-xs text-gray-500">{servingLineLabel(line)}</span>
                     ) : null}
                   </Td>
                   <Td align="right">{line.quantity}</Td>

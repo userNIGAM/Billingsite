@@ -29,6 +29,15 @@ export const dateRangeQuerySchema = z.object({
   to: dateStr.optional(),
 });
 
+/** Shared `.refine` body: a range whose start is after its end matches nothing
+ *  useful and is always a caller bug, so reject it loudly instead of silently
+ *  returning an empty page. */
+export function validDateRange(v: { from?: string; to?: string }): boolean {
+  return !v.from || !v.to || v.from <= v.to;
+}
+
+export const dateRangeOrderMessage = '`from` must not be after `to`';
+
 export function dateRangeOrDefault(fallbackFrom: string, query?: { from?: string; to?: string }) {
   const from = query?.from ?? fallbackFrom;
   const to = query?.to ?? todayStr();

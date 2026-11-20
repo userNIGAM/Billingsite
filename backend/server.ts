@@ -2,6 +2,7 @@ import { env } from './config/env';
 import { connectDB, disconnectDB } from './config/db';
 import { createApp } from './app';
 import { logger } from './utils/logger';
+import { startRetentionScheduler } from './services/retention.service';
 
 async function main(): Promise<void> {
   await connectDB();
@@ -11,6 +12,9 @@ async function main(): Promise<void> {
   const server = app.listen(env.port, () => {
     logger.info(`Canteen Khata API listening on port ${env.port} [${env.nodeEnv}]`);
   });
+
+  // Automatic monthly/detail retention. Unref'd timers never block shutdown.
+  startRetentionScheduler();
 
   const shutdown = async (signal: string): Promise<void> => {
     logger.info(`Received ${signal}, shutting down gracefully...`);

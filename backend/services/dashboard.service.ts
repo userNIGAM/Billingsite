@@ -75,8 +75,15 @@ async function topItems(from: string, to: string, limit = 5) {
     { $match: { businessDate: { $gte: from, $lte: to }, quantity: { $gt: 0 } } },
     {
       $group: {
-        _id: { itemId: '$itemId', itemName: '$itemNameSnapshot', servingSize: { $ifNull: ['$servingSize', 'FULL'] } },
+        _id: {
+          itemId: '$itemId',
+          itemName: '$itemNameSnapshot',
+          servingKey: { $ifNull: ['$servingKey', { $ifNull: ['$servingSize', 'FULL'] }] },
+        },
         name: { $first: '$itemNameSnapshot' },
+        servingKey: { $first: { $ifNull: ['$servingKey', { $ifNull: ['$servingSize', 'FULL'] }] } },
+        servingLabel: { $first: { $ifNull: ['$servingLabel', ''] } },
+        servingUnit: { $first: { $ifNull: ['$servingUnit', ''] } },
         servingSize: { $first: { $ifNull: ['$servingSize', 'FULL'] } },
         quantity: { $sum: '$quantity' },
         revenue: { $sum: '$totalPaisa' },
@@ -179,6 +186,9 @@ export async function dashboardSummary() {
     topItems: items.map((i) => ({
       itemId: String(i._id.itemId),
       name: i.name,
+      servingKey: (i.servingKey ?? 'FULL') as string,
+      servingLabel: (i.servingLabel ?? '') as string,
+      servingUnit: (i.servingUnit ?? '') as string,
       servingSize: (i.servingSize ?? 'FULL') as 'HALF' | 'FULL',
       quantity: i.quantity,
       revenuePaisa: i.revenue,

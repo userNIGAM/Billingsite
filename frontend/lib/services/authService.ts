@@ -7,8 +7,18 @@ interface AdminEnvelope {
 }
 
 export interface LoginInput {
-  email: string;
+  /**
+   * One field for every account: an admin's email, or a staff member's
+   * username / staff code. `email` is kept as an accepted alias.
+   */
+  identifier?: string;
+  email?: string;
   password: string;
+}
+
+export interface ChangePasswordInput {
+  currentPassword: string;
+  newPassword: string;
 }
 
 export interface SetupInput {
@@ -41,6 +51,11 @@ export const authService = {
   async me(): Promise<Admin> {
     const data = await apiClient.get<AdminEnvelope>('/auth/me');
     return unwrap<Admin>(data, 'admin');
+  },
+
+  /** Self-service password change; clears the must-change-password flag. */
+  async changePassword(input: ChangePasswordInput): Promise<void> {
+    await apiClient.post('/me/change-password', input);
   },
 };
 

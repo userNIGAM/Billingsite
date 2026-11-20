@@ -390,6 +390,149 @@ describe('half / full plate serving sizes', () => {
     });
   });
 
+  describe('flexible serving options (multi-size)', () => {
+    let drinkId = '';
+    let drinkKhataId = '';
+    let sizeAKey = '';
+    let sizeBKey = '';
+
+    beforeAll(async () => {
+      drinkKhataId = await createIndividual('Flexible Serving Khata');
+      const drink = await agent.post('/api/items').send({
+        name: 'Coca Cola',
+        category: 'Cold Drinks',
+        unit: 'bottle',
+        costPricePaisa: 1500,
+        servings: [
+          { label: '250 ml', unit: 'ml', pricePaisa: 2500 },
+          { label: '500 ml', unit: 'ml', pricePaisa: 4000 },
+          { label: '1 Litre', unit: 'L', pricePaisa: 7000 },
+        ],
+      });
+      expect(drink.status).toBe(201);
+      drinkId = drink.body.data.item._id;
+      const servings = drink.body.data.item.servings;
+      expect(servings).toHaveLength(3);
+      sizeAKey = servings[0]._id;
+      sizeBKey = servings[1]._id;
+    });
+
+    it('mirrors a size list into the legacy fields on create', async () => {
+      const res = await agent.get(`/api/items/${drinkId}`);
+      expect(res.status).toBe(200);
+      const item = res.body.data.item;
+      expect(item.servings).toHaveLength(3);
+      expect(item.servingMode).toBe('HALF_AND_FULL');
+      expect(item.sellingPricePaisa).toBe(7000);
+      expect(item.halfPlatePricePaisa).toBe(2500);
+      expect(item.unit).toBe('ml');
+    });
+
+    it('rejects duplicate serving labels', async () => {
+      const res = await agent.post('/api/items').send({
+        name: 'Dup Drink',
+        category: 'Cold Drinks',
+        costPricePaisa: 1000,
+        servings: [
+          { label: '500 ml', unit: 'ml', pricePaisa: 3000 },
+          { label: '500 ml', unit: 'ml', pricePaisa: 3500 },
+        ],
+      });
+      expect(res.status).toBe(422);
+      expect(res.body.code).toBe('VALIDATION_ERROR');
+    });
+
+    it('rejects an item with neither a size list nor a price', async () => {
+      const res = await agent.post('/api/items').send({ name: 'Empty Item', category: 'Misc' });
+      expect(res.status).toBe(422);
+      expect(res.body.code).toBe('VALIDATION_ERROR');
+    });
+
+    it('prices and records the size named by servingKey, ignoring any client price', async () => {
+      const res = await agent.post('/api/consumption').send({
+        consumerType: 'INDIVIDUAL',
+        consumerId: drinkKhataId,
+        itemId: drinkId,
+        servingKey: sizeBKey,
+        quantity: 2,
+        unitPricePaisa: 1,
+        businessDate: '2026-07-01',
+      });
+      expect(res.status).toBe(201);
+      const tx = res.body.data.transaction;
+      expect(tx.servingKey).toBe(sizeBKey);
+      expect(tx.servingLabel).toBe('500 ml');
+      expect(tx.servingUnit).toBe('ml');
+      // Client price (1 paisa) is ignored: the server priced the 500 ml at 4000.
+      expect(tx.totalPaisa).toBe(8000);
+    });
+
+    it('rejects an unconfigured serving key', async () => {
+      const res = await agent.post('/api/consumption').send({
+        consumerType: 'INDIVIDUAL',
+        consumerId: drinkKhataId,
+        itemId: drinkId,
+        servingKey: new mongoose.Types.ObjectId().toString(),
+        quantity: 1,
+        businessDate: '2026-07-03',
+      });
+      expect(res.status).toBe(409);
+      expect(res.body.code).toBe('SERVING_SIZE_NOT_AVAILABLE');
+    });
+
+    it('keeps different sizes of one item in separate daily cells', async () => {
+      await agent.post('/api/consumption').send({
+        consumerType: 'INDIVIDUAL',
+        consumerId: drinkKhataId,
+        itemId: drinkId,
+        servingKey: sizeAKey,
+        quantity: 1,
+        businessDate: '2026-07-02',
+      });
+      await agent.post('/api/consumption').send({
+        consumerType: 'INDIVIDUAL',
+        consumerId: drinkKhataId,
+        itemId: drinkId,
+        servingKey: sizeBKey,
+        quantity: 1,
+        businessDate: '2026-07-02',
+      });
+
+      const daily = await agent.get(`/api/consumption/daily?date=2026-07-02&khataId=${drinkKhataId}`);
+      const rows = daily.body.data.rows.filter((r: { itemId: string }) => r.itemId === drinkId);
+      expect(rows).toHaveLength(2);
+      const labels = rows.map((r: { servingLabel: string }) => r.servingLabel).sort();
+      expect(labels).toEqual(['250 ml', '500 ml']);
+      const smallest = rows.find((r: { servingLabel: string }) => r.servingLabel === '250 ml');
+      expect(smallest.servingKey).toBe(sizeAKey);
+      expect(smallest.servingUnit).toBe('ml');
+      expect(smallest.unitPricePaisa).toBe(2500);
+    });
+
+    it('replaces the size list on update and re-derives the legacy mirror', async () => {
+      const created = await agent.post('/api/items').send({
+        name: 'Updatable Drink',
+        category: 'Cold Drinks',
+        costPricePaisa: 500,
+        servings: [{ label: 'Small', unit: 'cup', pricePaisa: 1000 }],
+      });
+      expect(created.status).toBe(201);
+      const id = created.body.data.item._id;
+
+      const res = await agent.patch(`/api/items/${id}`).send({
+        servings: [
+          { label: 'Small', unit: 'cup', pricePaisa: 1200 },
+          { label: 'Large', unit: 'cup', pricePaisa: 2000 },
+        ],
+      });
+      expect(res.status).toBe(200);
+      expect(res.body.data.item.servings).toHaveLength(2);
+      expect(res.body.data.item.servingMode).toBe('HALF_AND_FULL');
+      expect(res.body.data.item.sellingPricePaisa).toBe(2000);
+      expect(res.body.data.item.halfPlatePricePaisa).toBe(1200);
+    });
+  });
+
   describe('backward compatibility', () => {
     it('treats a legacy item with no servingMode as FULL_ONLY', () => {
       const resolved = resolveServing(

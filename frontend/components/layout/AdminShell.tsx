@@ -16,6 +16,11 @@ import {
   BarChart3,
   ScrollText,
   Settings as SettingsIcon,
+  ShieldCheck,
+  UserPlus,
+  Footprints,
+  UserCog,
+  Activity,
   Menu,
   X,
   LogOut,
@@ -42,8 +47,17 @@ const NAV_SECTIONS: Array<{ label: string; items: NavItem[] }> = [
     items: [
       { href: '/khatas', label: 'Khatas', icon: BookUser },
       { href: '/offices', label: 'Offices', icon: Building2 },
-      { href: '/staff', label: 'Staff', icon: Users },
+      { href: '/office-staff', label: 'Staff', icon: Users },
       { href: '/items', label: 'Items', icon: Package },
+    ],
+  },
+  {
+    label: 'Staff portal',
+    items: [
+      { href: '/verification', label: 'Verification', icon: ShieldCheck },
+      { href: '/registrations', label: 'Registrations', icon: UserPlus },
+      { href: '/visitors', label: 'Visitor sales', icon: Footprints },
+      { href: '/portal-staff', label: 'Portal accounts', icon: UserCog },
     ],
   },
   {
@@ -53,6 +67,7 @@ const NAV_SECTIONS: Array<{ label: string; items: NavItem[] }> = [
       { href: '/payments', label: 'Payments', icon: Wallet },
       { href: '/expenses', label: 'Expenses', icon: TrendingDown },
       { href: '/reports', label: 'Reports', icon: BarChart3 },
+      { href: '/analytics', label: 'Analytics', icon: Activity },
     ],
   },
   {

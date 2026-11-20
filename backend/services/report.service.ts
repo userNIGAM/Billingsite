@@ -44,8 +44,15 @@ export async function salesReport(input: { from?: string; to?: string; groupBy: 
       { $match: match },
       {
         $group: {
-          _id: { itemId: '$itemId', name: '$itemNameSnapshot', servingSize: { $ifNull: ['$servingSize', 'FULL'] } },
+          _id: {
+            itemId: '$itemId',
+            name: '$itemNameSnapshot',
+            servingKey: { $ifNull: ['$servingKey', { $ifNull: ['$servingSize', 'FULL'] }] },
+          },
           itemName: { $first: '$itemNameSnapshot' },
+          servingKey: { $first: { $ifNull: ['$servingKey', { $ifNull: ['$servingSize', 'FULL'] }] } },
+          servingLabel: { $first: { $ifNull: ['$servingLabel', ''] } },
+          servingUnit: { $first: { $ifNull: ['$servingUnit', ''] } },
           servingSize: { $first: { $ifNull: ['$servingSize', 'FULL'] } },
           quantity: { $sum: '$quantity' },
           revenuePaisa: { $sum: '$totalPaisa' },
@@ -216,8 +223,15 @@ export async function itemsReport(input: { from?: string; to?: string }) {
     { $match: match },
     {
       $group: {
-        _id: { itemId: '$itemId', name: '$itemNameSnapshot', servingSize: { $ifNull: ['$servingSize', 'FULL'] } },
+        _id: {
+          itemId: '$itemId',
+          name: '$itemNameSnapshot',
+          servingKey: { $ifNull: ['$servingKey', { $ifNull: ['$servingSize', 'FULL'] }] },
+        },
         itemName: { $first: '$itemNameSnapshot' },
+        servingKey: { $first: { $ifNull: ['$servingKey', { $ifNull: ['$servingSize', 'FULL'] }] } },
+        servingLabel: { $first: { $ifNull: ['$servingLabel', ''] } },
+        servingUnit: { $first: { $ifNull: ['$servingUnit', ''] } },
         servingSize: { $first: { $ifNull: ['$servingSize', 'FULL'] } },
         quantity: { $sum: '$quantity' },
         revenuePaisa: { $sum: '$totalPaisa' },

@@ -14,12 +14,15 @@ import { useAsync } from '../../../hooks/useAsync';
 import { reportService, type ReportGroup } from '../../../lib/services/insightService';
 import { formatNPR } from '../../../utils/money';
 import { formatDate, startOfMonth, todayBusinessDate } from '../../../utils/date';
-import { servingSizeLabel } from '../../../types/api';
+import { servingLineLabel } from '../../../types/api';
 
-function ServingTag({ size }: { size?: 'HALF' | 'FULL' | null }) {
-  return size === 'HALF' ? (
-    <span className="ml-2 text-xs text-gray-500">{servingSizeLabel(size)}</span>
-  ) : null;
+function ServingTag({
+  row,
+}: {
+  row: { servingLabel?: string | null; servingUnit?: string | null; servingSize?: 'HALF' | 'FULL' | null };
+}) {
+  const label = servingLineLabel(row);
+  return label ? <span className="ml-2 text-xs text-gray-500">{label}</span> : null;
 }
 
 type Tab = 'sales' | 'items' | 'collections' | 'profit' | 'expenses' | 'customers' | 'offices' | 'outstanding';
@@ -123,7 +126,7 @@ function SalesReportView({ from, to }: { from: string; to: string }) {
                 <Tr key={idx}>
                   <Td>
                     {g.date ? formatDate(g.date) : g.itemName ?? String(g._id ?? '—')}
-                    <ServingTag size={g.servingSize} />
+                    <ServingTag row={g} />
                   </Td>
                   <Td align="right">{g.quantity ?? '—'}</Td>
                   <Td align="right">{formatNPR(g.revenuePaisa)}</Td>
@@ -159,10 +162,10 @@ function ItemsReportView({ from, to }: { from: string; to: string }) {
           </THead>
           <TBody>
             {report.data.map((r) => (
-              <Tr key={`${r.itemName}-${r.servingSize}`}>
+              <Tr key={`${r.itemName}-${r.servingKey ?? r.servingSize}`}>
                 <Td className="font-medium text-gray-900">
                   {r.itemName}
-                  <ServingTag size={r.servingSize} />
+                  <ServingTag row={r} />
                 </Td>
                 <Td align="right">{r.quantity}</Td>
                 <Td align="right">{formatNPR(r.revenuePaisa)}</Td>

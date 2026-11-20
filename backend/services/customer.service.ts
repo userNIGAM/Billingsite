@@ -1,6 +1,8 @@
+import mongoose from 'mongoose';
 import { Khata } from '../models/khata.model';
 import { Boss } from '../models/boss.model';
 import { Staff } from '../models/staff.model';
+import { Bill } from '../models/bill.model';
 import { escapeRegex, normalizeSearch } from '../utils/pagination';
 import { ApiError } from '../utils/ApiError';
 import { objectId } from '../validators/common';
@@ -302,3 +304,66 @@ export async function resolveConsumer(consumerType: ConsumerType, consumerId: st
     boss,
   };
 }
+
+/**
+ * The outstanding position for one payer key, used by the staff portal so a
+ * staff member can show a customer what they still owe BEFORE taking a new
+ * order. Mirrors the ledger's opening-balance rule: a migrated opening is only
+ * counted until the ledger's first bill exists (after that it is already
+ * folded into that bill's due, and adding it again would double-count).
+ */
+export async function consumerOutstanding(consumerType: ConsumerType, consumerId: string) {
+  const consumer = await resolveConsumer(consumerType, consumerId);
+  const payerStaffId = (consumer as { payerStaffId?: string | null }).payerStaffId ?? null;
+
+  const billAgg = await Bill.aggregate<{ due: number; total: number; paid: number; count: number }>([
+    {
+      $match: {
+        khataId: new mongoose.Types.ObjectId(consumer.khataId),
+        bossId: consumer.bossId ? new mongoose.Types.ObjectId(consumer.bossId) : null,
+        staffId: payerStaffId ? new mongoose.Types.ObjectId(payerStaffId) : null,
+        isVoided: false,
+      },
+    },
+    {
+      $group: {
+        _id: null,
+        due: { $sum: '$duePaisa' },
+        total: { $sum: '$totalPayablePaisa' },
+        paid: { $sum: '$paidPaisa' },
+        count: { $sum: 1 },
+      },
+    },
+  ]);
+
+  const bill = billAgg[0];
+  let openingBalancePaisa = 0;
+  if (!bill || bill.count === 0) {
+    if (consumerType === 'BOSS') {
+      const boss = consumer.bossId ? await Boss.findById(consumer.bossId).select('openingBalancePaisa').lean() : null;
+      openingBalancePaisa = boss?.openingBalancePaisa ?? 0;
+    } else if (consumerType === 'STAFF') {
+      const st = await Staff.findById(consumerId).select('openingBalancePaisa billingResponsibility').lean();
+      openingBalancePaisa = (st?.billingResponsibility ?? 'OFFICE') === 'SELF' ? st?.openingBalancePaisa ?? 0 : 0;
+    } else {
+      openingBalancePaisa = consumer.khata.openingBalancePaisa ?? 0;
+    }
+  }
+
+  return {
+    consumerType,
+    consumerId,
+    name: consumer.consumerName,
+    context: consumer.context,
+    khataId: consumer.khataId,
+    bossId: consumer.bossId,
+    staffId: payerStaffId,
+    billedPaisa: bill?.total ?? 0,
+    paidPaisa: bill?.paid ?? 0,
+    duePaisa: (bill?.due ?? 0) + openingBalancePaisa,
+    openingBalancePaisa,
+    billCount: bill?.count ?? 0,
+    status: consumer.khata.status as 'ACTIVE' | 'OFFLINE',
+  };
+}
+

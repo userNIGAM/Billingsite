@@ -25,21 +25,31 @@ function LoginForm() {
   const { setAdmin } = useAuth();
   const toast = useToast();
 
-  const [email, setEmail] = useState('');
+  const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  const nextPath = searchParams.get('next') || '/dashboard';
+  const requestedNext = searchParams.get('next');
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError('');
     setSubmitting(true);
     try {
-      const admin = await authService.login({ email: email.trim(), password });
+      const admin = await authService.login({ identifier: identifier.trim(), password });
       setAdmin(admin);
       toast.success(`Welcome back, ${admin.name}.`);
+      // One sign-in field serves both roles, so the default landing page has to
+      // follow the role: staff work in the portal, admins in the back office.
+      const isStaff = admin.role === 'STAFF';
+      const nextPath = isStaff
+        ? requestedNext && !requestedNext.startsWith('/dashboard')
+          ? requestedNext
+          : '/staff'
+        : requestedNext && !requestedNext.startsWith('/staff')
+          ? requestedNext
+          : '/dashboard';
       router.replace(nextPath);
       router.refresh();
     } catch (err) {
@@ -59,17 +69,18 @@ function LoginForm() {
     <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
       <div>
         <h2 className="text-sm font-semibold text-gray-900">Sign in</h2>
-        <p className="mt-0.5 text-xs text-gray-500">Use your administrator account.</p>
+        <p className="mt-0.5 text-xs text-gray-500">
+          Admins use their email; staff use their username or staff code.
+        </p>
       </div>
 
       <Input
-        label="Email"
-        type="email"
+        label="Email or staff code"
         autoComplete="username"
         required
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        placeholder="admin@example.com"
+        value={identifier}
+        onChange={(e) => setIdentifier(e.target.value)}
+        placeholder="admin@example.com · ramesh · STF-000123"
       />
       <Input
         label="Password"

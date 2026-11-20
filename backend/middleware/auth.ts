@@ -71,14 +71,17 @@ export async function requireAuth(req: Request, _res: Response, next: NextFuncti
   }
 }
 
-export function requireRole(role: 'ADMIN') {
+export function requireRole(...roles: Array<'ADMIN' | 'STAFF'>) {
   return (req: Request, _res: Response, next: NextFunction): void => {
-    if (req.admin?.role !== role) {
-      next(ApiError.forbidden('You do not have permission to perform this action.'));
+    if (!req.admin || !roles.includes(req.admin.role as 'ADMIN' | 'STAFF')) {
+      next(ApiError.forbidden('You do not have permission to perform this action.', 'FORBIDDEN_ROLE'));
       return;
     }
     next();
   };
 }
+
+/** Admin-only guard, used on every management/financial API prefix. */
+export const requireAdmin = requireRole('ADMIN');
 
 export { currentAdminInfo };

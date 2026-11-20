@@ -35,6 +35,17 @@ const consumptionTransactionSchema = new Schema(
     consumerContextSnapshot: { type: String, required: true, default: '' },
     itemId: { type: Schema.Types.ObjectId, ref: 'Item', required: true },
     itemNameSnapshot: { type: String, required: true },
+    // Stable id of the chosen serving option (the Item.servings subdocument id),
+    // or 'HALF'/'FULL' for legacy half/full-plate rows. This is what the daily
+    // read model keys on.
+    servingKey: { type: String, default: 'FULL', trim: true, maxlength: 64 },
+    // Readable snapshot of the serving at order time, e.g. "Half Plate",
+    // "500 ml", "1 Cup" — frozen so history is unaffected by later edits.
+    servingLabel: { type: String, default: '', trim: true, maxlength: 60 },
+    // Unit of measure snapshot, e.g. plate / cup / bottle / ml.
+    servingUnit: { type: String, default: '', trim: true, maxlength: 30 },
+    // Deprecated alias kept for backward-compatible display: 'HALF' when the
+    // chosen option is literally the half plate, otherwise 'FULL'.
     servingSize: { type: String, enum: SERVING_SIZES, default: 'FULL' },
     unitPricePaisa: { type: Number, required: true, min: 0 }, // SNAPSHOT
     unitCostPaisa: { type: Number, default: null, min: 0 }, // SNAPSHOT — real COGS
