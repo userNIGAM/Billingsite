@@ -6,6 +6,7 @@ import { PageHeader } from '../../../components/ui/PageHeader';
 import { Card, CardBody } from '../../../components/ui/Card';
 import { Button } from '../../../components/ui/Button';
 import { Input, Select } from '../../../components/ui/Input';
+import { SearchableSelect, type SearchableOption } from '../../../components/ui/SearchableSelect';
 import { Badge } from '../../../components/ui/Badge';
 import { Modal } from '../../../components/ui/Modal';
 import { Textarea } from '../../../components/ui/Input';
@@ -21,6 +22,25 @@ import { ApiError } from '../../../lib/apiClient';
 import type { DigitalChannel, Payment, PaymentMethod } from '../../../types/api';
 import { formatNPR, rupeesToPaisa } from '../../../utils/money';
 import { formatDate, todayBusinessDate } from '../../../utils/date';
+
+/** Same searchable options as the Bills screen. */
+type KhataOptionSource = {
+  _id: string;
+  name?: string;
+  displayName?: string;
+  type: string;
+  khataCode?: string;
+  phone?: string;
+};
+
+function toKhataOptions(khatas: KhataOptionSource[]): SearchableOption[] {
+  return khatas.map((k) => ({
+    value: k._id,
+    label: k.name ?? k.displayName ?? '',
+    hint: `${k.type}${k.khataCode ? ` · ${k.khataCode}` : ''}`,
+    keywords: `${k.khataCode ?? ''} ${k.phone ?? ''}`.trim(),
+  }));
+}
 
 export default function PaymentsPage() {
   return (
@@ -68,12 +88,14 @@ function PaymentsView() {
 
       <Card>
         <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2">
-          <Select label="Khata" value={khataId} onChange={(e) => { setKhataId(e.target.value); setPage(1); }}>
-            <option value="">All khatas</option>
-            {(khatas.data ?? []).map((k) => (
-              <option key={k._id} value={k._id}>{k.displayName}</option>
-            ))}
-          </Select>
+          <SearchableSelect
+            label="Khata"
+            options={toKhataOptions(khatas.data ?? [])}
+            value={khataId}
+            onChange={(next) => { setKhataId(next); setPage(1); }}
+            emptyOptionLabel="All khatas"
+            placeholder="Search by name, ID or phone…"
+          />
           <Select label="Method" value={method} onChange={(e) => { setMethod(e.target.value as PaymentMethod | ''); setPage(1); }}>
             <option value="">All methods</option>
             <option value="CASH">Cash</option>
@@ -145,6 +167,8 @@ function PaymentsView() {
           name: k.displayName,
           type: k.type,
           billingMode: k.billingMode ?? null,
+          khataCode: k.khataCode,
+          phone: k.phone,
         }))}
         onClose={() => setRecordOpen(false)}
         onSaved={() => {
@@ -176,7 +200,14 @@ function RecordPaymentModal({
   open: boolean;
   initialKhataId?: string;
   initialStaffId?: string;
-  khatas: Array<{ _id: string; name: string; type: string; billingMode: string | null }>;
+  khatas: Array<{
+    _id: string;
+    name: string;
+    type: string;
+    billingMode: string | null;
+    khataCode?: string;
+    phone?: string;
+  }>;
   onClose: () => void;
   onSaved: () => void;
 }) {
@@ -329,12 +360,14 @@ function RecordPaymentModal({
       }
     >
       <div className="flex flex-col gap-3">
-        <Select label="Khata" required value={khataId} onChange={(e) => { setKhataId(e.target.value); setOfficePayer(''); }}>
-          <option value="">Select a khata…</option>
-          {khatas.map((k) => (
-            <option key={k._id} value={k._id}>{k.name} ({k.type})</option>
-          ))}
-        </Select>
+        <SearchableSelect
+          label="Khata"
+          required
+          options={toKhataOptions(khatas)}
+          value={khataId}
+          onChange={(next) => { setKhataId(next); setOfficePayer(''); }}
+          placeholder="Type a name, khata ID or phone…"
+        />
 
         {selected?.type === 'OFFICE' ? (
           <Select label="Payment for" required value={officePayer} onChange={(e) => setOfficePayer(e.target.value)}>

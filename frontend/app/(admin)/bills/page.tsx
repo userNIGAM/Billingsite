@@ -7,6 +7,7 @@ import { PageHeader } from '../../../components/ui/PageHeader';
 import { Card } from '../../../components/ui/Card';
 import { Button } from '../../../components/ui/Button';
 import { Input, Select } from '../../../components/ui/Input';
+import { SearchableSelect, type SearchableOption } from '../../../components/ui/SearchableSelect';
 import { Badge, statusTone } from '../../../components/ui/Badge';
 import { Modal } from '../../../components/ui/Modal';
 import { Table, TBody, Td, Th, THead, Tr } from '../../../components/ui/Table';
@@ -21,6 +22,25 @@ import { ApiError } from '../../../lib/apiClient';
 import type { BillStatus } from '../../../types/api';
 import { formatNPR } from '../../../utils/money';
 import { formatDate, todayBusinessDate } from '../../../utils/date';
+
+/** Shared option builder so the filter and the modal search the same way. */
+type KhataOptionSource = {
+  _id: string;
+  name?: string;
+  displayName?: string;
+  type: string;
+  khataCode?: string;
+  phone?: string;
+};
+
+function toKhataOptions(khatas: KhataOptionSource[]): SearchableOption[] {
+  return khatas.map((k) => ({
+    value: k._id,
+    label: k.name ?? k.displayName ?? '',
+    hint: `${k.type}${k.khataCode ? ` · ${k.khataCode}` : ''}`,
+    keywords: `${k.khataCode ?? ''} ${k.phone ?? ''}`.trim(),
+  }));
+}
 
 export default function BillsPage() {
   return (
@@ -69,12 +89,14 @@ function BillsView() {
 
       <Card>
         <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2">
-          <Select label="Khata" value={khataId} onChange={(e) => { setKhataId(e.target.value); setPage(1); }}>
-            <option value="">All khatas</option>
-            {(khatas.data ?? []).map((k) => (
-              <option key={k._id} value={k._id}>{k.displayName}</option>
-            ))}
-          </Select>
+          <SearchableSelect
+            label="Khata"
+            options={toKhataOptions(khatas.data ?? [])}
+            value={khataId}
+            onChange={(next) => { setKhataId(next); setPage(1); }}
+            emptyOptionLabel="All khatas"
+            placeholder="Search by name, ID or phone…"
+          />
           <Select label="Status" value={status} onChange={(e) => { setStatus(e.target.value as BillStatus | ''); setPage(1); }}>
             <option value="">All statuses</option>
             <option value="UNPAID">Unpaid</option>
@@ -137,6 +159,8 @@ function BillsView() {
           name: k.displayName,
           type: k.type,
           billingMode: k.billingMode ?? null,
+          khataCode: k.khataCode,
+          phone: k.phone,
         }))}
         onClose={() => setGenerateOpen(false)}
         onGenerated={(billId) => {
@@ -159,7 +183,14 @@ function GenerateBillModal({
 }: {
   open: boolean;
   initialKhataId?: string;
-  khatas: Array<{ _id: string; name: string; type: string; billingMode: string | null }>;
+  khatas: Array<{
+    _id: string;
+    name: string;
+    type: string;
+    billingMode: string | null;
+    khataCode?: string;
+    phone?: string;
+  }>;
   onClose: () => void;
   onGenerated: (billId: string) => void;
 }) {
@@ -272,12 +303,19 @@ function GenerateBillModal({
       }
     >
       <div className="flex flex-col gap-3">
-        <Select label="Khata" required value={khataId} onChange={(e) => { setKhataId(e.target.value); setOfficePayer(''); setPeriodStartOverride(null); setPeriodEndOverride(null); }}>
-          <option value="">Select a khata…</option>
-          {khatas.map((k) => (
-            <option key={k._id} value={k._id}>{k.name} ({k.type})</option>
-          ))}
-        </Select>
+        <SearchableSelect
+          label="Khata"
+          required
+          options={toKhataOptions(khatas)}
+          value={khataId}
+          onChange={(next) => {
+            setKhataId(next);
+            setOfficePayer('');
+            setPeriodStartOverride(null);
+            setPeriodEndOverride(null);
+          }}
+          placeholder="Type a name, khata ID or phone…"
+        />
 
         {selected?.type === 'OFFICE' ? (
           <Select
