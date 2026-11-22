@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Card, CardBody, CardHeader } from '../../../components/ui/Card';
 import { Button } from '../../../components/ui/Button';
 import { Input } from '../../../components/ui/Input';
@@ -17,24 +17,29 @@ import { ApiError } from '../../../lib/apiClient';
 import { itemServings, servingLineLabel, type CustomerSearchResult, type Item, type ServingOption } from '../../../types/api';
 import { formatNPR } from '../../../utils/money';
 import { formatDate, todayBusinessDate } from '../../../utils/date';
-
-interface CartLine {
-  key: string;
-  item: Item;
-  option: ServingOption;
-  quantity: number;
-  consumer: CustomerSearchResult;
-  businessDate: string;
-}
-
-interface SelectedItem {
-  item: Item;
-  option: ServingOption;
-  quantity: number;
-}
+import {
+  clearBatchDraft,
+  readBatchDraft,
+  writeBatchDraft,
+  type BatchDraft,
+  type CartLine,
+  type SelectedItem,
+} from '../../../utils/batchDraft';
 
 function lineKey(itemId: string, servingKey: string): string {
   return `${itemId}:${servingKey}`;
+}
+
+/**
+ * A restored draft is a snapshot, so refresh its item/serving details from the
+ * live catalogue once loaded. Prices stay authoritative on the backend either
+ * way, but this keeps the queued amounts on screen accurate after a reload.
+ */
+function refreshItem<T extends { item: Item; option: ServingOption }>(line: T, items: Item[]): T {
+  const freshItem = items.find((item) => item._id === line.item._id);
+  if (!freshItem) return line;
+  const freshOption = itemServings(freshItem).find((option) => option._id === line.option._id);
+  return freshOption ? { ...line, item: freshItem, option: freshOption } : line;
 }
 
 /** Which ledger actually carries this person's khaja charge. */
@@ -81,6 +86,11 @@ export default function KhajaRecordPage() {
   const [selectedItems, setSelectedItems] = useState<SelectedItem[]>([]);
   const [cart, setCart] = useState<CartLine[]>([]);
   const [saving, setSaving] = useState(false);
+  // Draft state is restored after mount (localStorage is not available during
+  // SSR/prerender). Writes are gated until then so an empty first render can't
+  // wipe a saved draft.
+  const [draftReady, setDraftReady] = useState(false);
+  const [draftRestored, setDraftRestored] = useState(false);
 
   const items = useAsync((signal) => itemService.listActive(signal), []);
 
@@ -99,6 +109,41 @@ export default function KhajaRecordPage() {
     [selected?.consumerId],
     { enabled: Boolean(selected) }
   );
+
+  // Restore the unsaved batch after hydration. Reading storage during render
+  // would produce a server/client mismatch, so this runs only in the browser.
+  useEffect(() => {
+    const draft = readBatchDraft();
+    if (draft) {
+      if (draft.businessDate) setBusinessDate(draft.businessDate);
+      setCart(draft.cart);
+      setSelected(draft.selected);
+      setSelectedItems(draft.selectedItems);
+      setDraftRestored(
+        draft.cart.length > 0 || draft.selectedItems.length > 0 || Boolean(draft.selected)
+      );
+    }
+    setDraftReady(true);
+  }, []);
+
+  // Keep the draft in step with the queue and the person being picked.
+  useEffect(() => {
+    if (!draftReady) return;
+    if (cart.length === 0 && selectedItems.length === 0 && !selected) {
+      clearBatchDraft();
+      return;
+    }
+    const draft: BatchDraft = { version: 1, businessDate, cart, selected, selectedItems };
+    writeBatchDraft(draft);
+  }, [draftReady, businessDate, cart, selected, selectedItems]);
+
+  // Refresh snapshotted prices/options from the live item catalogue.
+  useEffect(() => {
+    if (!draftReady || !items.data) return;
+    const catalogue = items.data;
+    setCart((previous) => previous.map((line) => refreshItem(line, catalogue)));
+    setSelectedItems((previous) => previous.map((line) => refreshItem(line, catalogue)));
+  }, [draftReady, items.data]);
 
   const availableItems = items.data ?? [];
   const recentItemIds = [...new Set(
@@ -125,6 +170,16 @@ export default function KhajaRecordPage() {
     setQuery('');
     setItemQuery('');
     setSelectedItems([]);
+  }
+
+  function discardDraft() {
+    clearBatchDraft();
+    setCart([]);
+    setSelected(null);
+    setQuery('');
+    setItemQuery('');
+    setSelectedItems([]);
+    setDraftRestored(false);
   }
 
   function addItem(item: Item, option: ServingOption) {
@@ -195,9 +250,20 @@ export default function KhajaRecordPage() {
       }
     }
     setSaving(false);
+    // Update storage in the same tick as the state change so a quick reload
+    // can't re-offer lines that were just recorded. Failed lines stay drafted.
+    const remainingCart = failed.length === 0 ? [] : failed;
+    const stillHasDraft = remainingCart.length > 0 || selectedItems.length > 0 || Boolean(selected);
+    if (stillHasDraft) {
+      writeBatchDraft({ version: 1, businessDate, cart: remainingCart, selected, selectedItems });
+    } else {
+      clearBatchDraft();
+    }
+
     if (failed.length === 0) {
       toast.success(`Recorded ${ok} ${ok === 1 ? 'entry' : 'entries'}.`);
       setCart([]);
+      setDraftRestored(false);
     } else {
       setCart(failed);
       toast.error(`${failed.length} line(s) failed: ${firstError}`);
@@ -377,6 +443,16 @@ export default function KhajaRecordPage() {
             </Button>
           }
         />
+        {draftRestored ? (
+          <div className="flex flex-col gap-2 border-b border-amber-100 bg-amber-50 px-4 py-3 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+            <span>
+              Unsaved batch restored from this browser. It stays here until you save it or discard it.
+            </span>
+            <Button variant="ghost" size="sm" onClick={discardDraft}>
+              Discard draft
+            </Button>
+          </div>
+        ) : null}
         {cart.length === 0 ? (
           <EmptyState title="No orders in this batch" description="Add a person's items above to start a batch." />
         ) : (
