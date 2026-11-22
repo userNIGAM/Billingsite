@@ -52,7 +52,7 @@ const NAV_SECTIONS: Array<{ label: string; items: NavItem[] }> = [
  */
 export function StaffShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { admin, logout } = useAuth();
+  const { admin, logout, verifying } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isActive = (href: string) =>
@@ -190,6 +190,9 @@ export function StaffShell({ children }: { children: React.ReactNode }) {
             <span className="text-sm font-medium text-gray-800">
               {allItems.find((item) => isActive(item.href))?.label ?? 'My day'}
             </span>
+            {verifying ? (
+              <span className="hidden text-xs text-amber-600 sm:inline">Reconnecting…</span>
+            ) : null}
           </div>
         </header>
 

@@ -90,7 +90,7 @@ const MOBILE_NAV: NavItem[] = [
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { admin, logout } = useAuth();
+  const { admin, logout, verifying } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -218,6 +218,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <span className="text-sm font-medium text-gray-800">
               {NAV_SECTIONS.flatMap((section) => section.items).find((item) => isActive(item.href))?.label ?? 'Dashboard'}
             </span>
+            {verifying ? (
+              <span className="hidden text-xs text-amber-600 sm:inline">Reconnecting…</span>
+            ) : null}
           </div>
         </header>
 

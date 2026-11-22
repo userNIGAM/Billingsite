@@ -1,5 +1,6 @@
 import request from 'supertest';
 import { createApp } from '../app';
+import { todayBusinessDate } from '../utils/date';
 
 /**
  * Regression net for the four list routes the staff portal and the two admin
@@ -198,7 +199,10 @@ describe('portal list routes: mounting, contract and validation', () => {
   });
 
   describe('visitor orders respect the date range and server-side totals', () => {
-    const today = new Date().toISOString().slice(0, 10);
+    // Must match the backend's Asia/Kathmandu business date, not UTC — near
+    // midnight UTC they are different days and the filter legitimately hides
+    // the just-created order.
+    const today = todayBusinessDate();
 
     it('lists a sale inside the range and hides it outside', async () => {
       const created = await staff.post('/api/visitor-orders').send({

@@ -1,16 +1,22 @@
 import { env } from './config/env';
-import { connectDB, disconnectDB } from './config/db';
+import { connectDB, disconnectDB, migrateStaffPayerIndexes } from './config/db';
 import { createApp } from './app';
 import { logger } from './utils/logger';
 import { startRetentionScheduler } from './services/retention.service';
 
 async function main(): Promise<void> {
-  await connectDB();
+  // Connect first, but don't let index housekeeping delay the first request on
+  // a cold Render boot. It runs right after the listener is up.
+  await connectDB({ skipMigration: true });
 
   const app = createApp();
 
   const server = app.listen(env.port, () => {
     logger.info(`Canteen Khata API listening on port ${env.port} [${env.nodeEnv}]`);
+  });
+
+  void migrateStaffPayerIndexes().catch((err: unknown) => {
+    logger.error('Index migration failed', err);
   });
 
   // Automatic monthly/detail retention. Unref'd timers never block shutdown.

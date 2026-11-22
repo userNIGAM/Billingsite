@@ -330,6 +330,15 @@ Next.js frontend  →  Express/Node backend  →  MongoDB Atlas
 - Frontend (Vercel, root `frontend`): env `BACKEND_URL=https://billingsite.onrender.com`,
   and `COOKIE_NAME` if the backend sets one. `NEXT_PUBLIC_API_URL` is no
   longer used; the browser always calls the same-origin `/api`.
+- Render's free web service sleeps after ~15 minutes of inactivity. The first
+  request after that has to wake the container and reconnect to Atlas, which
+  can take tens of seconds (or minutes on a bad network). For a snappy first
+  load, either move the API to an always-paid plan or ping
+  `https://billingsite.onrender.com/api/health` every 10 minutes from an
+  external uptime checker. The UI now caches only the last profile in
+  `sessionStorage` for instant repaint and re-checks `/auth/me` in the
+  background; the cookie remains the source of truth and every API call is
+  still authorized server-side.
 - Take regular MongoDB backups (Atlas has automated backups on paid tiers;
   for self-hosted Mongo use `mongodump` on a schedule).
 

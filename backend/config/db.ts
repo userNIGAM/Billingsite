@@ -9,7 +9,7 @@ mongoose.set('strictQuery', true);
 
 let isConnected = false;
 
-async function migrateStaffPayerIndexes(): Promise<void> {
+export async function migrateStaffPayerIndexes(): Promise<void> {
   const obsoleteIndexes = [
     { model: Bill, name: 'khataId_1_bossId_1_periodStart_1_periodEnd_1' },
     { model: DailyConsumption, name: 'consumerId_1_bossId_1_businessDate_1_itemId_1_unitPricePaisa_1' },
@@ -30,7 +30,7 @@ async function migrateStaffPayerIndexes(): Promise<void> {
   await Promise.all([Bill.createIndexes(), DailyConsumption.createIndexes()]);
 }
 
-export async function connectDB(): Promise<void> {
+export async function connectDB(options: { skipMigration?: boolean } = {}): Promise<void> {
   if (isConnected) return;
 
   mongoose.connection.on('connected', () => {
@@ -56,7 +56,10 @@ export async function connectDB(): Promise<void> {
     }
     throw error;
   }
-  await migrateStaffPayerIndexes();
+  // Index checks are round-trips to Atlas. The server starts listening before
+  // them so a cold boot can answer requests immediately; callers that rely on
+  // index state (tests, seed scripts) keep the default synchronous behaviour.
+  if (!options.skipMigration) await migrateStaffPayerIndexes();
   isConnected = true;
 }
 
