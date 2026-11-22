@@ -35,6 +35,10 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true,
+  // Keep security-advisory upgrade reminders enabled for this app.
+  experimental: {
+    agentUpgrade: 'security',
+  },
   allowedDevOrigins: ['192.168.100.33'],
   async rewrites() {
     return [{ source: '/api/:path*', destination: `${backendUrl}/api/:path*` }];
