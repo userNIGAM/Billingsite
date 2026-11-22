@@ -134,10 +134,14 @@ export const consumptionService = {
   async list(
     params: {
       date?: string;
+      from?: string;
+      to?: string;
       khataId?: string;
       bossId?: string;
+      staffId?: string;
       consumerId?: string;
       itemId?: string;
+      entryType?: 'ORDER' | 'REVERSAL';
       page?: number;
       limit?: number;
     },

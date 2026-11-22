@@ -1,6 +1,7 @@
 import { apiClient } from '../apiClient';
 import { paged, unwrap, type ListResult } from './base';
 import type {
+  AccountSearchResult,
   CanteenProfile,
   ConsumerType,
   CustomerOutstanding,
@@ -19,6 +20,34 @@ export interface OutstandingRow {
   lastPaymentDate: string | null;
 }
 
+export interface DashboardRecentOrder {
+  _id: string;
+  transactionCode: string;
+  consumerType: string;
+  consumerName: string;
+  consumerContext: string;
+  itemName: string;
+  servingLabel: string;
+  quantity: number;
+  totalPaisa: number;
+  businessDate: string;
+  createdAt: string;
+}
+
+export interface DashboardRecentPayment {
+  _id: string;
+  paymentCode: string;
+  khataId: string;
+  khataName: string;
+  payerName: string;
+  amountPaisa: number;
+  method: string;
+  digitalChannel: string | null;
+  paymentDate: string;
+  reference: string;
+  createdAt: string;
+}
+
 export interface DashboardOverview {
   todaySalesPaisa: number;
   monthSalesPaisa: number;
@@ -30,6 +59,18 @@ export interface DashboardOverview {
   activeIndividuals: number;
   collectionsToday: { cash: number; digital: number; other: number; total: number };
   collectionsMonth: { cash: number; digital: number; other: number; total: number };
+  totalOrders: number;
+  totalCollectionsPaisa: number;
+  billStatus: {
+    unpaid: number;
+    partiallyPaid: number;
+    paid: number;
+    overpaid: number;
+    voided: number;
+  };
+  recentOrders: DashboardRecentOrder[];
+  recentPayments: DashboardRecentPayment[];
+  topOutstanding: OutstandingRow[];
   profitLoss: {
     revenuePaisa: number;
     cogsPaisa: number;
@@ -66,6 +107,21 @@ export const dashboardService = {
       signal
     );
     return paged(data, meta);
+  },
+};
+
+/**
+ * Global account search across individuals, offices, bosses and staff. Used by
+ * the dashboard "Search khata" box; matches name, phone and khata code.
+ */
+export const accountService = {
+  async search(q: string, includeOffline = true, signal?: AbortSignal): Promise<AccountSearchResult[]> {
+    const data = await apiClient.get<{ accounts: AccountSearchResult[] }>(
+      '/khatas/search',
+      { q, includeOffline, limit: 12 },
+      signal
+    );
+    return data.accounts ?? [];
   },
 };
 

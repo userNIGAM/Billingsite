@@ -11,6 +11,7 @@ import {
   archiveKhata,
   khataSummary,
 } from '../services/khata.service';
+import { searchAccounts, khataLedgerSummary } from '../services/account.service';
 
 export const create = asyncHandler(async (req: Request, res: Response) => {
   // createKhata already returns { khata, defaultBossId, duePaisa } — wrapping it
@@ -52,5 +53,30 @@ export const archive = asyncHandler(async (req: Request, res: Response) => {
 
 export const summary = asyncHandler(async (req: Request, res: Response) => {
   const result = await khataSummary(req.params.id, req.query.from as string | undefined, req.query.to as string | undefined);
+  sendSuccess(res, result);
+});
+
+/**
+ * Unified account search across individuals, offices, bosses and staff.
+ * Declared before `/:id` in the router so "search" is never captured as an id.
+ */
+export const search = asyncHandler(async (req: Request, res: Response) => {
+  const q = (req.query.q as string | undefined) ?? '';
+  const includeOffline = req.query.includeOffline !== 'false';
+  const limit = Number(req.query.limit ?? 12);
+  const accounts = await searchAccounts(q, { includeOffline, limit });
+  sendSuccess(res, { accounts });
+});
+
+/** Whole-ledger totals for the order/payment/bill tabs. */
+export const ledgerSummary = asyncHandler(async (req: Request, res: Response) => {
+  const result = await khataLedgerSummary(req.params.id, {
+    from: req.query.from as string | undefined,
+    to: req.query.to as string | undefined,
+    itemId: req.query.itemId as string | undefined,
+    bossId: req.query.bossId as string | undefined,
+    staffId: req.query.staffId as string | undefined,
+    consumerId: req.query.consumerId as string | undefined,
+  });
   sendSuccess(res, result);
 });

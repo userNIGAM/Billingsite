@@ -320,11 +320,73 @@ export interface CustomerSearchResult {
   name: string;
   context: string;
   khataId: string;
+  /** Human-facing account code; disambiguates people with the same name. */
+  khataCode: string;
   khataName: string;
   bossId: string | null;
   isOfficeDirect: boolean;
   billingResponsibility?: 'OFFICE' | 'SELF';
   status: 'ACTIVE' | 'OFFLINE' | 'INACTIVE';
+}
+
+/**
+ * One row of the global "Search khata" results (backend/services/account.service).
+ * Unlike `CustomerSearchResult`, this also covers offices and carries the
+ * account's own outstanding balance so the dashboard can rank by due.
+ */
+export interface AccountSearchResult {
+  accountType: 'INDIVIDUAL' | 'OFFICE' | 'BOSS' | 'STAFF';
+  accountId: string;
+  name: string;
+  khataId: string;
+  khataCode: string;
+  khataName: string;
+  officeName: string | null;
+  bossId: string | null;
+  bossName: string | null;
+  phone: string;
+  status: 'ACTIVE' | 'OFFLINE' | 'INACTIVE';
+  billingResponsibility: 'OFFICE' | 'SELF' | null;
+  billingMode: string | null;
+  duePaisa: number;
+  context: string;
+}
+
+/** Whole-ledger totals for a khata profile's tabs. */
+export interface KhataLedgerSummary {
+  orderTotals: { count: number; quantity: number; amountPaisa: number };
+  paymentTotals: {
+    count: number;
+    amountPaisa: number;
+    cashPaisa: number;
+    digitalPaisa: number;
+    otherPaisa: number;
+  };
+  billTotals: {
+    count: number;
+    billedTotalPaisa: number;
+    paidPaisa: number;
+    outstandingPaisa: number;
+    unpaid: number;
+    partiallyPaid: number;
+    paid: number;
+    overpaid: number;
+  };
+}
+
+/** Staff profile ledger returned by GET /staff/:id/summary. */
+export interface StaffSummary {
+  staff: Staff & {
+    khataName: string;
+    khataCode: string;
+    bossName: string;
+    bossPhone: string;
+    officeStatus: string;
+  };
+  duePaisa: number;
+  bills: Bill[];
+  payments: Payment[];
+  consumption: ConsumptionTransaction[];
 }
 
 export interface Admin {

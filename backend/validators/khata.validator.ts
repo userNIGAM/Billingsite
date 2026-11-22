@@ -104,6 +104,33 @@ export const khataListQuerySchema = z.object({
   limit: pageQuery.limit,
 });
 
+/** Global account search (dashboard "Search khata"). */
+export const accountSearchQuerySchema = z.object({
+  q: z.string().trim().max(100).default(''),
+  // The dashboard deliberately includes offline/archived accounts so they can
+  // still be inspected; the khaja picker passes includeOffline=false.
+  includeOffline: z
+    .string()
+    .optional()
+    .transform((value) => value !== 'false'),
+  limit: z.coerce.number().int().min(1).max(50).optional().default(12),
+});
+
+/** Totals for a khata ledger, optionally narrowed to one payer/date/item. */
+export const ledgerSummaryQuerySchema = z
+  .object({
+    from: dateStr.optional(),
+    to: dateStr.optional(),
+    itemId: objectId.optional(),
+    bossId: objectId.optional(),
+    staffId: objectId.optional(),
+    consumerId: objectId.optional(),
+  })
+  .refine((v) => !v.from || !v.to || v.from <= v.to, {
+    message: '"from" must not be after "to"',
+    path: ['from'],
+  });
+
 // Optional from/to window for the summary rollup. Both are optional so the UI
 // can request a lifetime total with no query string at all.
 export const khataSummaryQuerySchema = z

@@ -27,10 +27,14 @@ export const voidConsumptionSchema = z.object({
 export const consumptionIdParamSchema = z.object({ id: objectId });
 export const consumptionListQuerySchema = z.object({
   date: dateStr.optional(),
+  from: dateStr.optional(),
+  to: dateStr.optional(),
   khataId: objectId.optional(),
   bossId: objectId.optional(),
+  staffId: objectId.optional(),
   consumerId: objectId.optional(),
   itemId: objectId.optional(),
+  entryType: z.enum(['ORDER', 'REVERSAL']).optional(),
   page: pageQuery.page,
   limit: pageQuery.limit,
 });

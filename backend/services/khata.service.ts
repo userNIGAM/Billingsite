@@ -13,7 +13,7 @@ import { runInTransaction } from '../utils/transaction';
 import { nextKhataCode } from './counter.service';
 import { writeAuditLog } from './audit.service';
 import { periodContaining } from './period.service';
-import { countStaffByBoss, setAllStaffByKhata } from './office.service';
+import { countStaffByBoss, setAllStaffByKhata, listStaff } from './office.service';
 import { assertStaffOpening, unbilledOpeningByKhata } from './opening.service';
 import type { CurrentAdmin } from '../middleware/auth';
 
@@ -224,7 +224,13 @@ export async function listKhatas(params: {
   if (params.status) filter.status = params.status;
   if (params.q && params.q.trim() !== '') {
     const safe = escapeRegex(normalizeSearch(params.q));
-    filter.searchName = { $regex: safe };
+    const rawSafe = escapeRegex(params.q.trim());
+    // The list screen advertises "Name, code, or phone", so match all three.
+    filter.$or = [
+      { searchName: { $regex: safe } },
+      { khataCode: { $regex: safe, $options: 'i' } },
+      { phone: { $regex: rawSafe, $options: 'i' } },
+    ];
   }
 
   const [khatas, total] = await Promise.all([
@@ -274,14 +280,17 @@ export async function getKhataDetail(id: string) {
   );
 
   let bosses: Array<{ _id: string; name: string; phone: string; address: string; openingBalancePaisa: number; isDefault: boolean; status: string; duePaisa: number; staffCount: number }> = [];
+  let staff: Awaited<ReturnType<typeof listStaff>>['rows'] = [];
   if (khata.type === 'OFFICE') {
     const bossDocs = await Boss.find({ khataId: khata._id }).lean();
     const bossIds = bossDocs.map((b) => String(b._id));
-    const [bossDues, staffCounts, bossBillCounts] = await Promise.all([
+    const [bossDues, staffCounts, bossBillCounts, staffList] = await Promise.all([
       getBossDueMap(bossIds),
       countStaffByBoss(bossIds),
       bossBillCountMap(bossIds),
+      listStaff({ khataId: id, page: 1, limit: 100 }),
     ]);
+    staff = staffList.rows;
     bosses = bossDocs.map((b) => {
       const id = String(b._id);
       // Boss opening shows as due only until their first group bill exists.
@@ -312,6 +321,7 @@ export async function getKhataDetail(id: string) {
     duePaisa: due,
     currentPeriod,
     bosses,
+    staff,
   };
 }
 

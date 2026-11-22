@@ -15,6 +15,8 @@ export interface CustomerSearchResult {
   name: string;
   context: string; // e.g. "ABC Office • Boss: Ram" | "Individual"
   khataId: string;
+  /** Human-facing account code, shown in the picker to disambiguate similar names. */
+  khataCode: string;
   bossId: string | null;
   khataName: string;
   isOfficeDirect: boolean;
@@ -26,19 +28,35 @@ export interface CustomerSearchResult {
  * Unified search across individuals, office bosses and staff (§40, E-11).
  * Offline/inactive accounts are excluded by default so the Khaja picker can
  * never accidentally charge someone who isn't ordering (E-7, Rule 1).
+ *
+ * Matches name, phone and khata code. Typing an office name/code/phone also
+ * surfaces that office's default boss and its staff, so the right person can be
+ * picked even when several people share a name.
  */
 export async function searchCustomers(q: string, includeOffline = false): Promise<CustomerSearchResult[]> {
   const term = q.trim();
   const safe = escapeRegex(normalizeSearch(term));
+  // Phone numbers are stored without spaces; strip them from the query too.
+  const phoneTerm = escapeRegex(term.replace(/\s+/g, ''));
+  const textOrPhoneOrCode = term
+    ? {
+        $or: [
+          { searchName: { $regex: safe } },
+          { phone: { $regex: phoneTerm, $options: 'i' } },
+          { khataCode: { $regex: safe, $options: 'i' } },
+        ],
+      }
+    : {};
 
   const khataFilter: Record<string, unknown> = { type: 'INDIVIDUAL' };
   if (!includeOffline) khataFilter.status = 'ACTIVE';
 
   const [individuals, offices] = await Promise.all([
-    Khata.find<{ _id: unknown; displayName: string; status: string }>(
-      term ? { ...khataFilter, searchName: { $regex: safe } } : khataFilter
-    )
-      .select('displayName status')
+    Khata.find<{ _id: unknown; displayName: string; status: string; khataCode: string }>({
+      ...khataFilter,
+      ...textOrPhoneOrCode,
+    })
+      .select('displayName status khataCode')
       .limit(20)
       .lean(),
     // Every office matching the term (any billingMode): the ids also feed the
@@ -46,12 +64,18 @@ export async function searchCustomers(q: string, includeOffline = false): Promis
     // searchable, while the OFFICE consumer rows are only emitted for
     // DIRECT/MIXED ledgers.
     term
-      ? Khata.find<{ _id: unknown; displayName: string; status: string; billingMode: string | null }>({
+      ? Khata.find<{
+          _id: unknown;
+          displayName: string;
+          status: string;
+          billingMode: string | null;
+          khataCode: string;
+        }>({
           type: 'OFFICE',
           ...(includeOffline ? {} : { status: 'ACTIVE' }),
-          searchName: { $regex: safe },
+          ...textOrPhoneOrCode,
         })
-          .select('displayName status billingMode')
+          .select('displayName status billingMode khataCode')
           .limit(20)
           .lean()
       : Promise.resolve([]),
@@ -64,6 +88,7 @@ export async function searchCustomers(q: string, includeOffline = false): Promis
           ? {
               $or: [
                 { searchName: { $regex: safe } },
+                { phone: { $regex: phoneTerm, $options: 'i' } },
                 ...(offices.length > 0
                   ? [{ khataId: { $in: offices.map((office) => office._id) }, isDefault: true }]
                   : []),
@@ -87,6 +112,7 @@ export async function searchCustomers(q: string, includeOffline = false): Promis
         _id: r._id,
         name: r.name,
         khataId: r.khataId,
+        khataCode: r.khata.khataCode,
         khataName: r.khata.displayName,
         isDefault: r.isDefault,
         status: r.status,
@@ -94,7 +120,20 @@ export async function searchCustomers(q: string, includeOffline = false): Promis
     ),
 
     Staff.aggregate([
-      { $match: term ? { searchName: { $regex: safe } } : {} },
+      {
+        $match: term
+          ? {
+              $or: [
+                { searchName: { $regex: safe } },
+                { phone: { $regex: phoneTerm, $options: 'i' } },
+                // Typing the office name/code/phone should find its staff too.
+                ...(offices.length > 0
+                  ? [{ khataId: { $in: offices.map((office) => office._id) } }]
+                  : []),
+              ],
+            }
+          : {},
+      },
       {
         $lookup: {
           from: 'khatas',
@@ -130,6 +169,7 @@ export async function searchCustomers(q: string, includeOffline = false): Promis
         _id: r._id,
         name: r.name,
         khataId: r.khataId,
+        khataCode: r.khata.khataCode,
         bossId: r.bossId ?? null,
         khataName: r.khata.displayName,
         bossName: r.boss?.name ?? null,
@@ -148,6 +188,7 @@ export async function searchCustomers(q: string, includeOffline = false): Promis
       name: khata.displayName,
       context: 'Individual',
       khataId: String(khata._id),
+      khataCode: khata.khataCode,
       bossId: null,
       khataName: khata.displayName,
       isOfficeDirect: false,
@@ -165,6 +206,7 @@ export async function searchCustomers(q: string, includeOffline = false): Promis
       name: office.displayName,
       context: 'Office account',
       khataId: String(office._id),
+      khataCode: office.khataCode,
       bossId: null,
       khataName: office.displayName,
       isOfficeDirect: true,
@@ -180,6 +222,7 @@ export async function searchCustomers(q: string, includeOffline = false): Promis
       name: isOfficeDirect ? String(boss.khataName) : String(boss.name),
       context: isOfficeDirect ? 'Office account' : String(boss.khataName),
       khataId: String(boss.khataId),
+      khataCode: String(boss.khataCode ?? ''),
       bossId: String(boss._id),
       khataName: String(boss.khataName),
       isOfficeDirect,
@@ -195,6 +238,7 @@ export async function searchCustomers(q: string, includeOffline = false): Promis
       name: String(staff.name),
       context: `${staff.khataName} • ${group}${staff.billingResponsibility === 'SELF' ? ' • Pays personally' : ''}`,
       khataId: String(staff.khataId),
+      khataCode: String(staff.khataCode ?? ''),
       bossId: staff.bossId ? String(staff.bossId) : null,
       khataName: String(staff.khataName),
       isOfficeDirect: false,

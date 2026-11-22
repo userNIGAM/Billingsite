@@ -79,6 +79,15 @@ const NAV_SECTIONS: Array<{ label: string; items: NavItem[] }> = [
   },
 ];
 
+/** The five highest-traffic destinations, pinned to the bottom on phones. */
+const MOBILE_NAV: NavItem[] = [
+  { href: '/dashboard', label: 'Home', icon: LayoutDashboard },
+  { href: '/khaja', label: 'Khaja', icon: UtensilsCrossed },
+  { href: '/khatas', label: 'Khatas', icon: BookUser },
+  { href: '/bills', label: 'Bills', icon: ReceiptText },
+  { href: '/payments', label: 'Pay', icon: Wallet },
+];
+
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { admin, logout } = useAuth();
@@ -194,7 +203,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </div>
       ) : null}
 
-      <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col pb-16 lg:pb-0">
         <header className="sticky top-0 z-30 flex h-14 items-center border-b border-gray-200 bg-white px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             {/* Mobile navigation */}
@@ -218,6 +227,29 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           Khaja Ghar · Canteen Management
         </footer>
       </div>
+
+      {/* Mobile bottom navigation — large touch targets, always one tap away. */}
+      <nav
+        aria-label="Quick navigation"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-gray-200 bg-white/95 backdrop-blur lg:hidden"
+      >
+        <div className="mx-auto grid max-w-lg grid-cols-5">
+          {MOBILE_NAV.map(({ href, label, icon: Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={isActive(href) ? 'page' : undefined}
+              className={cn(
+                'flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors',
+                isActive(href) ? 'text-brand-700' : 'text-gray-500 hover:text-gray-900'
+              )}
+            >
+              <Icon className="h-5 w-5" />
+              {label}
+            </Link>
+          ))}
+        </div>
+      </nav>
     </div>
   );
 }

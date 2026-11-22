@@ -344,23 +344,39 @@ export async function voidConsumption(transactionId: string, reason: string, adm
 
 export async function listConsumptions(params: {
   date?: string;
+  from?: string;
+  to?: string;
   khataId?: string;
   bossId?: string;
+  staffId?: string;
   consumerId?: string;
   itemId?: string;
+  entryType?: 'ORDER' | 'REVERSAL';
   page: number;
   limit: number;
 }) {
   const filter: Record<string, unknown> = {};
   if (params.date) filter.businessDate = params.date;
+  else if (params.from || params.to) {
+    filter.businessDate = {
+      ...(params.from ? { $gte: params.from } : {}),
+      ...(params.to ? { $lte: params.to } : {}),
+    };
+  }
   if (params.khataId) filter.khataId = params.khataId;
   if (params.bossId) filter.bossId = params.bossId;
+  // A staff member can appear as either the payer (SELF) or the consumer
+  // (an office-paid staff order). The khata profile wants both.
+  if (params.staffId) {
+    filter.$or = [{ payerStaffId: params.staffId }, { consumerId: params.staffId }];
+  }
   if (params.consumerId) filter.consumerId = params.consumerId;
   if (params.itemId) filter.itemId = params.itemId;
+  if (params.entryType) filter.entryType = params.entryType;
 
   const [rows, total] = await Promise.all([
     ConsumptionTransaction.find(filter)
-      .sort({ occurredAt: -1 })
+      .sort({ businessDate: -1, occurredAt: -1 })
       .skip((params.page - 1) * params.limit)
       .limit(params.limit)
       .lean(),

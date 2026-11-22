@@ -3,6 +3,7 @@ import { Boss } from '../models/boss.model';
 import { Khata } from '../models/khata.model';
 import { Staff } from '../models/staff.model';
 import { Bill } from '../models/bill.model';
+import { Payment } from '../models/payment.model';
 import { ConsumptionTransaction } from '../models/consumptionTransaction.model';
 import { ApiError } from '../utils/ApiError';
 import { validateDateStr, todayBusinessDate } from '../utils/date';
@@ -233,10 +234,27 @@ export async function bossSummary(id: string) {
   const boss = await Boss.findById(id).lean();
   if (!boss) throw ApiError.notFound('Boss not found.', 'BOSS_NOT_FOUND');
 
-  const [due, transactions, billCount] = await Promise.all([
+  const [due, transactions, billCount, bills, payments, recentOrders, staffRows] = await Promise.all([
     getBossDue(boss._id.toString()),
     ConsumptionTotal(boss._id.toString()),
     Bill.countDocuments({ bossId: boss._id, staffId: null, isVoided: false }),
+    Bill.find({ bossId: boss._id, staffId: null, isVoided: false })
+      .sort({ periodStart: -1, createdAt: -1 })
+      .limit(12)
+      .lean(),
+    Payment.find({ bossId: boss._id, isVoided: false })
+      .sort({ paymentDate: -1, createdAt: -1 })
+      .limit(12)
+      .lean(),
+    ConsumptionTransaction.find({
+      bossId: boss._id,
+      entryType: 'ORDER',
+      status: 'ACTIVE',
+    })
+      .sort({ businessDate: -1, createdAt: -1 })
+      .limit(12)
+      .lean(),
+    Staff.find({ bossId: boss._id }).sort({ name: 1 }).lean(),
   ]);
 
   const openingShown = billCount === 0 ? (boss.openingBalancePaisa ?? 0) : 0;
@@ -245,6 +263,17 @@ export async function bossSummary(id: string) {
     boss: { ...boss, _id: String(boss._id), openingBalancePaisa: boss.openingBalancePaisa ?? 0, address: boss.address ?? '' },
     duePaisa: due + openingShown,
     consumptionTotalPaisa: transactions,
+    staff: staffRows.map((person) => ({
+      ...person,
+      _id: String(person._id),
+      khataId: String(person.khataId),
+      bossId: person.bossId ? String(person.bossId) : null,
+      billingResponsibility: person.billingResponsibility ?? 'OFFICE',
+      openingBalancePaisa: person.openingBalancePaisa ?? 0,
+    })),
+    bills,
+    payments,
+    consumption: recentOrders,
   };
 }
 
@@ -544,12 +573,20 @@ export async function listStaff(params: {
 export async function staffSummary(id: string) {
   const staff = await Staff.findById(id).lean();
   if (!staff) throw ApiError.notFound('Staff member not found.', 'STAFF_NOT_FOUND');
-  const rows = await Bill.aggregate<{ total: number; count: number }>([
-    { $match: { staffId: staff._id, isVoided: false } },
-    { $group: { _id: null, total: { $sum: '$duePaisa' }, count: { $sum: 1 } } },
+  const [rows, khata, boss, bills, payments, recentOrders] = await Promise.all([
+    Bill.aggregate<{ total: number; count: number }>([
+      { $match: { staffId: staff._id, isVoided: false } },
+      { $group: { _id: null, total: { $sum: '$duePaisa' }, count: { $sum: 1 } } },
+    ]),
+    Khata.findById(staff.khataId).select('displayName khataCode type status billingMode').lean(),
+    staff.bossId ? Boss.findById(staff.bossId).select('name phone status').lean() : Promise.resolve(null),
+    Bill.find({ staffId: staff._id, isVoided: false }).sort({ periodStart: -1, createdAt: -1 }).limit(12).lean(),
+    Payment.find({ staffId: staff._id, isVoided: false }).sort({ paymentDate: -1, createdAt: -1 }).limit(12).lean(),
+    ConsumptionTransaction.find({ consumerId: staff._id, entryType: 'ORDER', status: 'ACTIVE' })
+      .sort({ businessDate: -1, createdAt: -1 })
+      .limit(12)
+      .lean(),
   ]);
-  const khata = await Khata.findById(staff.khataId).select('displayName').lean();
-  const boss = staff.bossId ? await Boss.findById(staff.bossId).select('name').lean() : null;
   const billingResponsibility = staff.billingResponsibility ?? 'OFFICE';
   const openingShown =
     billingResponsibility === 'SELF' && (rows[0]?.count ?? 0) === 0
@@ -564,9 +601,15 @@ export async function staffSummary(id: string) {
       billingResponsibility,
       openingBalancePaisa: staff.openingBalancePaisa ?? 0,
       khataName: khata?.displayName ?? '',
+      khataCode: khata?.khataCode ?? '',
       bossName: boss?.name ?? '',
+      bossPhone: boss?.phone ?? '',
+      officeStatus: khata?.status ?? 'ACTIVE',
     },
     duePaisa: (rows[0]?.total ?? 0) + openingShown,
+    bills,
+    payments,
+    consumption: recentOrders,
   };
 }
 

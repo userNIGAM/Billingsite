@@ -39,7 +39,8 @@ function BillsView() {
   const [staffId] = useState(searchParams.get('staffId') ?? '');
   const [status, setStatus] = useState<BillStatus | ''>('');
   const [page, setPage] = useState(1);
-  const [generateOpen, setGenerateOpen] = useState(false);
+  // A khata profile's "Generate bill" action deep-links here with generate=1.
+  const [generateOpen, setGenerateOpen] = useState(searchParams.get('generate') === '1');
 
   const khatas = useAsync((signal) => khataService.listAll({}, signal), []);
 
@@ -130,6 +131,7 @@ function BillsView() {
 
       <GenerateBillModal
         open={generateOpen}
+        initialKhataId={khataId}
         khatas={(khatas.data ?? []).map((k) => ({
           _id: k._id,
           name: k.displayName,
@@ -150,21 +152,34 @@ function BillsView() {
 
 function GenerateBillModal({
   open,
+  initialKhataId,
   khatas,
   onClose,
   onGenerated,
 }: {
   open: boolean;
+  initialKhataId?: string;
   khatas: Array<{ _id: string; name: string; type: string; billingMode: string | null }>;
   onClose: () => void;
   onGenerated: (billId: string) => void;
 }) {
-  const [khataId, setKhataId] = useState('');
+  const [khataId, setKhataId] = useState(initialKhataId ?? '');
   const [officePayer, setOfficePayer] = useState('');
   const [periodStartOverride, setPeriodStartOverride] = useState<string | null>(null);
   const [periodEndOverride, setPeriodEndOverride] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+
+  // Deep-link prefill: when the modal opens with a khata already chosen, keep
+  // the payer/period reset but adopt that khata.
+  useEffect(() => {
+    if (open && initialKhataId) {
+      setKhataId(initialKhataId);
+      setOfficePayer('');
+      setPeriodStartOverride(null);
+      setPeriodEndOverride(null);
+    }
+  }, [open, initialKhataId]);
 
   const selected = khatas.find((k) => k._id === khataId);
   const selectedBillingMode = selected?.billingMode ?? (selected?.type === 'OFFICE' ? 'MIXED' : null);

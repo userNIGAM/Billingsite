@@ -17,10 +17,14 @@ export const create = asyncHandler(async (req: Request, res: Response) => {
 export const list = asyncHandler(async (req: Request, res: Response) => {
   const result = await listConsumptions({
     date: req.query.date as string | undefined,
+    from: req.query.from as string | undefined,
+    to: req.query.to as string | undefined,
     khataId: req.query.khataId as string | undefined,
     bossId: req.query.bossId as string | undefined,
+    staffId: req.query.staffId as string | undefined,
     consumerId: req.query.consumerId as string | undefined,
     itemId: req.query.itemId as string | undefined,
+    entryType: req.query.entryType as 'ORDER' | 'REVERSAL' | undefined,
     page: Number(req.query.page ?? 1),
     limit: Number(req.query.limit ?? 20),
   });

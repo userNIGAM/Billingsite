@@ -9,6 +9,7 @@ import { EmptyState } from '../../../components/ui/EmptyState';
 import { TBody, Td, Th, THead, Table, Tr } from '../../../components/ui/Table';
 import { Badge } from '../../../components/ui/Badge';
 import { PageHeader } from '../../../components/ui/PageHeader';
+import { AccountSearch } from '../../../components/khata/AccountSearch';
 import { Plus, UtensilsCrossed } from 'lucide-react';
 import { useAsync } from '../../../hooks/useAsync';
 import { dashboardService } from '../../../lib/services/insightService';
@@ -60,6 +61,8 @@ export default function DashboardPage() {
         }
       />
 
+      <AccountSearch />
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Today's sales" value={formatNPR(d.todaySalesPaisa)} tone="positive" />
         <StatCard label="This month's sales" value={formatNPR(d.monthSalesPaisa)} />
@@ -74,6 +77,26 @@ export default function DashboardPage() {
           value={formatNPR(d.outstandingDuesPaisa)}
           hint={`${d.totalActiveKhatas} active khatas`}
           tone={d.outstandingDuesPaisa > 0 ? 'warning' : 'default'}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard
+          label="Active offices"
+          value={String(d.activeOffices)}
+          hint={`${d.activeIndividuals} active individuals`}
+        />
+        <StatCard label="Total orders" value={String(d.totalOrders)} hint="All khaja orders on record" />
+        <StatCard
+          label="Collections (all time)"
+          value={formatNPR(d.totalCollectionsPaisa)}
+          hint={`This month ${formatNPR(d.collectionsMonth.total)}`}
+        />
+        <StatCard
+          label="Open bills"
+          value={String(d.billStatus.unpaid + d.billStatus.partiallyPaid)}
+          hint={`${d.billStatus.paid} paid · ${d.billStatus.overpaid} overpaid`}
+          tone={d.billStatus.unpaid + d.billStatus.partiallyPaid > 0 ? 'warning' : 'positive'}
         />
       </div>
 
@@ -145,6 +168,80 @@ export default function DashboardPage() {
               <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-orange-300" /> Expenses</span>
             </div>
           </CardBody>
+        </Card>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <Card>
+          <CardHeader
+            title="Recent khaja"
+            subtitle="Latest orders across every account."
+            action={
+              <Link href="/khaja">
+                <Button variant="secondary" size="sm">Open khaja</Button>
+              </Link>
+            }
+          />
+          {d.recentOrders.length === 0 ? (
+            <EmptyState title="No orders yet" description="Record khaja to see activity here." />
+          ) : (
+            <ul className="divide-y divide-gray-100">
+              {d.recentOrders.map((order) => (
+                <li key={order._id} className="flex items-center justify-between gap-3 px-4 py-2.5">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium text-gray-900">
+                      {order.consumerName}
+                      <span className="font-normal text-gray-500"> · {order.itemName}</span>
+                      {order.servingLabel ? (
+                        <span className="text-xs text-gray-400"> ({order.servingLabel})</span>
+                      ) : null}
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      {formatDate(order.businessDate)} · {order.quantity} × {order.consumerType}
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-sm font-medium tabular-nums text-gray-900">
+                    {formatNPR(order.totalPaisa)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+
+        <Card>
+          <CardHeader
+            title="Recent payments"
+            subtitle="Latest receipts recorded."
+            action={
+              <Link href="/payments">
+                <Button variant="secondary" size="sm">All payments</Button>
+              </Link>
+            }
+          />
+          {d.recentPayments.length === 0 ? (
+            <EmptyState title="No payments yet" description="Record a payment to see receipts here." />
+          ) : (
+            <ul className="divide-y divide-gray-100">
+              {d.recentPayments.map((payment) => (
+                <li key={payment._id} className="flex items-center justify-between gap-3 px-4 py-2.5">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium text-gray-900">
+                      {payment.payerName || payment.khataName || payment.paymentCode}
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      {formatDate(payment.paymentDate)} · {payment.method}
+                      {payment.digitalChannel ? ` ${payment.digitalChannel}` : ''}
+                      {payment.khataName && payment.payerName ? ` · ${payment.khataName}` : ''}
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-sm font-medium tabular-nums text-brand-700">
+                    {formatNPR(payment.amountPaisa)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
         </Card>
       </div>
 

@@ -4,6 +4,7 @@ import { Bill } from '../models/bill.model';
 import { Payment } from '../models/payment.model';
 import { Expense } from '../models/expense.model';
 import { Khata } from '../models/khata.model';
+import { ConsumptionTransaction } from '../models/consumptionTransaction.model';
 import { unbilledOpeningByKhata } from './opening.service';
 import { businessNow, startOfMonthDate, endOfMonthDate, todayBusinessDate, dateSeries } from '../utils/date';
 
@@ -114,6 +115,12 @@ export async function dashboardSummary() {
     totalOpeningRows,
     khataCounts,
     grossRows,
+    totalOrders,
+    totalPaymentsReceivedRows,
+    billStatusRows,
+    recentOrderRows,
+    recentPaymentRows,
+    topOutstandingRows,
   ] = await Promise.all([
     sumDailyInRange(today, today),
     sumDailyInRange(from, to),
@@ -144,6 +151,26 @@ export async function dashboardSummary() {
         },
       },
     ]),
+    ConsumptionTransaction.countDocuments({ entryType: 'ORDER', status: 'ACTIVE' }),
+    Payment.aggregate<{ total: number }>([
+      { $match: { isVoided: false } },
+      { $group: { _id: null, total: { $sum: '$amountPaisa' } } },
+    ]),
+    Bill.aggregate<{ _id: string; count: number }>([
+      { $match: { isVoided: false } },
+      { $group: { _id: '$status', count: { $sum: 1 } } },
+    ]),
+    ConsumptionTransaction.find({ entryType: 'ORDER', status: 'ACTIVE' })
+      .sort({ createdAt: -1 })
+      .limit(8)
+      .select('transactionCode consumerType consumerNameSnapshot consumerContextSnapshot itemNameSnapshot servingLabel quantity totalPaisa businessDate createdAt')
+      .lean(),
+    Payment.find({ isVoided: false })
+      .sort({ paymentDate: -1, createdAt: -1 })
+      .limit(8)
+      .select('paymentCode khataId bossId staffId payerNameSnapshot amountPaisa method digitalChannel paymentDate reference createdAt')
+      .lean(),
+    outstandingRows(),
   ]);
 
   const totalBillDue = totalBillDueRows[0]?.total ?? 0;
@@ -161,6 +188,23 @@ export async function dashboardSummary() {
   const netProfit = grossProfit - operatingExpense;
   const cashSurplus = revenue - operatingExpense;
 
+  const billStatus = { unpaid: 0, partiallyPaid: 0, paid: 0, overpaid: 0, voided: 0 };
+  for (const row of billStatusRows) {
+    if (row._id === 'UNPAID') billStatus.unpaid = row.count;
+    else if (row._id === 'PARTIALLY_PAID') billStatus.partiallyPaid = row.count;
+    else if (row._id === 'PAID') billStatus.paid = row.count;
+    else if (row._id === 'OVERPAID') billStatus.overpaid = row.count;
+  }
+
+  // Recent payments only carry ids; resolve the khata name once for display.
+  const recentPaymentKhataIds = [
+    ...new Set(recentPaymentRows.map((p) => String(p.khataId)).filter(Boolean)),
+  ];
+  const recentPaymentKhatas = recentPaymentKhataIds.length
+    ? await Khata.find({ _id: { $in: recentPaymentKhataIds } }).select('displayName khataCode').lean()
+    : [];
+  const khataNameById = new Map(recentPaymentKhatas.map((k) => [String(k._id), k.displayName]));
+
   return {
     todaySalesPaisa: todaySales,
     monthSalesPaisa: monthSales,
@@ -172,6 +216,36 @@ export async function dashboardSummary() {
     activeIndividuals,
     collectionsToday,
     collectionsMonth,
+    totalOrders,
+    totalCollectionsPaisa: totalPaymentsReceivedRows[0]?.total ?? 0,
+    billStatus,
+    recentOrders: recentOrderRows.map((row) => ({
+      _id: String(row._id),
+      transactionCode: row.transactionCode,
+      consumerType: row.consumerType,
+      consumerName: row.consumerNameSnapshot,
+      consumerContext: row.consumerContextSnapshot ?? '',
+      itemName: row.itemNameSnapshot,
+      servingLabel: row.servingLabel ?? '',
+      quantity: row.quantity,
+      totalPaisa: row.totalPaisa,
+      businessDate: row.businessDate,
+      createdAt: row.createdAt,
+    })),
+    recentPayments: recentPaymentRows.map((row) => ({
+      _id: String(row._id),
+      paymentCode: row.paymentCode,
+      khataId: String(row.khataId),
+      khataName: khataNameById.get(String(row.khataId)) ?? '',
+      payerName: row.payerNameSnapshot ?? '',
+      amountPaisa: row.amountPaisa,
+      method: row.method,
+      digitalChannel: row.digitalChannel ?? null,
+      paymentDate: row.paymentDate,
+      reference: row.reference ?? '',
+      createdAt: row.createdAt,
+    })),
+    topOutstanding: topOutstandingRows.slice(0, 6),
     profitLoss: {
       revenuePaisa: revenue,
       cogsPaisa: cogs,

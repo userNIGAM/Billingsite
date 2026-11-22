@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { PageHeader } from '../../../../components/ui/PageHeader';
-import { Card, CardBody, CardHeader } from '../../../../components/ui/Card';
+import { Card } from '../../../../components/ui/Card';
 import { Button } from '../../../../components/ui/Button';
 import { Input, Select, Textarea } from '../../../../components/ui/Input';
 import { Badge, statusTone } from '../../../../components/ui/Badge';
@@ -14,18 +14,31 @@ import { StatCard } from '../../../../components/ui/StatCard';
 import { Table, TBody, Td, Th, THead, Tr } from '../../../../components/ui/Table';
 import { EmptyState } from '../../../../components/ui/EmptyState';
 import { LoadingState } from '../../../../components/ui/Spinner';
+import { Pagination } from '../../../../components/ui/Pagination';
 import { useToast } from '../../../../providers/ToastProvider';
 import { useAsync } from '../../../../hooks/useAsync';
 import { khataService } from '../../../../lib/services/khataService';
+import { billService, consumptionService, paymentService } from '../../../../lib/services/operationService';
 import { ApiError } from '../../../../lib/apiClient';
+import type { KhataLedgerSummary } from '../../../../types/api';
 import { formatNPR, rupeesToPaisa, paisaToRupees } from '../../../../utils/money';
 import { formatDate, startOfMonth, todayBusinessDate } from '../../../../utils/date';
+
+type Tab = 'overview' | 'orders' | 'payments' | 'bills';
+
+const TABS: Array<{ key: Tab; label: string }> = [
+  { key: 'overview', label: 'Overview' },
+  { key: 'orders', label: 'Orders' },
+  { key: 'payments', label: 'Payments' },
+  { key: 'bills', label: 'Bills' },
+];
 
 export default function KhataDetailPage() {
   const params = useParams<{ id: string }>();
   const id = params.id;
   const toast = useToast();
 
+  const [tab, setTab] = useState<Tab>('overview');
   const [from, setFrom] = useState(startOfMonth());
   const [to, setTo] = useState(todayBusinessDate());
 
@@ -34,11 +47,10 @@ export default function KhataDetailPage() {
   const [confirmArchive, setConfirmArchive] = useState(false);
 
   const detail = useAsync((signal) => khataService.detail(id, signal), [id]);
-  const summary = useAsync((signal) => khataService.summary(id, { from, to }, signal), [id, from, to]);
-  const bosses = useAsync(
-    (signal) => khataService.listBosses(id, signal),
-    [id],
-    { enabled: detail.data?.khata.type === 'OFFICE' }
+  const ledger = useAsync(
+    (signal) =>
+      khataService.ledgerSummary(id, { from: from || undefined, to: to || undefined }, signal),
+    [id, from, to]
   );
 
   if (detail.loading) return <LoadingState message="Loading khata…" />;
@@ -58,7 +70,7 @@ export default function KhataDetailPage() {
     );
   }
 
-  const { khata, bosses: bossRows, duePaisa, currentPeriod } = detail.data;
+  const { khata, bosses: bossRows, staff: staffRows, duePaisa, currentPeriod } = detail.data;
   const billingMode = khata.billingMode ?? (khata.type === 'OFFICE' ? 'MIXED' : null);
   const isDirectOffice = khata.type === 'OFFICE' && billingMode === 'DIRECT';
   const isGroupsOffice = khata.type === 'OFFICE' && billingMode === 'GROUPS';
@@ -66,6 +78,14 @@ export default function KhataDetailPage() {
     DIRECT: 'Office pays directly',
     GROUPS: 'Bosses and staff only',
     MIXED: 'Office + bosses + staff',
+  };
+
+  const tabCount = (key: Tab): number | null => {
+    if (!ledger.data) return null;
+    if (key === 'orders') return ledger.data.orderTotals.count;
+    if (key === 'payments') return ledger.data.paymentTotals.count;
+    if (key === 'bills') return ledger.data.billTotals.count;
+    return null;
   };
 
   async function setStatus(status: 'ACTIVE' | 'OFFLINE') {
@@ -94,18 +114,21 @@ export default function KhataDetailPage() {
     <div className="flex flex-col gap-5">
       <PageHeader
         title={khata.displayName}
-        description={`${khata.khataCode} · ${khata.type}`}
+        description={`${khata.khataCode} · ${khata.type}${billingMode ? ` · ${billingModeLabel[billingMode] ?? billingMode}` : ''}`}
         actions={
           <>
-            <Link href={`/bills?khataId=${id}`}>
-              <Button variant="secondary">Bills</Button>
-            </Link>
-            <Link href={`/payments?khataId=${id}`}>
-              <Button variant="secondary">Payments</Button>
-            </Link>
             <Link href="/khaja">
-              <Button>Record khaja</Button>
+              <Button variant="secondary">Record khaja</Button>
             </Link>
+            <Link href={`/payments?khataId=${id}&record=1`}>
+              <Button variant="secondary">Record payment</Button>
+            </Link>
+            <Link href={`/bills?khataId=${id}&generate=1`}>
+              <Button>Generate bill</Button>
+            </Link>
+            <Button variant="secondary" onClick={() => setEditOpen(true)}>
+              Edit account
+            </Button>
           </>
         }
       />
@@ -135,98 +158,357 @@ export default function KhataDetailPage() {
       </div>
 
       <Card>
-        <CardHeader
-          title="Profile"
-          action={
-            <div className="flex gap-2">
-              <Button variant="secondary" size="sm" onClick={() => setEditOpen(true)}>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 px-3 py-2 sm:px-4">
+          <div className="flex flex-wrap gap-1">
+            {TABS.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => setTab(item.key)}
+                className={`min-h-9 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                  tab === item.key
+                    ? 'bg-brand-700 text-white'
+                    : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                }`}
+              >
+                {item.label}
+                {tabCount(item.key) != null ? (
+                  <span
+                    className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                      tab === item.key ? 'bg-white/20' : 'bg-gray-200 text-gray-700'
+                    }`}
+                  >
+                    {tabCount(item.key)}
+                  </span>
+                ) : null}
+              </button>
+            ))}
+          </div>
+          {tab !== 'overview' && tab !== 'bills' ? (
+            <div className="flex flex-wrap items-end gap-2">
+              <Input
+                label="From"
+                type="date"
+                value={from}
+                onChange={(e) => setFrom(e.target.value)}
+              />
+              <Input label="To" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setFrom('');
+                  setTo('');
+                }}
+              >
+                All time
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setFrom(startOfMonth());
+                  setTo(todayBusinessDate());
+                }}
+              >
+                This month
+              </Button>
+            </div>
+          ) : null}
+        </div>
+
+        {tab === 'overview' ? (
+          <OverviewTab
+            khata={khata}
+            bossRows={bossRows}
+            staffRows={staffRows}
+            duePaisa={duePaisa}
+            currentPeriod={currentPeriod}
+            billingMode={billingMode}
+            billingModeLabel={billingModeLabel}
+            isDirectOffice={isDirectOffice}
+            isGroupsOffice={isGroupsOffice}
+            summary={ledger.data}
+            summaryLoading={ledger.loading}
+            from={from}
+            to={to}
+            onAddBoss={() => setBossOpen(true)}
+            onEdit={() => setEditOpen(true)}
+            onToggleStatus={() => void setStatus(khata.status === 'ACTIVE' ? 'OFFLINE' : 'ACTIVE')}
+            onArchive={() => setConfirmArchive(true)}
+            onBossChanged={() => detail.reload()}
+          />
+        ) : null}
+
+        {tab === 'orders' ? (
+          <OrdersTab khataId={id} from={from} to={to} summary={ledger.data} />
+        ) : null}
+
+        {tab === 'payments' ? (
+          <PaymentsTab khataId={id} from={from} to={to} summary={ledger.data} />
+        ) : null}
+
+        {tab === 'bills' ? <BillsTab khataId={id} summary={ledger.data} /> : null}
+      </Card>
+
+      <EditKhataModal
+        open={editOpen}
+        khataId={id}
+        isOffice={khata.type === 'OFFICE'}
+        isGroups={isGroupsOffice}
+        initial={{
+          displayName: khata.displayName,
+          phone: khata.phone,
+          address: khata.address,
+          notes: khata.notes,
+          openingBalancePaisa: khata.openingBalancePaisa,
+        }}
+        onClose={() => setEditOpen(false)}
+        onSaved={() => {
+          setEditOpen(false);
+          detail.reload();
+          ledger.reload();
+        }}
+      />
+
+      <AddBossModal
+        open={bossOpen}
+        khataId={id}
+        onClose={() => setBossOpen(false)}
+        onSaved={() => {
+          setBossOpen(false);
+          detail.reload();
+        }}
+      />
+
+      <ConfirmDialog
+        open={confirmArchive}
+        title="Archive this khata?"
+        message="Archiving keeps all history but stops new entries and bills."
+        confirmLabel="Archive"
+        destructive
+        onCancel={() => setConfirmArchive(false)}
+        onConfirm={archive}
+      />
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Overview
+// ---------------------------------------------------------------------------
+
+function OverviewTab({
+  khata,
+  bossRows,
+  staffRows,
+  duePaisa,
+  currentPeriod,
+  billingMode,
+  billingModeLabel,
+  isDirectOffice,
+  isGroupsOffice,
+  summary,
+  summaryLoading,
+  from,
+  to,
+  onAddBoss,
+  onEdit,
+  onToggleStatus,
+  onArchive,
+  onBossChanged,
+}: {
+  khata: {
+    type: 'INDIVIDUAL' | 'OFFICE';
+    displayName: string;
+    status: string;
+    startDate: string;
+    billingStartDay: number;
+    phone: string;
+    address: string;
+    notes: string;
+    openingBalancePaisa: number;
+    billingMode?: string | null;
+  };
+  bossRows: Array<{
+    _id: string;
+    name: string;
+    phone?: string;
+    isDefault: boolean;
+    status: string;
+    duePaisa: number;
+    staffCount: number;
+  }>;
+  staffRows: Array<{
+    _id: string;
+    name: string;
+    phone: string;
+    bossId: string | null;
+    bossName?: string;
+    billingResponsibility: 'OFFICE' | 'SELF';
+    status: string;
+    duePaisa?: number;
+  }>;
+  duePaisa: number;
+  currentPeriod: { periodStart: string; periodEnd: string };
+  billingMode: string | null;
+  billingModeLabel: Record<string, string>;
+  isDirectOffice: boolean;
+  isGroupsOffice: boolean;
+  summary: KhataLedgerSummary | null;
+  summaryLoading: boolean;
+  from: string;
+  to: string;
+  onAddBoss: () => void;
+  onEdit: () => void;
+  onToggleStatus: () => void;
+  onArchive: () => void;
+  onBossChanged: () => void;
+}) {
+  const toast = useToast();
+  const rangeLabel = from || to ? `${from ? formatDate(from) : 'Start'} – ${to ? formatDate(to) : 'Today'}` : 'All time';
+
+  return (
+    <div className="flex flex-col gap-4 p-4 sm:p-5">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <section className="rounded-lg border border-gray-200">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 px-4 py-3">
+            <h2 className="text-sm font-semibold text-gray-900">Profile</h2>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="secondary" size="sm" onClick={onEdit}>
                 Edit
               </Button>
-              {khata.status === 'ACTIVE' ? (
-                <Button variant="secondary" size="sm" onClick={() => void setStatus('OFFLINE')}>
-                  Mark offline
-                </Button>
-              ) : (
-                <Button variant="secondary" size="sm" onClick={() => void setStatus('ACTIVE')}>
-                  Reactivate
-                </Button>
-              )}
-              <Button variant="danger" size="sm" onClick={() => setConfirmArchive(true)}>
+              <Button variant="secondary" size="sm" onClick={onToggleStatus}>
+                {khata.status === 'ACTIVE' ? 'Mark offline' : 'Reactivate'}
+              </Button>
+              <Button variant="danger" size="sm" onClick={onArchive}>
                 Archive
               </Button>
             </div>
-          }
-        />
-        <CardBody className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
-          <p><span className="text-gray-500">Type:</span> <Badge tone={khata.type === 'OFFICE' ? 'blue' : 'gray'}>{khata.type}</Badge></p>
-          {khata.type === 'OFFICE' && billingMode ? (
+          </div>
+          <div className="grid grid-cols-1 gap-2 px-4 py-4 text-sm sm:grid-cols-2">
             <p>
-              <span className="text-gray-500">Billing mode:</span>{' '}
-              <Badge tone={isDirectOffice ? 'green' : isGroupsOffice ? 'amber' : 'blue'}>
-                {billingModeLabel[billingMode] ?? billingMode}
-              </Badge>
+              <span className="text-gray-500">Type:</span>{' '}
+              <Badge tone={khata.type === 'OFFICE' ? 'blue' : 'gray'}>{khata.type}</Badge>
             </p>
-          ) : null}
-          <p><span className="text-gray-500">Status:</span> <Badge tone={statusTone(khata.status)}>{khata.status}</Badge></p>
-          <p><span className="text-gray-500">Start date:</span> {formatDate(khata.startDate)}</p>
-          <p><span className="text-gray-500">Billing start day:</span> {khata.billingStartDay}</p>
-          <p><span className="text-gray-500">Phone:</span> {khata.phone || '—'}</p>
-          <p><span className="text-gray-500">Address:</span> {khata.address || '—'}</p>
-          {khata.notes ? <p className="sm:col-span-2"><span className="text-gray-500">Notes:</span> {khata.notes}</p> : null}
-        </CardBody>
-      </Card>
+            {khata.type === 'OFFICE' && billingMode ? (
+              <p>
+                <span className="text-gray-500">Billing mode:</span>{' '}
+                <Badge tone={isDirectOffice ? 'green' : isGroupsOffice ? 'amber' : 'blue'}>
+                  {billingModeLabel[billingMode] ?? billingMode}
+                </Badge>
+              </p>
+            ) : null}
+            <p>
+              <span className="text-gray-500">Status:</span>{' '}
+              <Badge tone={statusTone(khata.status)}>{khata.status}</Badge>
+            </p>
+            <p>
+              <span className="text-gray-500">Start date:</span> {formatDate(khata.startDate)}
+            </p>
+            <p>
+              <span className="text-gray-500">Billing start day:</span> {khata.billingStartDay}
+            </p>
+            <p>
+              <span className="text-gray-500">Phone:</span> {khata.phone || '—'}
+            </p>
+            <p>
+              <span className="text-gray-500">Address:</span> {khata.address || '—'}
+            </p>
+            {khata.notes ? (
+              <p className="sm:col-span-2">
+                <span className="text-gray-500">Notes:</span> {khata.notes}
+              </p>
+            ) : null}
+          </div>
+        </section>
 
-      <Card>
-        <CardHeader
-          title="Summary"
-          subtitle="Accrual sales, collections, and bills for the selected range."
-          action={
-            <div className="flex items-end gap-2">
-              <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
-              <Input type="date" value={to} onChange={(e) => setTo(e.target.value)} />
+        <section className="rounded-lg border border-gray-200">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 px-4 py-3">
+            <h2 className="text-sm font-semibold text-gray-900">Ledger totals</h2>
+            <span className="text-xs text-gray-500">{rangeLabel}</span>
+          </div>
+          {summaryLoading ? (
+            <LoadingState />
+          ) : !summary ? (
+            <EmptyState title="Could not load the ledger" description="Try again in a moment." />
+          ) : (
+            <div className="grid grid-cols-2 gap-4 px-4 py-4 text-sm sm:grid-cols-3">
+              <div>
+                <p className="text-xs uppercase tracking-wide text-gray-500">Orders</p>
+                <p className="mt-1 font-semibold text-gray-900">{summary.orderTotals.count}</p>
+                <p className="text-xs text-gray-500">{summary.orderTotals.quantity} qty</p>
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-wide text-gray-500">Sales</p>
+                <p className="mt-1 font-semibold text-gray-900">
+                  {formatNPR(summary.orderTotals.amountPaisa)}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-wide text-gray-500">Payments</p>
+                <p className="mt-1 font-semibold text-gray-900">
+                  {formatNPR(summary.paymentTotals.amountPaisa)}
+                </p>
+                <p className="text-xs text-gray-500">{summary.paymentTotals.count} receipts</p>
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-wide text-gray-500">Billed</p>
+                <p className="mt-1 font-semibold text-gray-900">
+                  {formatNPR(summary.billTotals.billedTotalPaisa)}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-wide text-gray-500">Outstanding</p>
+                <p className="mt-1 font-semibold text-amber-700">
+                  {formatNPR(summary.billTotals.outstandingPaisa)}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-wide text-gray-500">Open bills</p>
+                <p className="mt-1 font-semibold text-gray-900">
+                  {summary.billTotals.unpaid + summary.billTotals.partiallyPaid}
+                </p>
+                <p className="text-xs text-gray-500">
+                  {summary.billTotals.paid} paid · {summary.billTotals.overpaid} overpaid
+                </p>
+              </div>
             </div>
-          }
-        />
-        {summary.loading ? (
-          <LoadingState />
-        ) : summary.error || !summary.data ? (
-          <EmptyState title="Could not load the summary" description={summary.error ?? ''} />
-        ) : (
-          <CardBody className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
-            <div>
-              <p className="text-xs uppercase tracking-wide text-gray-500">Accrued sales</p>
-              <p className="mt-1 font-semibold text-gray-900">{formatNPR(summary.data.accruedSalesPaisa)}</p>
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-wide text-gray-500">Collected</p>
-              <p className="mt-1 font-semibold text-gray-900">{formatNPR(summary.data.collected.totalPaisa)}</p>
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-wide text-gray-500">Billed</p>
-              <p className="mt-1 font-semibold text-gray-900">{formatNPR(summary.data.bills.billedTotalPaisa)}</p>
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-wide text-gray-500">Outstanding</p>
-              <p className="mt-1 font-semibold text-amber-700">{formatNPR(summary.data.bills.outstandingPaisa)}</p>
-            </div>
-          </CardBody>
-        )}
-      </Card>
+          )}
+        </section>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
+        <div className="rounded-lg border border-gray-200 px-4 py-3">
+          <p className="text-xs uppercase tracking-wide text-gray-500">Outstanding now</p>
+          <p className={`mt-1 text-xl font-semibold tabular-nums ${duePaisa > 0 ? 'text-amber-700' : 'text-brand-700'}`}>
+            {formatNPR(duePaisa)}
+          </p>
+        </div>
+        <div className="rounded-lg border border-gray-200 px-4 py-3">
+          <p className="text-xs uppercase tracking-wide text-gray-500">Current period</p>
+          <p className="mt-1 text-xl font-semibold text-gray-900">
+            {formatDate(currentPeriod.periodStart)} – {formatDate(currentPeriod.periodEnd)}
+          </p>
+        </div>
+      </div>
 
       {khata.type === 'OFFICE' && !isDirectOffice ? (
-        <Card>
-          <CardHeader
-            title="Bosses"
-            subtitle={
-              isGroupsOffice
-                ? `${bossRows.length} boss${bossRows.length === 1 ? '' : 'es'} — the office itself never pays`
-                : `${bossRows.length} boss${bossRows.length === 1 ? '' : 'es'}`
-            }
-            action={<Button size="sm" onClick={() => setBossOpen(true)}>Add boss</Button>}
-          />
-          {bosses.loading ? (
-            <LoadingState />
-          ) : bossRows.length === 0 ? (
+        <section className="rounded-lg border border-gray-200">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 px-4 py-3">
+            <div>
+              <h2 className="text-sm font-semibold text-gray-900">Bosses</h2>
+              <p className="mt-0.5 text-xs text-gray-500">
+                {isGroupsOffice
+                  ? `${bossRows.length} boss${bossRows.length === 1 ? '' : 'es'} — the office itself never pays`
+                  : `${bossRows.length} boss${bossRows.length === 1 ? '' : 'es'}`}
+              </p>
+            </div>
+            <Button size="sm" onClick={onAddBoss}>
+              Add boss
+            </Button>
+          </div>
+          {bossRows.length === 0 ? (
             <EmptyState
               title="No bosses yet"
               description={
@@ -250,93 +532,529 @@ export default function KhataDetailPage() {
                 {[...bossRows]
                   .sort((a, b) => a.name.localeCompare(b.name))
                   .map((b) => (
-                  <Tr key={b._id}>
-                    <Td>
-                      <Link href={`/offices/${b._id}`} className="font-medium text-brand-700 hover:underline">
-                        {b.name}
-                      </Link>
-                    </Td>
-                    <Td><Badge tone={statusTone(b.status)}>{b.status}</Badge></Td>
-                    <Td align="right">{b.staffCount ?? 0}</Td>
-                    <Td align="right">{b.duePaisa != null ? formatNPR(b.duePaisa) : '—'}</Td>
-                    <Td align="right">
-                      {b.status === 'ACTIVE' ? (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={async () => {
-                            try {
-                              await khataService.deactivateBoss(b._id);
-                              toast.success(`${b.name} deactivated.`);
-                              bosses.reload();
-                            } catch (err) {
-                              toast.error(err instanceof ApiError ? err.message : 'Failed.');
-                            }
-                          }}
+                    <Tr key={b._id}>
+                      <Td>
+                        <Link
+                          href={`/offices/${b._id}`}
+                          className="font-medium text-brand-700 hover:underline"
                         >
-                          Deactivate
-                        </Button>
-                      ) : (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={async () => {
-                            try {
-                              await khataService.activateBoss(b._id);
-                              toast.success(`${b.name} activated.`);
-                              bosses.reload();
-                            } catch (err) {
-                              toast.error(err instanceof ApiError ? err.message : 'Failed.');
-                            }
-                          }}
-                        >
-                          Activate
-                        </Button>
-                      )}
-                    </Td>
-                  </Tr>
-                ))}
+                          {b.name}
+                        </Link>
+                        {b.phone ? <p className="text-xs text-gray-500">{b.phone}</p> : null}
+                      </Td>
+                      <Td>
+                        <Badge tone={statusTone(b.status)}>{b.status}</Badge>
+                      </Td>
+                      <Td align="right">{b.staffCount ?? 0}</Td>
+                      <Td align="right">{b.duePaisa != null ? formatNPR(b.duePaisa) : '—'}</Td>
+                      <Td align="right">
+                        {b.status === 'ACTIVE' ? (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={async () => {
+                              try {
+                                await khataService.deactivateBoss(b._id);
+                                toast.success(`${b.name} deactivated.`);
+                                onBossChanged();
+                              } catch (err) {
+                                toast.error(err instanceof ApiError ? err.message : 'Failed.');
+                              }
+                            }}
+                          >
+                            Deactivate
+                          </Button>
+                        ) : (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={async () => {
+                              try {
+                                await khataService.activateBoss(b._id);
+                                toast.success(`${b.name} activated.`);
+                                onBossChanged();
+                              } catch (err) {
+                                toast.error(err instanceof ApiError ? err.message : 'Failed.');
+                              }
+                            }}
+                          >
+                            Activate
+                          </Button>
+                        )}
+                      </Td>
+                    </Tr>
+                  ))}
               </TBody>
             </Table>
           )}
-        </Card>
+        </section>
       ) : null}
 
-      <EditKhataModal
-        open={editOpen}
-        khataId={id}
-        isOffice={khata.type === 'OFFICE'}
-        isGroups={isGroupsOffice}
-        initial={{ displayName: khata.displayName, phone: khata.phone, address: khata.address, notes: khata.notes, openingBalancePaisa: khata.openingBalancePaisa }}
-        onClose={() => setEditOpen(false)}
-        onSaved={() => {
-          setEditOpen(false);
-          detail.reload();
-        }}
-      />
-
-      <AddBossModal
-        open={bossOpen}
-        khataId={id}
-        onClose={() => setBossOpen(false)}
-        onSaved={() => {
-          setBossOpen(false);
-          bosses.reload();
-        }}
-      />
-
-      <ConfirmDialog
-        open={confirmArchive}
-        title="Archive this khata?"
-        message="Archiving keeps all history but stops new entries and bills."
-        confirmLabel="Archive"
-        destructive
-        onCancel={() => setConfirmArchive(false)}
-        onConfirm={archive}
-      />
+      {khata.type === 'OFFICE' ? (
+        <section className="rounded-lg border border-gray-200">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 px-4 py-3">
+            <div>
+              <h2 className="text-sm font-semibold text-gray-900">Staff</h2>
+              <p className="mt-0.5 text-xs text-gray-500">
+                {staffRows.length} staff member{staffRows.length === 1 ? '' : 's'}
+              </p>
+            </div>
+            <Link href="/office-staff">
+              <Button variant="secondary" size="sm">
+                Manage staff
+              </Button>
+            </Link>
+          </div>
+          {staffRows.length === 0 ? (
+            <EmptyState
+              title="No staff yet"
+              description="Add staff under a boss, or into the office pool, to start recording their khaja."
+            />
+          ) : (
+            <Table>
+              <THead>
+                <Tr>
+                  <Th>Name</Th>
+                  <Th>Boss / pool</Th>
+                  <Th>Who pays</Th>
+                  <Th>Status</Th>
+                  <Th align="right">Due</Th>
+                </Tr>
+              </THead>
+              <TBody>
+                {[...staffRows]
+                  .sort((a, b) => a.name.localeCompare(b.name))
+                  .map((s) => (
+                    <Tr key={s._id}>
+                      <Td>
+                        <Link
+                          href={`/office-staff/${s._id}`}
+                          className="font-medium text-brand-700 hover:underline"
+                        >
+                          {s.name}
+                        </Link>
+                        {s.phone ? <p className="text-xs text-gray-500">{s.phone}</p> : null}
+                      </Td>
+                      <Td>{s.bossName || 'Office pool'}</Td>
+                      <Td>
+                        {s.billingResponsibility === 'SELF' ? (
+                          <Badge tone="blue">Pays personally</Badge>
+                        ) : (
+                          <Badge tone="gray">Office pays</Badge>
+                        )}
+                      </Td>
+                      <Td>
+                        <Badge tone={statusTone(s.status)}>{s.status}</Badge>
+                      </Td>
+                      <Td align="right">{s.duePaisa != null ? formatNPR(s.duePaisa) : '—'}</Td>
+                    </Tr>
+                  ))}
+              </TBody>
+            </Table>
+          )}
+        </section>
+      ) : null}
     </div>
   );
 }
+
+// ---------------------------------------------------------------------------
+// Orders
+// ---------------------------------------------------------------------------
+
+function OrdersTab({
+  khataId,
+  from,
+  to,
+  summary,
+}: {
+  khataId: string;
+  from: string;
+  to: string;
+  summary: KhataLedgerSummary | null;
+}) {
+  const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    setPage(1);
+  }, [khataId, from, to]);
+
+  const result = useAsync(
+    (signal) =>
+      consumptionService.list(
+        {
+          khataId,
+          from: from || undefined,
+          to: to || undefined,
+          page,
+          limit: 20,
+        },
+        signal
+      ),
+    [khataId, from, to, page]
+  );
+
+  const totals = summary?.orderTotals;
+
+  // Keep every individual transaction visible, but group the current page by
+  // day so a busy day's khaja is easy to scan and reconcile with a subtotal.
+  const rows = result.data?.rows ?? [];
+  const dayGroups: Array<{
+    date: string;
+    rows: typeof rows;
+    quantity: number;
+    totalPaisa: number;
+  }> = [];
+  for (const tx of rows) {
+    const current = dayGroups[dayGroups.length - 1];
+    if (current && current.date === tx.businessDate) {
+      current.rows.push(tx);
+      current.quantity += tx.quantity;
+      current.totalPaisa += tx.totalPaisa;
+    } else {
+      dayGroups.push({
+        date: tx.businessDate,
+        rows: [tx],
+        quantity: tx.quantity,
+        totalPaisa: tx.totalPaisa,
+      });
+    }
+  }
+
+  return (
+    <div>
+      {totals ? (
+        <div className="flex flex-wrap gap-x-6 gap-y-1 border-b border-gray-100 px-4 py-3 text-sm">
+          <span className="text-gray-500">
+            Orders <span className="font-semibold text-gray-900">{totals.count}</span>
+          </span>
+          <span className="text-gray-500">
+            Quantity <span className="font-semibold text-gray-900">{totals.quantity}</span>
+          </span>
+          <span className="text-gray-500">
+            Amount <span className="font-semibold text-gray-900">{formatNPR(totals.amountPaisa)}</span>
+          </span>
+        </div>
+      ) : null}
+
+      {result.loading ? (
+        <LoadingState />
+      ) : result.error ? (
+        <EmptyState
+          title="Could not load orders"
+          description={result.error}
+          action={<Button onClick={result.reload}>Retry</Button>}
+        />
+      ) : !result.data || result.data.rows.length === 0 ? (
+        <EmptyState
+          title="No khaja records in this range"
+          description="Record khaja or widen the date range to see the order history."
+          action={
+            <Link href="/khaja">
+              <Button>Record khaja</Button>
+            </Link>
+          }
+        />
+      ) : (
+        <>
+          <Table>
+            <THead>
+              <Tr>
+                <Th>Date</Th>
+                <Th>Person</Th>
+                <Th>Item</Th>
+                <Th align="right">Qty</Th>
+                <Th align="right">Rate</Th>
+                <Th align="right">Total</Th>
+                <Th>Status</Th>
+              </Tr>
+            </THead>
+            <TBody>
+              {dayGroups.map((group) => (
+                <Fragment key={group.date}>
+                  {group.rows.map((tx) => {
+                    const reversed = tx.entryType === 'REVERSAL';
+                    return (
+                      <Tr key={tx._id} className={reversed ? 'text-gray-400' : undefined}>
+                        <Td>{formatDate(tx.businessDate)}</Td>
+                        <Td>
+                          <p className="font-medium text-gray-900">{tx.consumerNameSnapshot}</p>
+                          {tx.consumerContextSnapshot ? (
+                            <p className="text-xs text-gray-500">{tx.consumerContextSnapshot}</p>
+                          ) : null}
+                        </Td>
+                        <Td>
+                          {tx.itemNameSnapshot}
+                          {tx.servingLabel ? (
+                            <span className="ml-1 text-xs text-gray-500">({tx.servingLabel})</span>
+                          ) : null}
+                        </Td>
+                        <Td align="right">{tx.quantity}</Td>
+                        <Td align="right">{formatNPR(tx.unitPricePaisa)}</Td>
+                        <Td align="right" className="font-medium">
+                          {formatNPR(tx.totalPaisa)}
+                        </Td>
+                        <Td>
+                          {reversed ? (
+                            <Badge tone="red">REVERSAL</Badge>
+                          ) : tx.status === 'VOIDED' ? (
+                            <Badge tone="amber">VOIDED</Badge>
+                          ) : (
+                            <Badge tone="green">ACTIVE</Badge>
+                          )}
+                        </Td>
+                      </Tr>
+                    );
+                  })}
+                  <Tr className="bg-gray-50 text-xs font-semibold text-gray-600">
+                    <Td colSpan={3}>{formatDate(group.date)} · day subtotal</Td>
+                    <Td align="right">{group.quantity}</Td>
+                    <Td />
+                    <Td align="right">{formatNPR(group.totalPaisa)}</Td>
+                    <Td />
+                  </Tr>
+                </Fragment>
+              ))}
+            </TBody>
+          </Table>
+          <Pagination meta={result.data.meta} onPageChange={setPage} disabled={result.loading} />
+        </>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Payments
+// ---------------------------------------------------------------------------
+
+function PaymentsTab({
+  khataId,
+  from,
+  to,
+  summary,
+}: {
+  khataId: string;
+  from: string;
+  to: string;
+  summary: KhataLedgerSummary | null;
+}) {
+  const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    setPage(1);
+  }, [khataId, from, to]);
+
+  const result = useAsync(
+    (signal) =>
+      paymentService.list(
+        {
+          khataId,
+          from: from || undefined,
+          to: to || undefined,
+          page,
+          limit: 20,
+        },
+        signal
+      ),
+    [khataId, from, to, page]
+  );
+
+  const totals = summary?.paymentTotals;
+
+  return (
+    <div>
+      {totals ? (
+        <div className="flex flex-wrap gap-x-6 gap-y-1 border-b border-gray-100 px-4 py-3 text-sm">
+          <span className="text-gray-500">
+            Receipts <span className="font-semibold text-gray-900">{totals.count}</span>
+          </span>
+          <span className="text-gray-500">
+            Collected <span className="font-semibold text-gray-900">{formatNPR(totals.amountPaisa)}</span>
+          </span>
+          <span className="text-gray-500">
+            Cash <span className="font-semibold text-gray-900">{formatNPR(totals.cashPaisa)}</span>
+          </span>
+          <span className="text-gray-500">
+            Digital{' '}
+            <span className="font-semibold text-gray-900">{formatNPR(totals.digitalPaisa)}</span>
+          </span>
+          {totals.otherPaisa > 0 ? (
+            <span className="text-gray-500">
+              Other <span className="font-semibold text-gray-900">{formatNPR(totals.otherPaisa)}</span>
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+
+      {result.loading ? (
+        <LoadingState />
+      ) : result.error ? (
+        <EmptyState
+          title="Could not load payments"
+          description={result.error}
+          action={<Button onClick={result.reload}>Retry</Button>}
+        />
+      ) : !result.data || result.data.rows.length === 0 ? (
+        <EmptyState
+          title="No payments in this range"
+          description="Record a payment to see the receipt history here."
+          action={
+            <Link href={`/payments?khataId=${khataId}&record=1`}>
+              <Button>Record payment</Button>
+            </Link>
+          }
+        />
+      ) : (
+        <>
+          <Table>
+            <THead>
+              <Tr>
+                <Th>Date</Th>
+                <Th>Receipt</Th>
+                <Th>Payer</Th>
+                <Th>Method</Th>
+                <Th align="right">Amount</Th>
+                <Th align="right">Credit left</Th>
+                <Th>Status</Th>
+              </Tr>
+            </THead>
+            <TBody>
+              {result.data.rows.map((p) => (
+                <Tr key={p._id}>
+                  <Td>{formatDate(p.paymentDate)}</Td>
+                  <Td className="font-mono text-xs">{p.paymentCode}</Td>
+                  <Td>{p.payerNameSnapshot || p.khataName || '—'}</Td>
+                  <Td>
+                    <Badge tone="gray">{p.method}</Badge>
+                    {p.digitalChannel ? (
+                      <span className="ml-1 text-xs text-gray-500">{p.digitalChannel}</span>
+                    ) : null}
+                  </Td>
+                  <Td align="right" className="font-medium">
+                    {formatNPR(p.amountPaisa)}
+                  </Td>
+                  <Td align="right">{formatNPR(p.unallocatedPaisa)}</Td>
+                  <Td>
+                    {p.isVoided ? <Badge tone="red">VOIDED</Badge> : <Badge tone="green">ACTIVE</Badge>}
+                  </Td>
+                </Tr>
+              ))}
+            </TBody>
+          </Table>
+          <Pagination meta={result.data.meta} onPageChange={setPage} disabled={result.loading} />
+        </>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Bills
+// ---------------------------------------------------------------------------
+
+function BillsTab({ khataId, summary }: { khataId: string; summary: KhataLedgerSummary | null }) {
+  const [page, setPage] = useState(1);
+
+  const result = useAsync(
+    (signal) => billService.list({ khataId, page, limit: 20 }, signal),
+    [khataId, page]
+  );
+
+  const totals = summary?.billTotals;
+
+  return (
+    <div>
+      {totals ? (
+        <div className="flex flex-wrap gap-x-6 gap-y-1 border-b border-gray-100 px-4 py-3 text-sm">
+          <span className="text-gray-500">
+            Bills <span className="font-semibold text-gray-900">{totals.count}</span>
+          </span>
+          <span className="text-gray-500">
+            Billed <span className="font-semibold text-gray-900">{formatNPR(totals.billedTotalPaisa)}</span>
+          </span>
+          <span className="text-gray-500">
+            Paid <span className="font-semibold text-gray-900">{formatNPR(totals.paidPaisa)}</span>
+          </span>
+          <span className="text-gray-500">
+            Outstanding{' '}
+            <span className="font-semibold text-amber-700">{formatNPR(totals.outstandingPaisa)}</span>
+          </span>
+        </div>
+      ) : null}
+
+      {result.loading ? (
+        <LoadingState />
+      ) : result.error ? (
+        <EmptyState
+          title="Could not load bills"
+          description={result.error}
+          action={<Button onClick={result.reload}>Retry</Button>}
+        />
+      ) : !result.data || result.data.rows.length === 0 ? (
+        <EmptyState
+          title="No bills yet"
+          description="Generate a period bill once this account has khaja records."
+          action={
+            <Link href={`/bills?khataId=${khataId}&generate=1`}>
+              <Button>Generate bill</Button>
+            </Link>
+          }
+        />
+      ) : (
+        <>
+          <Table>
+            <THead>
+              <Tr>
+                <Th>Bill</Th>
+                <Th>Period</Th>
+                <Th>Status</Th>
+                <Th align="right">Payable</Th>
+                <Th align="right">Paid</Th>
+                <Th align="right">Due</Th>
+                <Th align="right"> </Th>
+              </Tr>
+            </THead>
+            <TBody>
+              {result.data.rows.map((b) => (
+                <Tr key={b._id}>
+                  <Td className="font-mono text-xs">{b.billNumber}</Td>
+                  <Td className="text-xs">
+                    {formatDate(b.periodStart)} – {formatDate(b.periodEnd)}
+                  </Td>
+                  <Td>
+                    {b.isVoided ? (
+                      <Badge tone="red">VOIDED</Badge>
+                    ) : (
+                      <Badge tone={statusTone(b.status)}>{b.status}</Badge>
+                    )}
+                  </Td>
+                  <Td align="right">{formatNPR(b.totalPayablePaisa)}</Td>
+                  <Td align="right">{formatNPR(b.paidPaisa)}</Td>
+                  <Td align="right" className="font-medium">
+                    {formatNPR(b.duePaisa)}
+                  </Td>
+                  <Td align="right">
+                    <Link href={`/bills/${b._id}`}>
+                      <Button variant="secondary" size="sm">
+                        Open
+                      </Button>
+                    </Link>
+                  </Td>
+                </Tr>
+              ))}
+            </TBody>
+          </Table>
+          <Pagination meta={result.data.meta} onPageChange={setPage} disabled={result.loading} />
+        </>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Modals
+// ---------------------------------------------------------------------------
 
 function EditKhataModal({
   open,
@@ -392,13 +1110,22 @@ function EditKhataModal({
       onClose={onClose}
       footer={
         <>
-          <Button variant="secondary" onClick={onClose} disabled={saving}>Cancel</Button>
-          <Button onClick={save} loading={saving}>Save</Button>
+          <Button variant="secondary" onClick={onClose} disabled={saving}>
+            Cancel
+          </Button>
+          <Button onClick={save} loading={saving}>
+            Save
+          </Button>
         </>
       }
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Input label="Display name" value={displayName} onChange={(e) => setDisplayName(e.target.value)} className="sm:col-span-2" />
+        <Input
+          label="Display name"
+          value={displayName}
+          onChange={(e) => setDisplayName(e.target.value)}
+          className="sm:col-span-2"
+        />
         <Input label="Phone" value={phone} onChange={(e) => setPhone(e.target.value)} />
         <Input
           label={isOffice ? 'Office opening balance (NPR)' : 'Opening balance (NPR)'}
@@ -415,7 +1142,12 @@ function EditKhataModal({
                 : undefined
           }
         />
-        <Input label="Address" value={address} onChange={(e) => setAddress(e.target.value)} className="sm:col-span-2" />
+        <Input
+          label="Address"
+          value={address}
+          onChange={(e) => setAddress(e.target.value)}
+          className="sm:col-span-2"
+        />
         <div className="sm:col-span-2">
           <Textarea label="Notes" value={notes} onChange={(e) => setNotes(e.target.value)} />
         </div>
@@ -516,15 +1248,11 @@ function AddBossModal({
           address: row.address.trim() || undefined,
           billingResponsibility: row.billingResponsibility,
           openingBalancePaisa:
-            row.billingResponsibility === 'SELF'
-              ? rupeesToPaisa(Number(row.openingBalance) || 0)
-              : 0,
+            row.billingResponsibility === 'SELF' ? rupeesToPaisa(Number(row.openingBalance) || 0) : 0,
         });
       }
       toast.success(
-        staffRows.length > 0
-          ? `Boss added with ${staffRows.length} staff.`
-          : 'Boss added.'
+        staffRows.length > 0 ? `Boss added with ${staffRows.length} staff.` : 'Boss added.'
       );
       resetForm();
       onSaved();
@@ -542,8 +1270,12 @@ function AddBossModal({
       onClose={onClose}
       footer={
         <>
-          <Button variant="secondary" onClick={onClose} disabled={saving}>Cancel</Button>
-          <Button onClick={save} loading={saving}>Add boss</Button>
+          <Button variant="secondary" onClick={onClose} disabled={saving}>
+            Cancel
+          </Button>
+          <Button onClick={save} loading={saving}>
+            Add boss
+          </Button>
         </>
       }
     >
@@ -571,8 +1303,8 @@ function AddBossModal({
 
           {staffRows.length === 0 ? (
             <p className="text-xs text-gray-500">
-              Optional — add staff now with their name, phone, address and any opening balance, or add them later from
-              the boss page.
+              Optional — add staff now with their name, phone, address and any opening balance, or add them
+              later from the boss page.
             </p>
           ) : null}
 
@@ -592,7 +1324,13 @@ function AddBossModal({
                     onChange={(e) => updateStaffRow(row.key, { phone: e.target.value })}
                   />
                   <div className="flex items-end">
-                    <Button type="button" variant="ghost" size="sm" onClick={() => removeStaffRow(row.key)} disabled={saving}>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => removeStaffRow(row.key)}
+                      disabled={saving}
+                    >
                       Remove
                     </Button>
                   </div>
@@ -602,12 +1340,18 @@ function AddBossModal({
                   value={row.address}
                   onChange={(e) => updateStaffRow(row.key, { address: e.target.value })}
                 />
-                <div className={`grid grid-cols-1 gap-2 ${row.billingResponsibility === 'SELF' ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+                <div
+                  className={`grid grid-cols-1 gap-2 ${
+                    row.billingResponsibility === 'SELF' ? 'sm:grid-cols-3' : 'sm:grid-cols-2'
+                  }`}
+                >
                   <Select
                     label="Who pays for orders?"
                     value={row.billingResponsibility}
                     onChange={(e) =>
-                      updateStaffRow(row.key, { billingResponsibility: e.target.value as 'OFFICE' | 'SELF' })
+                      updateStaffRow(row.key, {
+                        billingResponsibility: e.target.value as 'OFFICE' | 'SELF',
+                      })
                     }
                   >
                     <option value="OFFICE">Boss pays (office)</option>

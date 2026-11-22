@@ -37,7 +37,8 @@ function PaymentsView() {
   const [staffId] = useState(searchParams.get('staffId') ?? '');
   const [method, setMethod] = useState<PaymentMethod | ''>('');
   const [page, setPage] = useState(1);
-  const [recordOpen, setRecordOpen] = useState(false);
+  // A khata/staff profile's "Record payment" action deep-links with record=1.
+  const [recordOpen, setRecordOpen] = useState(searchParams.get('record') === '1');
   const [voidTarget, setVoidTarget] = useState<Payment | null>(null);
 
   const khatas = useAsync((signal) => khataService.listAll({}, signal), []);
@@ -137,6 +138,8 @@ function PaymentsView() {
 
       <RecordPaymentModal
         open={recordOpen}
+        initialKhataId={khataId}
+        initialStaffId={staffId}
         khatas={(khatas.data ?? []).map((k) => ({
           _id: k._id,
           name: k.displayName,
@@ -164,17 +167,21 @@ function PaymentsView() {
 
 function RecordPaymentModal({
   open,
+  initialKhataId,
+  initialStaffId,
   khatas,
   onClose,
   onSaved,
 }: {
   open: boolean;
+  initialKhataId?: string;
+  initialStaffId?: string;
   khatas: Array<{ _id: string; name: string; type: string; billingMode: string | null }>;
   onClose: () => void;
   onSaved: () => void;
 }) {
   const toast = useToast();
-  const [khataId, setKhataId] = useState('');
+  const [khataId, setKhataId] = useState(initialKhataId ?? '');
   const [officePayer, setOfficePayer] = useState('');
   const [amount, setAmount] = useState('');
   const [method, setMethod] = useState<PaymentMethod>('CASH');
@@ -184,6 +191,16 @@ function RecordPaymentModal({
   const [note, setNote] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+
+  // Deep-link prefill from a khata/staff profile. Reset the payer whenever the
+  // modal reopens so a previous selection never leaks across khatas.
+  useEffect(() => {
+    if (!open) return;
+    if (initialKhataId) {
+      setKhataId(initialKhataId);
+      setOfficePayer('');
+    }
+  }, [open, initialKhataId]);
 
   const selected = khatas.find((k) => k._id === khataId);
   const selectedBillingMode = selected?.billingMode ?? (selected?.type === 'OFFICE' ? 'MIXED' : null);
@@ -200,6 +217,15 @@ function RecordPaymentModal({
     { enabled: fetchOfficeGroups }
   );
   const selfPayingStaff = (staff.data ?? []).filter((person) => person.billingResponsibility === 'SELF');
+
+  // If the profile deep-linked a specific self-paying staff member, preselect
+  // them as the payer once the office's staff list has loaded.
+  useEffect(() => {
+    if (!open || !initialStaffId || officePayer) return;
+    if ((staff.data ?? []).some((person) => person._id === initialStaffId && person.billingResponsibility === 'SELF')) {
+      setOfficePayer(`staff:${initialStaffId}`);
+    }
+  }, [open, initialStaffId, officePayer, staff.data]);
 
   // A DIRECT office pays only through its own ledger — preselect that payer.
   useEffect(() => {

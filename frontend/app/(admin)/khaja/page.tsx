@@ -37,6 +37,16 @@ function lineKey(itemId: string, servingKey: string): string {
   return `${itemId}:${servingKey}`;
 }
 
+/** Which ledger actually carries this person's khaja charge. */
+function payerLabel(customer: CustomerSearchResult): string {
+  if (customer.consumerType === 'STAFF') {
+    return customer.billingResponsibility === 'SELF' ? 'Pays personally' : `${customer.khataName} pays`;
+  }
+  if (customer.consumerType === 'BOSS') return 'Boss pays';
+  if (customer.consumerType === 'OFFICE') return 'Office pays';
+  return 'Individual';
+}
+
 /** Item picker cells — one button per available serving size. */
 function ItemChoices({ item, onAdd }: { item: Item; onAdd: (item: Item, option: ServingOption) => void }) {
   const options = itemServings(item);
@@ -203,11 +213,11 @@ export default function KhajaRecordPage() {
             {!selected ? (
               <Input
                 label="Find a person or office"
-                placeholder="Search by name or phone…"
+                placeholder="Search by name, phone, or khata ID…"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 className="w-full sm:w-1/2 [&_input]:h-14 [&_input]:text-base"
-                hint="Search for an individual, office, boss, or staff member."
+                hint="Find an individual, office, boss, or staff member by name, phone or khata ID."
               />
             ) : <div className="w-full sm:w-1/2" />}
             <Input
@@ -221,11 +231,12 @@ export default function KhajaRecordPage() {
 
           {selected ? (
             <>
-              <div className="flex items-center justify-between rounded-xl border border-brand-200 bg-brand-50 px-3 py-2.5 text-sm">
-              <span>
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 py-2.5 text-sm">
+              <span className="min-w-0">
                 <span className="font-medium text-brand-900">{selected.name}</span>{' '}
-                <span className="text-brand-700">
-                  ({selected.isOfficeDirect ? 'OFFICE' : selected.consumerType} · {selected.context})
+                <span className="font-mono text-xs text-brand-700">{selected.khataCode}</span>
+                <span className="block text-xs text-brand-700">
+                  {selected.isOfficeDirect ? 'OFFICE' : selected.consumerType} · {selected.context} · {payerLabel(selected)}
                 </span>
               </span>
               <Button variant="secondary" size="sm" onClick={resetPicker}>
@@ -329,11 +340,18 @@ export default function KhajaRecordPage() {
                       setSelectedItems([]);
                       setItemQuery('');
                     }}
-                    className="flex w-full items-center justify-between px-3 py-2.5 text-left text-sm hover:bg-gray-50"
+                    className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-sm hover:bg-gray-50"
                   >
-                    <span>
-                      <span className="font-medium text-gray-900">{customer.name}</span>
-                      <span className="ml-2 text-xs text-gray-500">{customer.context}</span>
+                    <span className="min-w-0">
+                      <span className="flex flex-wrap items-center gap-x-2">
+                        <span className="font-medium text-gray-900">{customer.name}</span>
+                        {customer.khataCode ? (
+                          <span className="font-mono text-[11px] text-gray-400">{customer.khataCode}</span>
+                        ) : null}
+                      </span>
+                      <span className="block text-xs text-gray-500">
+                        {customer.context} · {payerLabel(customer)}
+                      </span>
                     </span>
                     <Badge tone={customer.consumerType === 'INDIVIDUAL' ? 'gray' : 'blue'}>
                       {customer.isOfficeDirect ? 'OFFICE' : customer.consumerType}

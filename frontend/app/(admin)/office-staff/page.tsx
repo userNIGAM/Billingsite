@@ -96,7 +96,11 @@ export default function StaffPage() {
             <TBody>
               {(staff.data ?? []).map((s) => (
                 <Tr key={s._id}>
-                  <Td className="font-medium text-gray-900">{s.name}</Td>
+                  <Td className="font-medium text-gray-900">
+                    <Link href={`/office-staff/${s._id}`} className="text-brand-700 hover:underline">
+                      {s.name}
+                    </Link>
+                  </Td>
                   <Td>{s.phone || '—'}</Td>
                   <Td>
                     {s.bossId ? (

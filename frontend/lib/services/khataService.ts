@@ -3,12 +3,14 @@ import { paged, unwrap, type ListResult } from './base';
 import type {
   BillingMode,
   Khata,
+  KhataLedgerSummary,
   KhataStatus,
   KhataType,
   Period,
   Boss,
   BossSummary,
   Staff,
+  StaffSummary,
   PayerRef,
 } from '../../types/api';
 
@@ -38,11 +40,22 @@ export interface KhataDetail {
   bosses: Array<{
     _id: string;
     name: string;
+    phone?: string;
     isDefault: boolean;
     status: string;
     duePaisa: number;
     staffCount: number;
   }>;
+  staff: Staff[];
+}
+
+export interface LedgerQuery {
+  from?: string;
+  to?: string;
+  itemId?: string;
+  bossId?: string;
+  staffId?: string;
+  consumerId?: string;
 }
 
 export interface CreateKhataInput {
@@ -112,6 +125,11 @@ export const khataService = {
 
   async summary(id: string, range?: { from?: string; to?: string }, signal?: AbortSignal): Promise<KhataSummary> {
     return apiClient.get<KhataSummary>(`/khatas/${id}/summary`, range, signal);
+  },
+
+  /** Whole-ledger totals for the profile's order/payment/bill tabs. */
+  async ledgerSummary(id: string, query: LedgerQuery = {}, signal?: AbortSignal): Promise<KhataLedgerSummary> {
+    return apiClient.get<KhataLedgerSummary>(`/khatas/${id}/ledger-summary`, { ...query }, signal);
   },
 
   async create(input: CreateKhataInput): Promise<CreateKhataResult> {
@@ -222,8 +240,8 @@ export const khataService = {
     return unwrap<Staff>(data, 'staff');
   },
 
-  async staffSummary(staffId: string, signal?: AbortSignal): Promise<{ staff: Staff & { khataName: string; bossName: string }; duePaisa: number }> {
-    return apiClient.get(`/staff/${staffId}/summary`, undefined, signal);
+  async staffSummary(staffId: string, signal?: AbortSignal): Promise<StaffSummary> {
+    return apiClient.get<StaffSummary>(`/staff/${staffId}/summary`, undefined, signal);
   },
 
   /** Resolves the payer key for a consumer, used before bill/payment creation. */
