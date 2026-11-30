@@ -96,6 +96,7 @@ describe("regressions", () => {
       expect(response.body.data.todaySalesPaisa).toBe(0);
       expect(response.body.data.monthSalesPaisa).toBe(0);
       expect(response.body.data.outstandingDuesPaisa).toBe(5000);
+      expect(response.body.data.totalDuePaisa).toBe(5000);
       expect(response.body.data.profitLoss.grossProfitEstimated).toBe(false);
       expect(response.body.data.topItems).toEqual([]);
       expect(

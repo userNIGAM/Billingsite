@@ -54,6 +54,7 @@ export interface DashboardOverview {
   todayExpensesPaisa: number;
   monthExpensesPaisa: number;
   outstandingDuesPaisa: number;
+  totalDuePaisa: number;
   totalActiveKhatas: number;
   activeOffices: number;
   activeIndividuals: number;

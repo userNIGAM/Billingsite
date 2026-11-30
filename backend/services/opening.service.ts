@@ -6,6 +6,37 @@ import { Bill } from '../models/bill.model';
 import { ApiError } from '../utils/ApiError';
 
 /**
+ * Every migrated opening balance, including the ones already carried onto a
+ * bill. The dashboard's "total due" is a lifetime receivable, so it must see
+ * the original paper dues even after the first bill has been issued.
+ */
+export async function allOpeningBalancePaisa(): Promise<number> {
+  const [khataRows, bossRows, staffRows] = await Promise.all([
+    Khata.aggregate<{ total: number }>([
+      {
+        $match: {
+          $or: [
+            { type: 'INDIVIDUAL', openingBalancePaisa: { $gt: 0 } },
+            { type: 'OFFICE', billingMode: { $in: ['DIRECT', 'MIXED'] }, openingBalancePaisa: { $gt: 0 } },
+          ],
+        },
+      },
+      { $group: { _id: null, total: { $sum: '$openingBalancePaisa' } } },
+    ]),
+    Boss.aggregate<{ total: number }>([
+      { $match: { openingBalancePaisa: { $gt: 0 } } },
+      { $group: { _id: null, total: { $sum: '$openingBalancePaisa' } } },
+    ]),
+    Staff.aggregate<{ total: number }>([
+      { $match: { billingResponsibility: 'SELF', openingBalancePaisa: { $gt: 0 } } },
+      { $group: { _id: null, total: { $sum: '$openingBalancePaisa' } } },
+    ]),
+  ]);
+
+  return (khataRows[0]?.total ?? 0) + (bossRows[0]?.total ?? 0) + (staffRows[0]?.total ?? 0);
+}
+
+/**
  * Only a SELF-billed staff member has a personal ledger to carry an opening
  * balance; an office-paid staff member's old due belongs on their boss.
  */

@@ -522,6 +522,7 @@ describe('Canteen Khata API — end to end', () => {
     const dashboard = await agent.get('/api/dashboard/overview');
     expect(dashboard.status).toBe(200);
     expect(dashboard.body.data.outstandingDuesPaisa).toBeGreaterThan(0);
+    expect(dashboard.body.data.totalDuePaisa).toBeGreaterThan(0);
     expect(typeof dashboard.body.data.monthSalesPaisa).toBe('number');
   });
 

@@ -78,12 +78,21 @@ const CATALOG: SeedItem[] = [
   { name: 'Chicken Momo', category: FOOD, servings: halfFull(50, 120) },
   { name: 'Veg Thuppa', category: FOOD, servings: halfFull(50, 80) },
   { name: 'Chicken Thuppa', category: FOOD, servings: halfFull(80, 120) },
+  { name: 'Egg Thuppa', category: FOOD, servings: fullPlate(90) },
+  { name: 'Chicken Momo Jhol', category: FOOD, servings: fullPlate(150) },
+  { name: 'Fry Rice', category: FOOD, servings: fullPlate(80) },
+  { name: 'Chicken Fry Rice', category: FOOD, servings: halfFull(80, 140) },
 
   // ---- 2. Food: full plate only ----
   { name: 'Chana', category: FOOD, servings: fullPlate(50) },
   { name: 'Chana Nimki', category: FOOD, servings: fullPlate(50) },
   { name: 'Chola', category: FOOD, servings: fullPlate(50) },
   { name: 'Chola Nimki', category: FOOD, servings: fullPlate(50) },
+  { name: 'Chana Murai', category: FOOD, servings: fullPlate(50) },
+  { name: 'Chola Murai', category: FOOD, servings: fullPlate(50) },
+  { name: 'Chana Cheura', category: FOOD, servings: fullPlate(50) },
+  { name: 'Veg Khana', category: FOOD, servings: fullPlate(100) },
+  { name: 'Chicken Khana', category: FOOD, servings: fullPlate(150) },
   { name: 'Chana Egg', category: FOOD, servings: fullPlate(90) },
   { name: 'Chola Egg', category: FOOD, servings: fullPlate(90) },
   { name: 'Chana Nimki Egg', category: FOOD, servings: fullPlate(90) },
@@ -95,6 +104,9 @@ const CATALOG: SeedItem[] = [
   { name: 'Chau Chau Soup', category: FOOD, servings: fullPlate(50) },
   { name: 'Chau Chau Fry', category: FOOD, servings: fullPlate(60) },
   { name: 'Egg Chau Chau Fry', category: FOOD, servings: fullPlate(90) },
+  // Two eggs + fry rice: Rs 80 + Rs 50, as specified in the Nov-22..27 ledger.
+  { name: 'Egg Fry Rice', category: FOOD, servings: one('2 Eggs', 'plate', 130) },
+  { name: 'Biscuit', category: FOOD, servings: one('Per Piece', 'piece', 10) },
 
   // ---- 3. Eggs: unit-priced (the order quantity is the piece/egg count) ----
   { name: 'Boiled Egg', category: FOOD, servings: one('Per Piece', 'piece', 40) },
@@ -118,6 +130,7 @@ const CATALOG: SeedItem[] = [
       { label: 'Black', unit: 'cup', pricePaisa: rs(40) },
     ],
   },
+  { name: 'Dudh', category: DRINKS, servings: one('1 Cup', 'cup', 30) },
   { name: 'Water Bottle', category: DRINKS, servings: one('1 Litre', 'bottle', 30) },
   { name: 'Coke', category: DRINKS, servings: one('1 piece', 'piece', 60) },
   { name: 'Sprite', category: DRINKS, servings: one('1 piece', 'piece', 60) },

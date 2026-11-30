@@ -13,6 +13,12 @@ export async function migrateStaffPayerIndexes(): Promise<void> {
   const obsoleteIndexes = [
     { model: Bill, name: 'khataId_1_bossId_1_periodStart_1_periodEnd_1' },
     { model: DailyConsumption, name: 'consumerId_1_bossId_1_businessDate_1_itemId_1_unitPricePaisa_1' },
+    // Predates servingKey: two different servings with the same price (Tea
+    // Milk vs Tea Lemon) collide on this one, so it must go before any import.
+    {
+      model: DailyConsumption,
+      name: 'consumerId_1_bossId_1_payerStaffId_1_businessDate_1_itemId_1_servingSize_1_unitPricePaisa_1',
+    },
   ];
 
   for (const { model, name } of obsoleteIndexes) {

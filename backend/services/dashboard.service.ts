@@ -5,7 +5,8 @@ import { Payment } from '../models/payment.model';
 import { Expense } from '../models/expense.model';
 import { Khata } from '../models/khata.model';
 import { ConsumptionTransaction } from '../models/consumptionTransaction.model';
-import { unbilledOpeningByKhata } from './opening.service';
+import { TemporaryVisitorOrder } from '../models/temporaryVisitorOrder.model';
+import { allOpeningBalancePaisa, unbilledOpeningByKhata } from './opening.service';
 import { businessNow, startOfMonthDate, endOfMonthDate, todayBusinessDate, dateSeries } from '../utils/date';
 
 function monthRange() {
@@ -113,6 +114,9 @@ export async function dashboardSummary() {
     items,
     totalBillDueRows,
     totalOpeningRows,
+    allConsumptionRows,
+    allOpeningPaisa,
+    visitorRows,
     khataCounts,
     grossRows,
     totalOrders,
@@ -135,6 +139,21 @@ export async function dashboardSummary() {
       { $group: { _id: null, total: { $sum: '$duePaisa' } } },
     ]),
     unbilledOpeningByKhata(),
+    // Lifetime receivable inputs. Unlike outstandingDuesPaisa, this includes
+    // sales that have not been billed yet and every migrated opening balance.
+    DailyConsumption.aggregate<{ total: number }>([
+      { $group: { _id: null, total: { $sum: '$totalPaisa' } } },
+    ]),
+    allOpeningBalancePaisa(),
+    TemporaryVisitorOrder.aggregate<{ total: number; paid: number }>([
+      {
+        $group: {
+          _id: null,
+          total: { $sum: '$totalPaisa' },
+          paid: { $sum: '$amountPaidPaisa' },
+        },
+      },
+    ]),
     Promise.all([
       Khata.countDocuments({ status: 'ACTIVE' }),
       Khata.countDocuments({ type: 'OFFICE', status: 'ACTIVE' }),
@@ -177,6 +196,20 @@ export async function dashboardSummary() {
   const totalOpening = [...totalOpeningRows.values()].reduce((sum, v) => sum + v, 0);
   const outstanding = totalBillDue + totalOpening;
 
+  // Total due is the whole lifetime receivable, including consumption that has
+  // not been invoiced yet. Bills are snapshots of that same consumption, so they
+  // are deliberately not added here (that would double-count).
+  const totalConsumption = allConsumptionRows[0]?.total ?? 0;
+  const totalCollected = totalPaymentsReceivedRows[0]?.total ?? 0;
+  const visitorDue = Math.max(
+    0,
+    (visitorRows[0]?.total ?? 0) - (visitorRows[0]?.paid ?? 0)
+  );
+  const totalDue = Math.max(
+    0,
+    totalConsumption + allOpeningPaisa + visitorDue - totalCollected
+  );
+
   const [totalActiveKhatas, activeOffices, activeIndividuals] = khataCounts;
 
   const gross = grossRows[0];
@@ -211,6 +244,7 @@ export async function dashboardSummary() {
     todayExpensesPaisa: todayExpenses,
     monthExpensesPaisa: monthExpenses,
     outstandingDuesPaisa: outstanding,
+    totalDuePaisa: totalDue,
     totalActiveKhatas,
     activeOffices,
     activeIndividuals,

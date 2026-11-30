@@ -63,7 +63,7 @@ export default function DashboardPage() {
 
       <AccountSearch />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <StatCard label="Today's sales" value={formatNPR(d.todaySalesPaisa)} tone="positive" />
         <StatCard label="This month's sales" value={formatNPR(d.monthSalesPaisa)} />
         <StatCard
@@ -77,6 +77,12 @@ export default function DashboardPage() {
           value={formatNPR(d.outstandingDuesPaisa)}
           hint={`${d.totalActiveKhatas} active khatas`}
           tone={d.outstandingDuesPaisa > 0 ? 'warning' : 'default'}
+        />
+        <StatCard
+          label="Total due"
+          value={formatNPR(d.totalDuePaisa)}
+          hint="All sales + old dues − collections"
+          tone={d.totalDuePaisa > 0 ? 'warning' : 'default'}
         />
       </div>
 
