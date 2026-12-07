@@ -78,6 +78,7 @@ export default function SetupPage() {
       <Input
         label="Password"
         type="password"
+        showPasswordToggle
         autoComplete="new-password"
         required
         hint="At least 8 characters."

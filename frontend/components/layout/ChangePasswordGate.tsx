@@ -68,6 +68,7 @@ export function ChangePasswordGate({ children }: { children: React.ReactNode }) 
           <Input
             label="Current password"
             type="password"
+            showPasswordToggle
             autoComplete="current-password"
             required
             value={currentPassword}
@@ -76,6 +77,7 @@ export function ChangePasswordGate({ children }: { children: React.ReactNode }) 
           <Input
             label="New password"
             type="password"
+            showPasswordToggle
             autoComplete="new-password"
             required
             hint="At least 8 characters."
@@ -85,6 +87,7 @@ export function ChangePasswordGate({ children }: { children: React.ReactNode }) 
           <Input
             label="Confirm new password"
             type="password"
+            showPasswordToggle
             autoComplete="new-password"
             required
             value={confirmPassword}

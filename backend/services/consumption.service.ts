@@ -23,6 +23,8 @@ export interface RecordConsumptionInput {
   /** Legacy HALF/FULL selector; omitted by new clients. */
   servingSize?: ServingSize;
   quantity: number;
+  /** Manual amount (paisa) for variable-price servings (e.g. Khaja). */
+  unitPricePaisa?: number;
   notes?: string;
   /** Business date for backdated seeding; defaults to today (Asia/Kathmandu). */
   businessDate?: string;
@@ -108,6 +110,7 @@ export async function recordConsumption(input: RecordConsumptionInput, admin: Cu
   const resolved = resolveOrderServing(item, {
     servingKey: input.servingKey,
     servingSize: input.servingSize,
+    unitPricePaisa: input.unitPricePaisa,
   });
   const { servingKey, servingLabel, servingUnit, servingSize, unitPricePaisa } = resolved;
   const totalPaisa = multiplyPaisa(unitPricePaisa, input.quantity);

@@ -1,4 +1,5 @@
-import { forwardRef, useId } from 'react';
+import { forwardRef, useId, useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
 import { cn } from '../../utils/cn';
 
 export interface FieldProps {
@@ -40,25 +41,45 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
   label?: string;
   hint?: string;
   error?: string;
+  showPasswordToggle?: boolean;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { label, hint, error, required, className, id, value, ...rest },
+  { label, hint, error, required, className, id, value, type, showPasswordToggle, ...rest },
   ref
 ) {
   const autoId = useId();
   const inputId = id ?? autoId;
+  const [passwordVisible, setPasswordVisible] = useState(false);
+  const isPassword = type === 'password';
+  const inputType = isPassword && showPasswordToggle
+    ? passwordVisible ? 'text' : 'password'
+    : type;
   return (
     <Field label={label} htmlFor={inputId} hint={hint} error={error} required={required} className={className}>
-      <input
-        ref={ref}
-        id={inputId}
-        required={required}
-        aria-invalid={error ? true : undefined}
-        className={cn(BASE_CONTROL, error && 'border-red-500 focus:ring-red-100')}
-        {...rest}
-        value={value ?? ''}
-      />
+      <div className="relative">
+        <input
+          ref={ref}
+          id={inputId}
+          type={inputType}
+          required={required}
+          aria-invalid={error ? true : undefined}
+          className={cn(BASE_CONTROL, showPasswordToggle && isPassword && 'pr-10', error && 'border-red-500 focus:ring-red-100')}
+          {...rest}
+          value={value ?? ''}
+        />
+        {showPasswordToggle && isPassword ? (
+          <button
+            type="button"
+            className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-gray-500 hover:text-gray-700"
+            onClick={() => setPasswordVisible((visible) => !visible)}
+            aria-label={passwordVisible ? 'Hide password' : 'Show password'}
+            title={passwordVisible ? 'Hide password' : 'Show password'}
+          >
+            {passwordVisible ? <EyeOff size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}
+          </button>
+        ) : null}
+      </div>
     </Field>
   );
 });

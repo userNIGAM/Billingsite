@@ -8,6 +8,7 @@ import { DailyConsumption } from '../models/dailyConsumption.model';
 mongoose.set('strictQuery', true);
 
 let isConnected = false;
+let connectionPromise: Promise<void> | null = null;
 
 export async function migrateStaffPayerIndexes(): Promise<void> {
   const obsoleteIndexes = [
@@ -38,38 +39,46 @@ export async function migrateStaffPayerIndexes(): Promise<void> {
 
 export async function connectDB(options: { skipMigration?: boolean } = {}): Promise<void> {
   if (isConnected) return;
+  if (connectionPromise) return connectionPromise;
 
-  mongoose.connection.on('connected', () => {
-    logger.info('MongoDB connected');
-  });
-
-  mongoose.connection.on('error', (err) => {
-    logger.error('MongoDB connection error', err);
-  });
-
-  mongoose.connection.on('disconnected', () => {
-    logger.warn('MongoDB disconnected');
-    isConnected = false;
-  });
-
-  try {
-    await mongoose.connect(env.mongodbUri);
-  } catch (error) {
-    if (error instanceof Error && error.name === 'MongooseServerSelectionError') {
-      logger.error(
-        'MongoDB server selection failed. For Atlas, add this machine\'s public IP to Project > Security > Network Access, confirm the cluster is running, and verify the database user credentials. For local development, start MongoDB and use mongodb://127.0.0.1:27017/canteen-khata.'
-      );
+  connectionPromise = (async () => {
+    if (mongoose.connection.listenerCount('connected') === 0) {
+      mongoose.connection.on('connected', () => {
+        logger.info('MongoDB connected');
+      });
+      mongoose.connection.on('error', (err) => {
+        logger.error('MongoDB connection error', err);
+      });
+      mongoose.connection.on('disconnected', () => {
+        logger.warn('MongoDB disconnected');
+        isConnected = false;
+      });
     }
-    throw error;
-  }
-  // Index checks are round-trips to Atlas. The server starts listening before
-  // them so a cold boot can answer requests immediately; callers that rely on
-  // index state (tests, seed scripts) keep the default synchronous behaviour.
-  if (!options.skipMigration) await migrateStaffPayerIndexes();
-  isConnected = true;
+
+    try {
+      await mongoose.connect(env.mongodbUri);
+      // Index checks are intentionally opt-in for the long-running server.
+      // They are still performed by the default path used by scripts/tests.
+      if (!options.skipMigration) await migrateStaffPayerIndexes();
+      isConnected = true;
+    } catch (error) {
+      if (error instanceof Error && error.name === 'MongooseServerSelectionError') {
+        logger.error(
+          'MongoDB server selection failed. For Atlas, add this machine\'s public IP to Project > Security > Network Access, confirm the cluster is running, and verify the database user credentials. For local development, start MongoDB and use mongodb://127.0.0.1:27017/canteen-khata.'
+        );
+      }
+      isConnected = false;
+      throw error;
+    } finally {
+      connectionPromise = null;
+    }
+  })();
+
+  return connectionPromise;
 }
 
 export async function disconnectDB(): Promise<void> {
   await mongoose.disconnect();
   isConnected = false;
+  connectionPromise = null;
 }

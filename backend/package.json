@@ -14,6 +14,7 @@
     "seed:catalog": "tsx seed/catalog.ts",
     "seed:khaja-2026-11-20": "tsx seed/khaja-2026-11-20.ts",
     "seed:khaja-nov": "tsx seed/khaja-nov-2026.ts",
+    "seed:khaja-nov29-dec04": "tsx seed/khaja-nov29-dec04-2026.ts",
     "migrate:office-direct": "tsx seed/migrate-office-direct.ts",
     "migrate:serving-sizes": "tsx seed/migrate-serving-sizes.ts"
   },

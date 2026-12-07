@@ -20,7 +20,7 @@ export type ServingSize = 'HALF' | 'FULL';
 
 export interface ItemServingShape {
   name?: string;
-  servings?: Array<{ _id?: unknown; label?: string | null; unit?: string | null; pricePaisa?: number | null }> | null;
+  servings?: Array<{ _id?: unknown; label?: string | null; unit?: string | null; pricePaisa?: number | null; isManualPrice?: boolean | null }> | null;
   servingMode?: string | null;
   sellingPricePaisa?: number | null;
   halfPlatePricePaisa?: number | null;
@@ -33,6 +33,7 @@ export interface EffectiveServing {
   label: string;
   unit: string;
   pricePaisa: number;
+  isManualPrice?: boolean;
 }
 
 export interface ResolvedServing {
@@ -41,6 +42,7 @@ export interface ResolvedServing {
   servingUnit: string;
   servingSize: ServingSize;
   unitPricePaisa: number;
+  isManualPrice?: boolean;
 }
 
 function slugKey(label: string): string {
@@ -61,6 +63,7 @@ export function effectiveServings(item: ItemServingShape): EffectiveServing[] {
       label: (s.label ?? '').trim() || `Serving ${idx + 1}`,
       unit: (s.unit ?? '').trim(),
       pricePaisa: s.pricePaisa ?? 0,
+      isManualPrice: Boolean(s.isManualPrice),
     }));
   }
 
@@ -112,8 +115,8 @@ export function deriveServingsFromLegacy(item: {
 
 /** Validates an admin-supplied servings list: at least one, unique labels, valid prices. */
 export function normalizeServings(
-  servings: Array<{ label: string; unit?: string; pricePaisa: number }>
-): Array<{ label: string; unit: string; pricePaisa: number }> {
+  servings: Array<{ label: string; unit?: string; pricePaisa: number; isManualPrice?: boolean }>
+): Array<{ label: string; unit: string; pricePaisa: number; isManualPrice?: boolean }> {
   if (!Array.isArray(servings) || servings.length === 0) {
     throw ApiError.validation('At least one serving size is required.');
   }
@@ -148,6 +151,7 @@ function toResolved(option: EffectiveServing): ResolvedServing {
     servingUnit: option.unit,
     servingSize: optionIsHalf(option) ? 'HALF' : 'FULL',
     unitPricePaisa: option.pricePaisa,
+    isManualPrice: option.isManualPrice,
   };
 }
 
@@ -159,35 +163,45 @@ function toResolved(option: EffectiveServing): ResolvedServing {
  */
 export function resolveOrderServing(
   item: ItemServingShape,
-  requested: { servingKey?: string | null; servingSize?: ServingSize | null }
+  requested: { servingKey?: string | null; servingSize?: ServingSize | null; unitPricePaisa?: number | null }
 ): ResolvedServing {
   const options = effectiveServings(item);
   const name = item.name ?? 'This item';
+
+  const resolve = (match: EffectiveServing): ResolvedServing => {
+    const base = toResolved(match);
+    if (!base.isManualPrice) return base;
+    const amount = requested.unitPricePaisa;
+    if (amount == null || !Number.isInteger(amount) || amount < 0) {
+      throw ApiError.validation(`Enter a valid amount for "${name}".`);
+    }
+    return { ...base, unitPricePaisa: amount };
+  };
 
   if (requested.servingKey) {
     const match = options.find((o) => o.key === requested.servingKey);
     if (!match) {
       throw ApiError.conflict('SERVING_SIZE_NOT_AVAILABLE', `"${name}" is not available in that size.`);
     }
-    return toResolved(match);
+    return resolve(match);
   }
 
   if (requested.servingSize) {
     const byLegacyKey = options.find((o) => o.key === requested.servingSize);
-    if (byLegacyKey) return toResolved(byLegacyKey);
+    if (byLegacyKey) return resolve(byLegacyKey);
     // New-style items store option keys as ObjectIds, so a legacy HALF/FULL
     // request has to be matched by the option's role (its label).
     const byRole = requested.servingSize === 'HALF'
       ? options.find((o) => optionIsHalf(o))
       : options.find((o) => optionIsFull(o));
-    if (byRole) return toResolved(byRole);
+    if (byRole) return resolve(byRole);
     // A FULL request with no explicit "full" option means its largest serving.
     if (requested.servingSize === 'FULL' && options.length >= 1) {
-      return toResolved(options[options.length - 1]);
+      return resolve(options[options.length - 1]);
     }
     throw ApiError.conflict('SERVING_SIZE_NOT_AVAILABLE', `"${name}" is not available as a half plate.`);
   }
 
   // Nothing selected: auto-select if unambiguous, else the legacy default (full).
-  return toResolved(options.length === 1 ? options[0] : options[options.length - 1]);
+  return resolve(options.length === 1 ? options[0] : options[options.length - 1]);
 }

@@ -6,6 +6,8 @@ export interface CartLine {
   item: Item;
   option: ServingOption;
   quantity: number;
+  /** Manual amount override (paisa) for variable-price servings like Khaja. */
+  unitPricePaisa?: number;
   consumer: CustomerSearchResult;
   businessDate: string;
 }
@@ -14,6 +16,8 @@ export interface SelectedItem {
   item: Item;
   option: ServingOption;
   quantity: number;
+  /** Manual amount override (paisa) for variable-price servings like Khaja. */
+  unitPricePaisa?: number;
 }
 
 /** Snapshot kept in localStorage until the batch is successfully saved. */

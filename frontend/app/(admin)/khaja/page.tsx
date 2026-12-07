@@ -53,25 +53,62 @@ function payerLabel(customer: CustomerSearchResult): string {
 }
 
 /** Item picker cells — one button per available serving size. */
-function ItemChoices({ item, onAdd }: { item: Item; onAdd: (item: Item, option: ServingOption) => void }) {
+function ItemChoices({ item, onAdd }: { item: Item; onAdd: (item: Item, option: ServingOption, unitPricePaisa?: number) => void }) {
   const options = itemServings(item);
   return (
     <>
       {options.map((option) => (
-        <button
-          key={option._id}
-          type="button"
-          onClick={() => onAdd(item, option)}
-          className="flex min-h-20 flex-col items-start justify-center rounded-lg border border-gray-200 bg-white px-3 py-2 text-left transition hover:border-brand-500 hover:bg-brand-50 focus:outline-none focus:ring-2 focus:ring-brand-200"
-        >
-          <span className="font-medium text-gray-900">{item.name}</span>
-          <span className="mt-1 text-xs text-gray-500">
-            {options.length > 1 ? `${option.label} · ` : ''}
-            {formatNPR(option.pricePaisa)}
-          </span>
-        </button>
+        option.isManualPrice ? (
+          <ManualPriceChoice key={option._id} item={item} option={option} onAdd={onAdd} />
+        ) : (
+          <button
+            key={option._id}
+            type="button"
+            onClick={() => onAdd(item, option)}
+            className="flex min-h-20 flex-col items-start justify-center rounded-lg border border-gray-200 bg-white px-3 py-2 text-left transition hover:border-brand-500 hover:bg-brand-50 focus:outline-none focus:ring-2 focus:ring-brand-200"
+          >
+            <span className="font-medium text-gray-900">{item.name}</span>
+            <span className="mt-1 text-xs text-gray-500">
+              {options.length > 1 ? `${option.label} ? ` : ''}
+              {formatNPR(option.pricePaisa)}
+            </span>
+          </button>
+        )
       ))}
     </>
+  );
+}
+
+function ManualPriceChoice({ item, option, onAdd }: { item: Item; option: ServingOption; onAdd: (item: Item, option: ServingOption, unitPricePaisa?: number) => void }) {
+  const [amount, setAmount] = useState('');
+  return (
+    <div className="flex min-h-20 flex-col justify-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2">
+      <span className="font-medium text-gray-900">{item.name}</span>
+      <div className="flex items-center gap-2">
+        <input
+          type="number"
+          min="0"
+          step="0.01"
+          placeholder="Rs"
+          value={amount}
+          onChange={(e) => setAmount(e.target.value)}
+          className="w-24 rounded border border-gray-300 px-2 py-1 text-sm"
+        />
+        <button
+          type="button"
+          onClick={() => {
+            const n = Number(amount);
+            if (!Number.isFinite(n) || n < 0 || amount.trim() === '') return;
+            onAdd(item, option, Math.round(n * 100));
+            setAmount('');
+          }}
+          className="rounded bg-brand-600 px-2 py-1 text-xs font-medium text-white hover:bg-brand-700"
+        >
+          Add
+        </button>
+      </div>
+      <span className="text-[11px] text-amber-700">Enter amount (variable price)</span>
+    </div>
   );
 }
 
@@ -158,7 +195,7 @@ export default function KhajaRecordPage() {
     item.name.toLocaleLowerCase().includes(itemQuery.trim().toLocaleLowerCase())
   );
   const cartTotal = cart.reduce(
-    (sum, line) => sum + line.option.pricePaisa * line.quantity,
+    (sum, line) => sum + ((line.option.isManualPrice ? (line.unitPricePaisa ?? 0) : line.option.pricePaisa) * line.quantity),
     0
   );
   const cartPeople = new Set(
@@ -182,22 +219,32 @@ export default function KhajaRecordPage() {
     setDraftRestored(false);
   }
 
-  function addItem(item: Item, option: ServingOption) {
-    const key = lineKey(item._id, option._id);
+  function addItem(item: Item, option: ServingOption, unitPricePaisa?: number) {
+    const resolvedPrice = option.isManualPrice ? unitPricePaisa : undefined;
+    if (option.isManualPrice) {
+      if (resolvedPrice == null || !Number.isInteger(resolvedPrice) || resolvedPrice < 0) return;
+    }
+    const key = lineKey(item._id, option._id) + (option.isManualPrice ? `:${resolvedPrice}` : '');
     setSelectedItems((previous) => {
-      const existing = previous.find((row) => lineKey(row.item._id, row.option._id) === key);
+      const existing = previous.find((row) => (lineKey(row.item._id, row.option._id) + (row.option.isManualPrice ? `:${row.unitPricePaisa ?? 0}` : '')) === key);
       return existing
         ? previous.map((row) =>
-            lineKey(row.item._id, row.option._id) === key ? { ...row, quantity: row.quantity + 1 } : row
+            (lineKey(row.item._id, row.option._id) + (row.option.isManualPrice ? `:${row.unitPricePaisa ?? 0}` : '')) === key
+              ? { ...row, quantity: row.quantity + 1 }
+              : row
           )
-        : [...previous, { item, option, quantity: 1 }];
+        : [...previous, { item, option, quantity: 1, ...(resolvedPrice != null ? { unitPricePaisa: resolvedPrice } : {}) }];
     });
+  }
+
+  function rowKey(row: SelectedItem) {
+    return lineKey(row.item._id, row.option._id) + (row.option.isManualPrice ? `:${row.unitPricePaisa ?? 0}` : '');
   }
 
   function reduceItem(key: string) {
     setSelectedItems((previous) =>
       previous.flatMap((row) => {
-        if (lineKey(row.item._id, row.option._id) !== key) return [row];
+        if (rowKey(row) !== key) return [row];
         return row.quantity > 1 ? [{ ...row, quantity: row.quantity - 1 }] : [];
       })
     );
@@ -209,12 +256,18 @@ export default function KhajaRecordPage() {
       toast.error('Choose at least one item for this person.');
       return;
     }
+    const missingManual = selectedItems.find((r) => r.option.isManualPrice && (r.unitPricePaisa == null || r.unitPricePaisa < 0));
+    if (missingManual) {
+      toast.error(`Enter amount for ${missingManual.item.name}.`);
+      return;
+    }
 
-    const lines = selectedItems.map(({ item, option, quantity }) => ({
+    const lines = selectedItems.map(({ item, option, quantity, unitPricePaisa }) => ({
       key: crypto.randomUUID(),
       item,
       option,
       quantity,
+      ...(unitPricePaisa != null ? { unitPricePaisa } : {}),
       consumer: selected,
       businessDate,
     }));
@@ -239,6 +292,7 @@ export default function KhajaRecordPage() {
           itemId: line.item._id,
           servingKey: line.option._id,
           quantity: line.quantity,
+          ...(line.unitPricePaisa != null ? { unitPricePaisa: line.unitPricePaisa } : {}),
           businessDate: line.businessDate,
         });
         ok += 1;
@@ -349,14 +403,17 @@ export default function KhajaRecordPage() {
               {selectedItems.length > 0 && (
               <div className="flex flex-col gap-2 rounded-xl border border-gray-200 p-3">
                 <h3 className="text-sm font-semibold text-gray-900">Order items</h3>
-                {selectedItems.map(({ item, option, quantity }) => {
-                  const key = lineKey(item._id, option._id);
+                {selectedItems.map((row) => {
+                  const { item, option, quantity } = row;
+                  const key = rowKey(row);
                   const label = itemServings(item).length > 1 ? option.label : null;
+                  const unit = option.isManualPrice ? (row.unitPricePaisa ?? 0) : option.pricePaisa;
                   return (
                   <div key={key} className="flex items-center justify-between gap-3 text-sm">
                     <span className="min-w-0 truncate text-gray-800">
                       {item.name}
                       {label ? <span className="ml-2 text-xs text-gray-500">{label}</span> : null}
+                      {option.isManualPrice ? <span className="ml-2 text-xs text-amber-700">(Rs manual)</span> : null}
                     </span>
                     <div className="flex shrink-0 items-center gap-3">
                       <Button
@@ -365,31 +422,32 @@ export default function KhajaRecordPage() {
                         aria-label={`Reduce ${item.name} quantity`}
                         onClick={() => reduceItem(key)}
                       >
-                        −
+                        -
                       </Button>
-                      <span className="min-w-5 text-center font-medium">×{quantity}</span>
-                      <span className="w-20 text-right text-gray-600">
-                        {formatNPR(option.pricePaisa * quantity)}
-                      </span>
+                      <span className="w-6 text-center font-medium text-gray-900">{quantity}</span>
                       <Button
                         variant="secondary"
                         size="sm"
-                        aria-label={`Add ${item.name}`}
-                        onClick={() => addItem(item, option)}
+                        aria-label={`Increase ${item.name} quantity`}
+                        onClick={() => addItem(item, option, row.unitPricePaisa)}
                       >
                         +
                       </Button>
+                      <span className="w-20 text-right text-gray-700">
+                        {formatNPR(unit * quantity)}
+                      </span>
                     </div>
                   </div>
                   );
                 })}
-                <div className="flex justify-end border-t border-gray-100 pt-2">
-                  <Button onClick={addPersonToBatch}>
-                    Add {selected.name} to batch
-                  </Button>
-                </div>
               </div>
-              )}
+            )}
+
+            <div className="flex justify-end border-t border-gray-100 pt-2">
+              <Button onClick={addPersonToBatch}>
+                Add {selected.name} to batch
+              </Button>
+            </div>
             </>
           ) : null}
 
@@ -477,7 +535,7 @@ export default function KhajaRecordPage() {
                     ) : null}
                   </Td>
                   <Td align="right">{line.quantity}</Td>
-                  <Td align="right">{formatNPR(line.option.pricePaisa * line.quantity)}</Td>
+                  <Td align="right">{formatNPR(((line.option.isManualPrice ? (line.unitPricePaisa ?? 0) : line.option.pricePaisa)) * line.quantity)}</Td>
                   <Td align="right">
                     <Button
                       variant="ghost"

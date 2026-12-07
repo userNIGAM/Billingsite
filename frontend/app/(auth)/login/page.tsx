@@ -85,6 +85,7 @@ function LoginForm() {
       <Input
         label="Password"
         type="password"
+        showPasswordToggle
         autoComplete="current-password"
         required
         value={password}

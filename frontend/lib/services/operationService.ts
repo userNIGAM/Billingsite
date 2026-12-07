@@ -19,6 +19,7 @@ export interface ItemServingInput {
   label: string;
   unit?: string;
   pricePaisa: number;
+  isManualPrice?: boolean;
 }
 
 export interface CreateItemInput {
@@ -104,6 +105,8 @@ export interface RecordConsumptionInput {
   servingKey?: string;
   servingSize?: ServingSize;
   quantity: number;
+  /** Manual amount (paisa) for variable-price servings (e.g. Khaja). */
+  unitPricePaisa?: number;
   businessDate?: string;
   notes?: string;
 }

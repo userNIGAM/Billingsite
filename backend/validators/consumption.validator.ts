@@ -12,6 +12,8 @@ export const createConsumptionSchema = z.object({
   // FULL. The service rejects a serving the item does not offer.
   servingSize: z.enum(['HALF', 'FULL']).optional().default('FULL'),
   quantity: z.coerce.number().int().min(1, 'Quantity must be at least 1').max(1000),
+  // Only honored for manual-price servings (e.g. Khaja). Ignored otherwise.
+  unitPricePaisa: z.coerce.number().int().min(0).max(100000000).optional(),
   // Must be in the schema: validate() replaces req.body with the Zod parse
   // output, which strips unknown keys. Without this the service's
   // businessDate branch was unreachable over HTTP and every order was silently

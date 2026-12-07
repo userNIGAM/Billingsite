@@ -6,6 +6,7 @@ const servingOptionSchema = z.object({
   label: z.string().trim().min(1, 'Serving label is required').max(60),
   unit: z.string().trim().max(30).optional().default(''),
   pricePaisa: z.coerce.number().int().min(0, 'Serving price must be >= 0'),
+  isManualPrice: z.boolean().optional().default(false),
 });
 
 /**

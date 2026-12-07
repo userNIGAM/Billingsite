@@ -15,6 +15,7 @@ export interface ServingInput {
   label: string;
   unit?: string;
   pricePaisa: number;
+  isManualPrice?: boolean;
 }
 
 export interface CreateItemInput {

@@ -1,0 +1,1042 @@
+{
+  "Customer Ledger": [
+    [
+      "Customer",
+      "Period / dates",
+      "Original item & amount notes",
+      "Known stated sales (NPR)",
+      "Review status"
+    ],
+    [
+      "Lab Sir",
+      "See notes",
+      "Dec 02 tea 2; Dec 04 chicken chowmein half",
+      null,
+      "Needs review"
+    ],
+    [
+      "Chandra DD",
+      "See notes",
+      "Dec 01 chola murai 1; Dec 03 chola murai 1",
+      null,
+      "Needs review"
+    ],
+    [
+      "Anita Habtoor",
+      "See notes",
+      "Dec 04 pasta half",
+      null,
+      "Needs review"
+    ],
+    [
+      "Champa Habtoor",
+      "See notes",
+      "Dec 04 tea 1, chatpate 1 = NPR 70",
+      70,
+      "Has stated amounts"
+    ],
+    [
+      "Habtoor Office",
+      "See notes",
+      "Nov 30 tea 5; Dec 04 tea 2",
+      null,
+      "Needs review"
+    ],
+    [
+      "Sharon Yogesh",
+      "See notes",
+      "Nov 30 and Dec 01 tea 2 and tea 3; Dec 03 tea 2 and tea 2",
+      null,
+      "Needs review"
+    ],
+    [
+      "Ashmit",
+      "See notes",
+      "Nov 29–Dec 04: samosa; fry rice; chola murai; chola murai; chola murai; full veg chowmein",
+      null,
+      "Needs review"
+    ],
+    [
+      "Kritika",
+      "See notes",
+      "Nov 29–Dec 04: samosa; full veg fry rice; half chatpate; chola nimki; half veg thuppa; half chatpate",
+      null,
+      "Needs review"
+    ],
+    [
+      "Dipak Tiwari",
+      "See notes",
+      "Nov 29–Dec 03: Surya 2; Surya 1; Surya 1; Surya 1; small chana murai 1; Surya 1. Stated total NPR 55; chana murai worth NPR 30.",
+      null,
+      "Needs review"
+    ],
+    [
+      "Honesty",
+      "See notes",
+      "Nov 29: 2 full chowmein = NPR 160. Dec 01 and Dec 04: tea 1, chatpate 1, momo 1 = NPR 180; fry rice + chowmein = NPR 160; momo 1 + chowmein 1 = NPR 160; same for another day.",
+      660,
+      "Needs review"
+    ],
+    [
+      "Dipak Sir",
+      "See notes",
+      "Nov 29–Dec 04: tea 2 + chana murai = NPR 90; tea 2 + tea 2 + chau chau soup = NPR 90; tea 1 + tea 1 + tea 1",
+      180,
+      "Needs review"
+    ],
+    [
+      "AS",
+      "See notes",
+      "Nov 29–Dec 04: 4 samosa = NPR 100; tea 1 + chicken fry rice 1 + chatpate 1 = NPR 180; chicken khana = NPR 250; chola nimki 2 + half chowmein = NPR 150; chicken fry rice + chatpate = NPR 130; thuppa = NPR 50",
+      860,
+      "Has stated amounts"
+    ],
+    [
+      "Umesh Subedi",
+      "See notes",
+      "Nov 29–Dec 04: Sikhar 2 = NPR 40; tea 1 + Sikhar 3 = NPR 80; tea 2 + Sikhar 3 = NPR 100; tea 2 + Sikhar 4 = NPR 120; tea 3 + Sikhar 7 = NPR 200; tea 2 + dahi 1 + Sikhar 6 = NPR 200. Cash paid Dec 02: NPR 6,000.",
+      740,
+      "Has stated amounts"
+    ],
+    [
+      "Suzu",
+      "See notes",
+      "Dec 02–04: tea 2 + current 2; tea 1",
+      null,
+      "Needs review"
+    ],
+    [
+      "Samikshya Soundlince",
+      "See notes",
+      "Nov 29–Dec 04: tea 2 + chicken pasta = NPR 120; same; tea 2 + chicken fry rice = NPR 120; tea 3 + chicken chowmein = NPR 140; tea 2 + chicken thuppa = NPR 120; tea 2. Previous due from Ashoj and Kartik = NPR 280.",
+      780,
+      "Needs review"
+    ],
+    [
+      "Dproton",
+      "See notes",
+      "Nov 29: tea 2",
+      null,
+      "Needs review"
+    ],
+    [
+      "Bipana Rai HR",
+      "See notes",
+      "Chicken fry rice + tea = NPR 100; same; tea 1 + chatpate + tea; tea + chicken fry rice; tea + chicken chatpate = NPR 140",
+      240,
+      "Needs review"
+    ],
+    [
+      "Golf Star Susmita",
+      "See notes",
+      "Nov 29–Dec 03: tea + chicken chowmein = NPR 100; tea 3 + thuppa = NPR 110; tea 2 + current = NPR 120; tea 2; tea 2 + momo = NPR 120",
+      450,
+      "Needs review"
+    ],
+    [
+      "Hem Sir",
+      "See notes",
+      "Dec 01–04: tea 1 + chicken thuppa = NPR 160; same; tea 2 + chicken thuppa = NPR 180; tea 1",
+      340,
+      "Needs review"
+    ],
+    [
+      "Sandesh Sir",
+      "See notes",
+      "Nov 29–Dec 04: full chicken thuppa + egg chowmein = NPR 90; chicken momo = NPR 120; chau chau fry + boiled egg = NPR 140; chicken chowmein = NPR 140; chau chau fry 2 + boiled egg = NPR 140",
+      630,
+      "Needs review"
+    ],
+    [
+      "Mohin World Ways",
+      "See notes",
+      "Nov 29–Dec 02: fry rice + samosa = NPR 130; chola nimki; same; same; same. Dec 04: fry rice = NPR 80",
+      210,
+      "Needs review"
+    ],
+    [
+      "Lila Sir",
+      "See notes",
+      "Nov 29–Dec 04: chicken pasta + tea 3; chicken thuppa + tea 1; chicken pasta + tea 2; chicken chowmein + tea 2; chicken thuppa + tea 1",
+      null,
+      "Needs review"
+    ],
+    [
+      "Rejina Lab",
+      "See notes",
+      "Dec 02–04: half veg thuppa; half veg pasta; half egg pasta",
+      null,
+      "Needs review"
+    ],
+    [
+      "Amita Lab",
+      "See notes",
+      "Nov 30, Dec 02 and Dec 03: tea 1 + half chatpate; same",
+      null,
+      "Needs review"
+    ],
+    [
+      "Manish Adhikari",
+      "See notes",
+      "Nov 29–Dec 04: tea 2 + samosa + Sikhar 2 = NPR 130; tea 1 + Sikhar 3 + chicken khana 2 = NPR 480; tea 3 + Sikhar 2 + chola nimki 1 + chicken fry rice = NPR 250; tea 2 + Sikhar 4 + chicken pasta 1 + egg khana = NPR 490; tea 1 + Sikhar 3 + chicken chowmein + thuppa = NPR 280; tea 21 + chola nimki 1 + Sikhar 2",
+      1630,
+      "Needs review"
+    ],
+    [
+      "Raju Sir Soundlince",
+      "See notes",
+      "Dec 02 and Dec 04: tea 3 + chatpate 1 + chicken chowmein 1 + tea 2 = NPR 180",
+      180,
+      "Needs review"
+    ],
+    [
+      "Krishna Sir",
+      "See notes",
+      "Nov 30–Dec 02: half chicken chowmein + coffee 2 + tea 2 = NPR 190; tea 1 + chicken momo = NPR 140; tea 2 + coffee 1 + Surya 3 = NPR 160",
+      490,
+      "Has stated amounts"
+    ],
+    [
+      "Suraj National",
+      "See notes",
+      "Dec 04: tea 4 + chatpate = NPR 130",
+      130,
+      "Has stated amounts"
+    ],
+    [
+      "Alnasir",
+      "See notes",
+      "Nov 29–Dec 04: chana murai 2 + egg chola murai = NPR 90; egg chola murai + egg chau chau = NPR 180; tea 2 + current + egg 2 = NPR 280; tea 2 + egg 3 + chana murai 2 + momo = NPR 350; tea 7",
+      900,
+      "Needs review"
+    ],
+    [
+      "Prakash National",
+      "See notes",
+      "Nov 29–Dec 04: tea 2 + chicken chowmein 2 + veg chowmein 1 = NPR 400; tea 4 + chicken momo = NPR 200; tea 4 + chicken momo + current = NPR 280; tea 8 = NPR 180; tea 4 + chowmein + chola nimki = NPR 210; tea 3 + chicken momo 1 + chowmein 1 = NPR 260",
+      1530,
+      "Needs review"
+    ],
+    [
+      "Samikshya Rasuwa",
+      "See notes",
+      "Nov 29–Dec 04: tea 2 + thuppa = NPR 120; tea 2 + half chicken chowmein + tea 2 + egg 2 + current 2 = NPR 260; tea 1 + thuppa 1; tea same; same",
+      380,
+      "Needs review"
+    ],
+    [
+      "Rupesh Rasuwa",
+      "See notes",
+      "Nov 29–Dec 03: coffee + samosa = NPR 120; coffee + chola nimki = NPR 120; current + half momo + coke = NPR 190; thuppa 1 = NPR 80; chowmein 1 = NPR 80",
+      590,
+      "Needs review"
+    ],
+    [
+      "Suraj Sir",
+      "See notes",
+      "Nov 29–Dec 03: Parag 4 + chowmein 3 half = NPR 170; Parag 4 + chowmein 1 + chatpate 1 = NPR 120; chatpate + Parag + half chowmein 2 + tea 1 = NPR 120; Parag 12 + tea 2 = NPR 100; Parag 8 = NPR 40",
+      550,
+      "Has stated amounts"
+    ],
+    [
+      "Bon",
+      "See notes",
+      "Nov 29–Dec 04: tea 1 + chicken chowmein + samosa = NPR 210; chatpate + chicken momo + half chicken chowmein = NPR 200; tea 1 + chana murai + pasta = NPR 140; milk coffee + tea + veg momo + chola nimki = NPR 240; tea 2 + fry rice + chatpate = NPR 170; tea 1 + half chowmein + thuppa 1",
+      960,
+      "Needs review"
+    ],
+    [
+      "Prashant",
+      "See notes",
+      "Nov 29–Dec 01 and Dec 03–04: Parag 6; same; Parag 4; Parag 2; Parag 4",
+      null,
+      "Needs review"
+    ],
+    [
+      "Rhythm",
+      "See notes",
+      "Nov 29–Dec 04: tea 5 + Surya 4 + Parag 6 + khaja 5 = NPR 550; tea 6 + momo 3 + chowmein 1 + egg chowmein 1 + Surya 4 + Sikhar 2 + Parag = NPR 690; tea 6 + Parag 4 + Surya 4 + khaja 5 = NPR 660; tea 7 + chowmein 1 + khana 1 = NPR 420; tea 6 + Surya 4 + Parag 4 + khana 1 + khaja 5 = NPR 770; tea 9 + Surya 3 + Sikhar 2 + khana 1 + khaja 3 = NPR 685",
+      3775,
+      "Has stated amounts"
+    ],
+    [
+      "Royal Ana Partners",
+      "See notes",
+      "Nov 29–Dec 04: tea 3 + chicken chowmein + chatpate = NPR 260; tea 7 + chatpate + chana murai = NPR 300; tea 3 + dahi cheura + chowmein = NPR 220; tea 3 + chana murai + chatpate = NPR 210; tea 3 + pasta 1 + chana murai = NPR 210; tea 7 + chicken chowmein 1 + chatpate = NPR 360",
+      1560,
+      "Has stated amounts"
+    ],
+    [
+      "Sunlight",
+      "See notes",
+      "Nov 29–Dec 04: tea 6; tea 1; tea 1; tea 3; tea 3; tea 2; tea 2",
+      null,
+      "Needs review"
+    ],
+    [
+      "Arjun Dai",
+      "See notes",
+      "Nov 29–Dec 04: Sikhar 1 + Bhola 4 + tea 1 + chola = NPR 110; Sikhar 1 + Bhola 3 + tea 4 + momo 1 = NPR 200; Sikhar 1 + Bhola 4 + tea 1 + thuppa 1 = NPR 110; Sikhar 2 + Bhola 4 + tea 1 = NPR 80; cash paid NPR 2,000; Sikhar 1 + Bhola 6 + tea 1 + chola nimki + current = NPR 200; Sikhar 3 + tea 4 + Bhola 6",
+      700,
+      "Needs review"
+    ],
+    [
+      "Manaslu",
+      "See notes",
+      "Nov 29–Dec 04: tea 6 + chicken thuppa + veg thuppa = NPR 320; tea 2 + half chowmein + full chowmein + half fry rice + egg 2 = NPR 330",
+      650,
+      "Has stated amounts"
+    ],
+    [
+      "Siddha Global",
+      "See notes",
+      "Nov 29–Dec 04: tea + egg thuppa + samosa + chicken chowmein = NPR 240; tea 1 + egg 3 + thuppa 3 + egg chowmein = NPR 370; tea 1 + biscuits 2 + egg + current + egg thuppa + egg chowmein = NPR 330",
+      940,
+      "Needs review"
+    ],
+    [
+      "Mohan Dahal",
+      "See notes",
+      "Nov 29–Dec 04: tea 3 + egg noodles + chatpate = NPR 210; tea 10 + chola nimki 3 + chowmein 2 = NPR 510; tea 10 + egg chowmein 1 = NPR 340; tea 12 + egg noodles + current = NPR 420; tea 7 + chola nimki 4 + egg 2 = NPR 440; tea 7 + chowmein + egg noodles = NPR 280",
+      2200,
+      "Needs review"
+    ],
+    [
+      "Prem Grand",
+      "See notes",
+      "All previous due cleared Nov 29; Dec 02 chicken thuppa",
+      null,
+      "Needs review"
+    ],
+    [
+      "Tika Grand",
+      "See notes",
+      "Dec 02: half chicken chowmein",
+      null,
+      "Needs review"
+    ],
+    [
+      "Ran ju Grand",
+      "See notes",
+      "Nov 29: tea 2; Dec 01: tea 2 + chicken thuppa; tea 2 + chicken thuppa = NPR 120; tea 2; tea 1",
+      120,
+      "Needs review"
+    ],
+    [
+      "Rebecca",
+      "See notes",
+      "Nov 29: tea 1 + half chicken fry rice = NPR 100; Dec 01: tea 1 + half chicken fry rice; same; tea 1 + chicken chowmein = NPR 100; tea + chicken thuppa = NPR 100",
+      300,
+      "Needs review"
+    ],
+    [
+      "Arjun Grand",
+      "See notes",
+      "Nov 29–Dec 04: half chicken chowmein + chicken thuppa + chatpate = NPR 130; chicken thuppa = NPR 80; half chicken chowmein + half chicken thuppa + half chicken chowmein",
+      210,
+      "Needs review"
+    ],
+    [
+      "Khagendra Rijal",
+      "See notes",
+      "Dec 01: tea + Sikhar = NPR 40",
+      40,
+      "Has stated amounts"
+    ],
+    [
+      "Bhupal Bhattarai",
+      "See notes",
+      "Nov 30–Dec 03: chicken khana + Bhola = NPR 230; chicken khana + Bhola = NPR 250; tea 4 + Bhola 16 + chola nimki 4 = NPR 360; tea 3 + Bhola 10 = NPR 110",
+      950,
+      "Has stated amounts"
+    ],
+    [
+      "Khem Nepal",
+      "See notes",
+      "Nov 29, Dec 01, 02, 04: Bhola 4 + tea 6; Bhola 4 + tea 4; Bhola 8 + tea 2 + egg chowmein 2 + Bhola 8",
+      null,
+      "Needs review"
+    ],
+    [
+      "Anmol",
+      "See notes",
+      "Nov 30 and Dec 04: tea 2 + Sikhar 1 + chicken momo + chicken chowmein = NPR 260; chicken momo + Sikhar = NPR 140",
+      400,
+      "Has stated amounts"
+    ],
+    [
+      "Diwash Shrestha",
+      "See notes",
+      "Dec 01–03: chicken khana 2 = NPR 400; half egg chowmein 2 = NPR 160; Bhola 4",
+      560,
+      "Needs review"
+    ],
+    [
+      "Ram Budhathoki",
+      "See notes",
+      "Nov 30: tea 7 + Bhola 6 = NPR 160",
+      160,
+      "Has stated amounts"
+    ],
+    [
+      "Sunkoshi Sir",
+      "See notes",
+      "Nov 29–Dec 04: tea 1 + egg 5; same; same; same; tea 1 + egg 5 + chola = NPR 260",
+      260,
+      "Needs review"
+    ],
+    [
+      "Safa Garney Buini",
+      "See notes",
+      "Nov 29–Dec 04: tea 1; tea 1 + half veg chowmein; tea 1; same; same; same; same",
+      null,
+      "Needs review"
+    ],
+    [
+      "Sound System Driver",
+      "See notes",
+      "Oct 30: tea 2; Nov 22: tea 1 + egg 2 + chowmein = NPR 140; Nov 23: tea 1; Nov 26: tea 1 + egg 2 + chowmein = NPR 180; Nov 28: tea + egg 2 + chowmein = NPR 140; Nov 29: tea 1 + chicken thuppa = NPR 160; Dec 01: tea 1 + egg 2 + chowmein = NPR 180; Dec 02: noodles 2 + egg + tea = NPR 140; Dec 03: tea 1 + chola nimki = NPR 70; Dec 04: tea 1 + egg 2 + chowmein = NPR 180",
+      1190,
+      "Needs review"
+    ],
+    [
+      "Sushil Bhattaria",
+      "See notes",
+      "Nov 23: tea 6 + water bottle = NPR 150; Nov 30: 2 half chowmein = NPR 100",
+      250,
+      "Has stated amounts"
+    ],
+    [
+      "Dawa Tamang",
+      "See notes",
+      "Nov 29–Dec 01 and Dec 03–04: Sikhar 1 + chicken khana + Sikhar = NPR 220; same; same; same",
+      220,
+      "Needs review"
+    ],
+    [
+      "Nishant Dahal",
+      "See notes",
+      "Nov 29–Dec 04: tea 2 + egg 2 + chana = NPR 170; tea 2 + chicken thuppa = NPR 180; tea 2 + egg 2 + chana = NPR 170; tea 2 + Surya 2 = NPR 90; tea 3 + Surya 2 + egg 2 + chana = NPR 240; tea 3 + egg 2 + chana = NPR 190",
+      1040,
+      "Has stated amounts"
+    ],
+    [
+      "Bhawani Sir",
+      "See notes",
+      "Nov 29–Dec 04: tea 4; tea 4 + chicken momo = NPR 140; tea 3 + chicken fry rice + chicken chowmein = NPR 220; tea 6 + half pasta = NPR 170; tea 4; tea 3",
+      530,
+      "Needs review"
+    ]
+  ],
+  "Payments": [
+    [
+      "Customer",
+      "Date",
+      "Method",
+      "Amount (NPR)",
+      "Notes"
+    ],
+    [
+      "Umesh Subedi",
+      "Dec 02",
+      "Cash",
+      6000,
+      "Explicitly stated payment"
+    ],
+    [
+      "Arjun Dai",
+      "Date not specified (Nov 29–Dec 04 period)",
+      "Cash",
+      2000,
+      "Explicitly stated payment; confirm exact date"
+    ]
+  ],
+  "Opening Balances": [
+    [
+      "Customer",
+      "Period",
+      "Opening due (NPR)",
+      "Notes"
+    ],
+    [
+      "Samikshya Soundlince",
+      "Ashoj and Kartik",
+      280,
+      "Previous-period outstanding due"
+    ]
+  ],
+  "Account Summary": [
+    [
+      "Customer",
+      "Stated sales total (NPR)",
+      "Payments (NPR)",
+      "Opening due (NPR)",
+      "Indicative balance (NPR)",
+      "Important limitation"
+    ],
+    [
+      "Lab Sir",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Chandra DD",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Anita Habtoor",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Champa Habtoor",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Habtoor Office",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Sharon Yogesh",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Ashmit",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Kritika",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Dipak Tiwari",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Honesty",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Dipak Sir",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "AS",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Umesh Subedi",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Suzu",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Samikshya Soundlince",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Dproton",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Bipana Rai HR",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Golf Star Susmita",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Hem Sir",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Sandesh Sir",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Mohin World Ways",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Lila Sir",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Rejina Lab",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Amita Lab",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Manish Adhikari",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Raju Sir Soundlince",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Krishna Sir",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Suraj National",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Alnasir",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Prakash National",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Samikshya Rasuwa",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Rupesh Rasuwa",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Suraj Sir",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Bon",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Prashant",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Rhythm",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Royal Ana Partners",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Sunlight",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Arjun Dai",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Manaslu",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Siddha Global",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Mohan Dahal",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Prem Grand",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Tika Grand",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Ran ju Grand",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Rebecca",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Arjun Grand",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Khagendra Rijal",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Bhupal Bhattarai",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Khem Nepal",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Anmol",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Diwash Shrestha",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Ram Budhathoki",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Sunkoshi Sir",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Safa Garney Buini",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Sound System Driver",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Sushil Bhattaria",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Dawa Tamang",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Nishant Dahal",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ],
+    [
+      "Bhawani Sir",
+      null,
+      null,
+      null,
+      null,
+      "Only explicit stated transaction amounts are included; missing prices and ambiguous groupings are excluded."
+    ]
+  ],
+  "Review Required": [
+    [
+      "Customer / scope",
+      "What needs checking"
+    ],
+    [
+      "Dipak Tiwari",
+      "NPR 55 stated total; small chana murai is stated as NPR 30. Confirm if the NPR 55 total includes this item."
+    ],
+    [
+      "Sharon Yogesh",
+      "Confirm how tea quantities map to Nov 30, Dec 01 and Dec 03."
+    ],
+    [
+      "Honesty",
+      "Confirm date-by-date allocation of the listed NPR 160 and NPR 180 groups; one group is repeated for another day."
+    ],
+    [
+      "Suzu / Golf Star Susmita / Alnasir / Prakash National / Samikshya Rasuwa / Rupesh Rasuwa / Siddha Global / Mohan Dahal",
+      "'Current' may be a typo or a specific item; confirm the intended item."
+    ],
+    [
+      "Manish Adhikari",
+      "'Tea 21' may mean tea 2 + another item/quantity; verify."
+    ],
+    [
+      "Prashant",
+      "'patag 4' may be a typo for Parag 4; verify."
+    ],
+    [
+      "Arjun Dai",
+      "Confirm exact date of NPR 2,000 cash payment and amount for final item group."
+    ],
+    [
+      "Khem Nepal / Sunkoshi Sir / Safa Garney Buini / Dawa Tamang",
+      "Repeated 'same' entries and date allocation need confirmation."
+    ],
+    [
+      "All accounts",
+      "No menu price list was supplied. Do not calculate missing item prices from assumptions."
+    ]
+  ],
+  "Read Me": [
+    [
+      "CANTEEN CUSTOMER LEDGER",
+      null
+    ],
+    [
+      "Coverage",
+      "Entries supplied for Oct 30 through Dec 04 (most accounts Nov 29–Dec 04). Year was not specified."
+    ],
+    [
+      "Important",
+      "This is a structured transcription of the supplied notes, not a fully reconciled ledger. No missing prices or dates have been invented."
+    ],
+    [
+      "Customer Ledger",
+      "Original notes are preserved customer by customer. 'Known stated sales' sums only amounts explicitly written as '= NPR ...' in that customer's notes."
+    ],
+    [
+      "Payments",
+      "Cash payments explicitly mentioned: Umesh Subedi NPR 6,000 (Dec 02); Arjun Dai NPR 2,000 (date needs confirmation)."
+    ],
+    [
+      "Opening Balances",
+      "Samikshya Soundlince has NPR 280 due from Ashoj and Kartik."
+    ],
+    [
+      "Account Summary",
+      "Indicative balance = stated sales + opening due - recorded payments. It is NOT a final payable balance until unpriced items and ambiguities are resolved."
+    ],
+    [
+      "Dipak Tiwari",
+      "NPR 55 is preserved as stated. The small chana murai item worth NPR 30 is mentioned; verify whether it is included in the NPR 55."
+    ],
+    [
+      "Prem Grand",
+      "Previous dues were cleared on Nov 29; Dec 02 chicken thuppa remains an unpriced new transaction."
+    ],
+    [
+      "How to finalize",
+      "Enter/confirm item prices and clarify the entries listed in 'Review Required' before using the balances for collection."
+    ]
+  ]
+}

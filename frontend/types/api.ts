@@ -45,6 +45,8 @@ export interface ServingOption {
   label: string;
   unit: string;
   pricePaisa: number;
+  /** When true, the admin enters the amount at order time (e.g. Khaja). */
+  isManualPrice?: boolean;
 }
 
 /**
@@ -53,7 +55,9 @@ export interface ServingOption {
  * Mirrors the backend's `effectiveServings`.
  */
 export function itemServings(item: Item): ServingOption[] {
-  if (item.servings && item.servings.length > 0) return item.servings;
+  if (item.servings && item.servings.length > 0) {
+    return item.servings.map((s) => ({ ...s, isManualPrice: Boolean(s.isManualPrice) }));
+  }
   const unit = item.unit?.trim() || 'plate';
   const full: ServingOption = { _id: 'FULL', label: 'Full Plate', unit, pricePaisa: item.sellingPricePaisa };
   if (item.servingMode === 'HALF_AND_FULL' && item.halfPlatePricePaisa != null) {

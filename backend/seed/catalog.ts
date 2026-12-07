@@ -31,6 +31,7 @@ interface SeedServing {
   label: string;
   unit: string;
   pricePaisa: number;
+  isManualPrice?: boolean;
 }
 
 interface SeedItem {
@@ -81,6 +82,7 @@ const CATALOG: SeedItem[] = [
   { name: 'Egg Thuppa', category: FOOD, servings: fullPlate(90) },
   { name: 'Chicken Momo Jhol', category: FOOD, servings: fullPlate(150) },
   { name: 'Fry Rice', category: FOOD, servings: fullPlate(80) },
+  { name: 'Veg Fry Rice', category: FOOD, servings: fullPlate(80) },
   { name: 'Chicken Fry Rice', category: FOOD, servings: halfFull(80, 140) },
 
   // ---- 2. Food: full plate only ----
@@ -89,10 +91,14 @@ const CATALOG: SeedItem[] = [
   { name: 'Chola', category: FOOD, servings: fullPlate(50) },
   { name: 'Chola Nimki', category: FOOD, servings: fullPlate(50) },
   { name: 'Chana Murai', category: FOOD, servings: fullPlate(50) },
+  { name: 'Chana Murai Small', category: FOOD, servings: fullPlate(30) },
   { name: 'Chola Murai', category: FOOD, servings: fullPlate(50) },
   { name: 'Chana Cheura', category: FOOD, servings: fullPlate(50) },
-  { name: 'Veg Khana', category: FOOD, servings: fullPlate(100) },
-  { name: 'Chicken Khana', category: FOOD, servings: fullPlate(150) },
+  { name: 'Dahi Cheura', category: FOOD, servings: fullPlate(100) },
+  { name: 'Dahi', category: FOOD, servings: one('Per Bowl', 'bowl', 50) },
+  { name: 'Veg Khana', category: FOOD, servings: fullPlate(150) },
+  { name: 'Chicken Khana', category: FOOD, servings: fullPlate(200) },
+  { name: 'Chicken', category: FOOD, servings: fullPlate(50) },
   { name: 'Chana Egg', category: FOOD, servings: fullPlate(90) },
   { name: 'Chola Egg', category: FOOD, servings: fullPlate(90) },
   { name: 'Chana Nimki Egg', category: FOOD, servings: fullPlate(90) },
@@ -102,7 +108,8 @@ const CATALOG: SeedItem[] = [
   { name: 'Chicken Current Noodles', category: FOOD, servings: fullPlate(130) },
   { name: 'Mix Current Noodles (Egg and Chicken)', category: FOOD, servings: fullPlate(170) },
   { name: 'Chau Chau Soup', category: FOOD, servings: fullPlate(50) },
-  { name: 'Chau Chau Fry', category: FOOD, servings: fullPlate(60) },
+  { name: 'Chau Chau Fry', category: FOOD, servings: fullPlate(50) },
+  { name: 'Chau Chau 2 Fry Egg', category: FOOD, servings: fullPlate(100) },
   { name: 'Egg Chau Chau Fry', category: FOOD, servings: fullPlate(90) },
   // Two eggs + fry rice: Rs 80 + Rs 50, as specified in the Nov-22..27 ledger.
   { name: 'Egg Fry Rice', category: FOOD, servings: one('2 Eggs', 'plate', 130) },
@@ -146,6 +153,8 @@ const CATALOG: SeedItem[] = [
   { name: 'Surya', category: SMOKING, servings: one('Per Piece', 'piece', 25) },
   { name: 'Bhola', category: SMOKING, servings: one('Per Piece', 'piece', 5) },
   { name: 'Parag', category: SMOKING, servings: one('Per Piece', 'piece', 5) },
+  // Variable-price khaja: amount is entered at order time (remainder / as-stated).
+  { name: 'Khaja', category: FOOD, servings: [{ label: 'Khaja', unit: 'plate', pricePaisa: 0, isManualPrice: true }] },
 ];
 
 interface UpsertResult {

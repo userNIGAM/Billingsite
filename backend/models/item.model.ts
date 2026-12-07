@@ -22,6 +22,9 @@ const servingOptionSchema = new Schema(
     label: { type: String, required: true, trim: true, maxlength: 60 },
     unit: { type: String, default: '', trim: true, maxlength: 30 },
     pricePaisa: { type: Number, required: true, min: 0 },
+    // When true, the order records the amount supplied at order time (e.g.
+    // Khaja/variable-price items). The stored pricePaisa is the default (0).
+    isManualPrice: { type: Boolean, default: false },
   },
   { _id: true }
 );
