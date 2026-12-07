@@ -2,7 +2,7 @@
 
 A digital replacement for a family-run canteen's paper khata: customer/office
 accounts, daily food consumption tracking, monthly billing, partial payments,
-expenses, and profit/loss reporting.
+and expense reporting.
 
 > **Status: implemented.** The Express/TypeScript REST API and the full
 > Next.js admin UI are built. The backend tests and frontend production build
@@ -276,7 +276,6 @@ GET    /api/dashboard/overview
 GET    /api/dashboard/outstanding
 GET    /api/reports/sales             ?from&to&groupBy=day|item|office
 GET    /api/reports/expenses
-GET    /api/reports/profit-loss
 GET    /api/reports/outstanding
 GET    /api/reports/customers
 GET    /api/reports/items
@@ -287,6 +286,25 @@ GET    /api/reports/audit-logs
 GET    /api/audit-logs                ?entity&entityId&adminId&page
 GET    /api/settings/profile
 PATCH  /api/settings/profile
+
+### Business dates and historical migration
+
+All user-entered business dates use validated Bikram Sambat (`YYYY-MM-DD`) in
+`Asia/Kathmandu`. Technical timestamps remain UTC MongoDB `Date` values.
+
+Before changing an existing database, preview and then apply the repeatable
+migration with an external database backup:
+
+```bash
+npm run migrate:bs-dates -- --dry-run
+npm run migrate:bs-dates -- --apply --backup
+npm run remove:cogs -- --dry-run
+npm run remove:cogs -- --apply --backup
+```
+
+Both commands are non-writing by default and report unsupported dates instead
+of guessing. The COGS command archives legacy cost fields in backup collections
+before removing them from active records.
 GET    /api/health
 ```
 

@@ -55,7 +55,6 @@ describe('staff portal, verification queues and retention', () => {
       name: 'Portal Tea',
       category: 'Drinks',
       sellingPricePaisa: 2500,
-      costPricePaisa: 1000,
     });
     expect(tea.status).toBe(201);
     teaId = data(tea).item._id;
@@ -64,7 +63,6 @@ describe('staff portal, verification queues and retention', () => {
       name: 'Portal Rice',
       category: 'Food',
       sellingPricePaisa: 6000,
-      costPricePaisa: 3500,
     });
     expect(rice.status).toBe(201);
     riceId = data(rice).item._id;

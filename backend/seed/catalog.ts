@@ -223,7 +223,6 @@ async function upsertItem(spec: SeedItem): Promise<UpsertResult> {
     servingMode: legacy.servingMode,
     sellingPricePaisa: legacy.sellingPricePaisa,
     halfPlatePricePaisa: legacy.halfPlatePricePaisa,
-    costPricePaisa: null,
     unit: legacy.unit,
     isActive: true,
     description: '',

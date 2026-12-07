@@ -116,7 +116,6 @@ describe('Canteen Khata API — end to end', () => {
       name: 'Plain Rice',
       category: 'Food',
       sellingPricePaisa: 6000,
-      costPricePaisa: 3500,
       unit: 'plate',
     });
     expect(res1.status).toBe(201);
@@ -126,7 +125,6 @@ describe('Canteen Khata API — end to end', () => {
       name: 'Daal Bhat',
       category: 'Food',
       sellingPricePaisa: 10000,
-      costPricePaisa: 5500,
       unit: 'plate',
     });
     expect(res2.status).toBe(201);
@@ -327,7 +325,7 @@ describe('Canteen Khata API — end to end', () => {
     });
     expect(res.status).toBe(201);
     const bill = res.body.data.bill;
-    expect(bill.billNumber).toMatch(/^INV-2026-\d{6}$/);
+    expect(bill.billNumber).toMatch(/^INV-2083-\d{6}$/);
 
     // The single surviving line = 1 × Rs 60.
     expect(bill.lineItems).toHaveLength(1);

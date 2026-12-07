@@ -31,7 +31,6 @@ describe('billing modes (DIRECT / GROUPS / MIXED)', () => {
       name: 'Modes Tea',
       category: 'Drinks',
       sellingPricePaisa: 2000,
-      costPricePaisa: 800,
       unit: 'cup',
     });
     expect(item.status).toBe(201);

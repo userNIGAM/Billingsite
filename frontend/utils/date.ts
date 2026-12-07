@@ -1,63 +1,100 @@
-/**
- * Date helpers for the UI. Business dates are plain `YYYY-MM-DD` strings in
- * Asia/Kathmandu (matching the backend); timestamps are ISO strings rendered
- * in the browser's locale.
- */
+import NepaliDate from 'nepali-date-converter';
 
-/** Today's business date (Asia/Kathmandu) as YYYY-MM-DD. */
-export function todayBusinessDate(): string {
-  // 'en-CA' yields YYYY-MM-DD directly.
-  return new Intl.DateTimeFormat('en-CA', {
+const BS_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function parseBs(value: string): NepaliDate | null {
+  if (!BS_DATE_RE.test(value)) return null;
+  try {
+    const parsed = new NepaliDate(value);
+    return parsed.format('YYYY-MM-DD') === value ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function todayParts(): Date {
+  const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Kathmandu',
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
-  }).format(new Date());
+  }).formatToParts(new Date());
+  const get = (type: string) => Number(parts.find((part) => part.type === type)?.value);
+  return new Date(Date.UTC(get('year'), get('month') - 1, get('day'), 12));
 }
 
-/** First day of the current month (Asia/Kathmandu) as YYYY-MM-DD. */
-export function startOfMonth(): string {
-  const today = todayBusinessDate();
-  return `${today.slice(0, 7)}-01`;
+function kathmanduDateParts(value: Date): Date {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kathmandu',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(value);
+  const get = (type: string) => Number(parts.find((part) => part.type === type)?.value);
+  return new Date(Date.UTC(get('year'), get('month') - 1, get('day'), 12));
 }
 
-/** Shifts a YYYY-MM-DD date by `days`, returning YYYY-MM-DD. */
+export function todayBusinessDate(): string {
+  return NepaliDate.fromAD(todayParts()).format('YYYY-MM-DD');
+}
+
+export function formatBusinessDate(value: string): string {
+  const bs = parseBs(value);
+  return bs ? `${bs.format('YYYY-MM-DD')} (${bs.format('MMMM')} ${bs.getDate()}, ${bs.getYear()})` : value;
+}
+
+export function formatDate(value: string | Date | null | undefined): string {
+  if (!value) return '—';
+  if (value instanceof Date) {
+    return formatBusinessDate(NepaliDate.fromAD(kathmanduDateParts(value)).format('YYYY-MM-DD'));
+  }
+  if (value.includes('T')) {
+    const technical = new Date(value);
+    if (!Number.isNaN(technical.getTime())) {
+      return formatBusinessDate(
+        NepaliDate.fromAD(kathmanduDateParts(technical)).format('YYYY-MM-DD'),
+      );
+    }
+  }
+  return formatBusinessDate(value);
+}
+
 export function addDays(date: string, days: number): string {
-  const d = new Date(`${date}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
+  const bs = parseBs(date);
+  if (!bs) throw new Error(`Invalid BS date: ${date}`);
+  bs.setDate(bs.getDate() + days);
+  return bs.format('YYYY-MM-DD');
 }
 
-/** Shifts a YYYY-MM-DD date by `months`, returning YYYY-MM-DD. */
 export function addMonths(date: string, months: number): string {
-  const [y, m, d] = date.split('-').map(Number);
-  const target = new Date(Date.UTC(y, m - 1 + months, d));
-  return target.toISOString().slice(0, 10);
+  const bs = parseBs(date);
+  if (!bs) throw new Error(`Invalid BS date: ${date}`);
+  bs.setMonth(bs.getMonth() + months);
+  return bs.format('YYYY-MM-DD');
 }
 
-/** End of the month containing `date`, as YYYY-MM-DD. */
-export function endOfMonth(date: string): string {
-  const [y, m] = date.split('-').map(Number);
-  const last = new Date(Date.UTC(y, m, 0));
-  return last.toISOString().slice(0, 10);
+export function startOfMonth(date: string = todayBusinessDate()): string {
+  const bs = parseBs(date);
+  if (!bs) throw new Error(`Invalid BS date: ${date}`);
+  return `${bs.getYear()}-${String(bs.getMonth() + 1).padStart(2, '0')}-01`;
 }
 
-/** Renders YYYY-MM-DD as e.g. "10 May 2026" without timezone drift. */
-export function formatDate(date: string | null | undefined): string {
-  if (!date) return '—';
-  const [y, m, d] = date.slice(0, 10).split('-').map(Number);
-  if (!y || !m || !d) return date;
-  const months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-  ];
-  return `${d} ${months[m - 1]} ${y}`;
+export function endOfMonth(date: string = todayBusinessDate()): string {
+  const bs = parseBs(date);
+  if (!bs) throw new Error(`Invalid BS date: ${date}`);
+  const next = new NepaliDate(bs.getYear(), bs.getMonth() + 1, 1);
+  next.setDate(0);
+  return next.format('YYYY-MM-DD');
 }
 
-/** Renders an ISO timestamp in the local locale, or '—'. */
-export function formatDateTime(iso: string | null | undefined): string {
-  if (!iso) return '—';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '—';
-  return d.toLocaleString();
+export function formatDateTime(value: string | Date | null | undefined): string {
+  if (!value) return '—';
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return '—';
+  const bs = NepaliDate.fromAD(kathmanduDateParts(date));
+  return `${bs.format('YYYY-MM-DD')} ${date.toLocaleTimeString('en-NP', {
+    timeZone: 'Asia/Kathmandu',
+    hour: 'numeric',
+    minute: '2-digit',
+  })}`;
 }

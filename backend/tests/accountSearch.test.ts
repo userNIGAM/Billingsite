@@ -75,7 +75,6 @@ describe("account search and khata ledger", () => {
       name: "Search Dal Bhat",
       category: "Food",
       sellingPricePaisa: 6000,
-      costPricePaisa: 3500,
       unit: "plate",
     });
     expect(item.status).toBe(201);
@@ -184,7 +183,7 @@ describe("account search and khata ledger", () => {
   it("filters the ledger totals by date range", async () => {
     const response = await agent
       .get(`/api/khatas/${individualKhataId}/ledger-summary`)
-      .query({ from: "2000-01-01", to: "2000-01-31" });
+      .query({ from: "2080-01-01", to: "2080-01-31" });
     expect(response.status).toBe(200);
     expect(response.body.data.orderTotals.count).toBe(0);
     expect(response.body.data.paymentTotals.count).toBe(0);

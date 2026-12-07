@@ -102,67 +102,6 @@ export async function expenseReport(input: { from?: string; to?: string }) {
   return { from, to, totalExpensePaisa: totals[0]?.total ?? 0, byCategory, byDay };
 }
 
-export async function profitLossReport(input: { from?: string; to?: string }) {
-  const { from, to } = assertRange(input.from, input.to);
-  const match = { businessDate: { $gte: from, $lte: to }, quantity: { $gt: 0 } };
-
-  const [gross, expenses, collections, outstandingRows] = await Promise.all([
-    DailyConsumption.aggregate<{ revenue: number; cost: number; revenueWithCost: number }>([
-      { $match: match },
-      {
-        $group: {
-          _id: null,
-          revenue: { $sum: '$totalPaisa' },
-          cost: { $sum: { $multiply: [{ $ifNull: ['$unitCostPaisa', 0] }, '$quantity'] } },
-          revenueWithCost: {
-            $sum: {
-              $cond: [{ $gte: [{ $type: '$unitCostPaisa' }, 'number'] }, '$totalPaisa', 0],
-            },
-          },
-        },
-      },
-    ]),
-    Expense.aggregate<{ total: number }>([
-      { $match: { businessDate: { $gte: from, $lte: to } } },
-      { $group: { _id: null, total: { $sum: '$amountPaisa' } } },
-    ]),
-    Payment.aggregate<{ total: number }>([
-      { $match: { paymentDate: { $gte: from, $lte: to }, isVoided: false } },
-      { $group: { _id: null, total: { $sum: '$amountPaisa' } } },
-    ]),
-    // Outstanding is a POINT-IN-TIME figure: it is the sum of what is still
-    // owed on every non-voided bill regardless of the reporting window. It was
-    // hardcoded to 0, so the financial summary understated dues by the entire
-    // outstanding amount.
-    Bill.aggregate<{ total: number }>([
-      { $match: { isVoided: false } },
-      { $group: { _id: null, total: { $sum: '$duePaisa' } } },
-    ]),
-  ]);
-
-  const revenue = gross[0]?.revenue ?? 0;
-  const cogs = gross[0]?.cost ?? 0;
-  const revenueWithCost = gross[0]?.revenueWithCost ?? 0;
-  const costCoveragePct = revenue > 0 ? Math.round((revenueWithCost / revenue) * 100) : 0;
-  const operatingExpense = expenses[0]?.total ?? 0;
-  const collected = collections[0]?.total ?? 0;
-
-  return {
-    from,
-    to,
-    revenue,
-    cogs,
-    costCoveragePct,
-    grossProfitEstimated: costCoveragePct < 95,
-    grossProfit: revenue - cogs,
-    operatingExpense,
-    netProfit: revenue - cogs - operatingExpense,
-    cashSurplus: revenue - operatingExpense,
-    collected,
-    outstanding: outstandingRows[0]?.total ?? 0,
-  };
-}
-
 export async function customersReport() {
   const [billAgg, paymentsAgg, consumptionAgg, khatas] = await Promise.all([
     Bill.aggregate<{ _id: mongoose.Types.ObjectId; billed: number; paid: number; due: number }>([
@@ -235,7 +174,6 @@ export async function itemsReport(input: { from?: string; to?: string }) {
         servingSize: { $first: { $ifNull: ['$servingSize', 'FULL'] } },
         quantity: { $sum: '$quantity' },
         revenuePaisa: { $sum: '$totalPaisa' },
-        costPaisa: { $sum: { $multiply: [{ $ifNull: ['$unitCostPaisa', 0] }, '$quantity'] } },
       },
     },
     { $sort: { revenuePaisa: -1 } },

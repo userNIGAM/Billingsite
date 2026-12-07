@@ -66,7 +66,6 @@ describe("regressions", () => {
       name: "Regression Rice",
       category: "Food",
       sellingPricePaisa: 6000,
-      costPricePaisa: 3500,
       unit: "plate",
     });
     itemId = item.body.data.item._id;
@@ -89,7 +88,7 @@ describe("regressions", () => {
   });
 
   describe("empty startup dashboard", () => {
-    it("returns live zero totals and no estimated profit before any sales exist", async () => {
+    it("returns live zero totals before any sales exist", async () => {
       const response = await agent.get("/api/dashboard/overview");
 
       expect(response.status).toBe(200);
@@ -97,7 +96,6 @@ describe("regressions", () => {
       expect(response.body.data.monthSalesPaisa).toBe(0);
       expect(response.body.data.outstandingDuesPaisa).toBe(5000);
       expect(response.body.data.totalDuePaisa).toBe(5000);
-      expect(response.body.data.profitLoss.grossProfitEstimated).toBe(false);
       expect(response.body.data.topItems).toEqual([]);
       expect(
         response.body.data.salesExpenseSeries.every(
@@ -436,7 +434,7 @@ describe("regressions", () => {
       const billRes = await agent.post("/api/bills/generate").send({
         khataId: splitKhataId,
         periodStart: "2026-07-01",
-        periodEnd: "2026-07-31",
+        periodEnd: "2026-07-30",
       });
       const billId = billRes.body.data.bill._id;
       const due = billRes.body.data.bill.duePaisa;
@@ -558,7 +556,7 @@ describe("regressions", () => {
       const billRes = await agent.post("/api/bills/generate").send({
         khataId: sealedKhataId,
         periodStart: "2026-09-01",
-        periodEnd: "2026-09-30",
+        periodEnd: "2026-09-29",
       });
       expect(billRes.status).toBe(201);
 
@@ -700,7 +698,7 @@ describe("regressions", () => {
 
   describe("dates and money", () => {
     it("rejects impossible calendar dates", async () => {
-      for (const bad of ["2026-13-45", "2026-02-30", "2026-1-5"]) {
+      for (const bad of ["2083-13-45", "2083-02-32", "2083-1-5"]) {
         const res = await agent.post("/api/consumption").send({
           consumerType: "INDIVIDUAL",
           consumerId: individualKhataId,
@@ -779,7 +777,7 @@ describe("regressions", () => {
       const billRes = await agent.post("/api/bills/generate").send({
         khataId: voidKhataId,
         periodStart: "2026-10-01",
-        periodEnd: "2026-10-31",
+        periodEnd: "2026-10-29",
       });
       const billId = billRes.body.data.bill._id;
       const due = billRes.body.data.bill.duePaisa;

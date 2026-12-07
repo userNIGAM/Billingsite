@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { todayBusinessDate, validateDateStr } from '../utils/date';
 
 export const objectId = z
   .string()
@@ -6,7 +7,11 @@ export const objectId = z
 
 export const dateStr = z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Must be a date in YYYY-MM-DD format');
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Must be a date in YYYY-MM-DD format')
+  .refine(validateDateStr, 'Must be a valid Bikram Sambat date');
+// Format and calendar validity are separate checks so invalid BS dates such as
+// 2082-02-32 are rejected consistently by every endpoint.
+export const bsDateStr = dateStr;
 
 export const pageQuery = {
   page: z.coerce.number().int().min(1).default(1),
@@ -40,14 +45,8 @@ export const dateRangeOrderMessage = '`from` must not be after `to`';
 
 export function dateRangeOrDefault(fallbackFrom: string, query?: { from?: string; to?: string }) {
   const from = query?.from ?? fallbackFrom;
-  const to = query?.to ?? todayStr();
+  const to = query?.to ?? todayBusinessDate();
   return { from, to };
-}
-
-function todayStr(): string {
-  // Asia/Kathmandu friendly: acceptable since businessDate strings are ISO;
-  // callers usually pass explicit ranges anyway.
-  return new Date().toISOString().slice(0, 10);
 }
 
 export const positiveInt = z.number().int().min(1);

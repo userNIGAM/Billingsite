@@ -25,13 +25,12 @@ function ServingTag({
   return label ? <span className="ml-2 text-xs text-gray-500">{label}</span> : null;
 }
 
-type Tab = 'sales' | 'items' | 'collections' | 'profit' | 'expenses' | 'customers' | 'offices' | 'outstanding';
+type Tab = 'sales' | 'items' | 'collections' | 'expenses' | 'customers' | 'offices' | 'outstanding';
 
 const TABS: Array<{ id: Tab; label: string }> = [
   { id: 'sales', label: 'Sales' },
   { id: 'items', label: 'Items' },
   { id: 'collections', label: 'Collections' },
-  { id: 'profit', label: 'Profit & Loss' },
   { id: 'expenses', label: 'Expenses' },
   { id: 'customers', label: 'Customers' },
   { id: 'offices', label: 'Offices' },
@@ -74,7 +73,6 @@ export default function ReportsPage() {
       {tab === 'sales' ? <SalesReportView from={from} to={to} /> : null}
       {tab === 'items' ? <ItemsReportView from={from} to={to} /> : null}
       {tab === 'collections' ? <CollectionsReportView from={from} to={to} /> : null}
-      {tab === 'profit' ? <ProfitReportView from={from} to={to} /> : null}
       {tab === 'expenses' ? <ExpensesReportView from={from} to={to} /> : null}
       {tab === 'customers' ? <CustomersReportView /> : null}
       {tab === 'offices' ? <OfficesReportView /> : null}
@@ -156,8 +154,6 @@ function ItemsReportView({ from, to }: { from: string; to: string }) {
               <Th>Item</Th>
               <Th align="right">Quantity</Th>
               <Th align="right">Revenue</Th>
-              <Th align="right">Cost</Th>
-              <Th align="right">Margin</Th>
             </Tr>
           </THead>
           <TBody>
@@ -169,8 +165,6 @@ function ItemsReportView({ from, to }: { from: string; to: string }) {
                 </Td>
                 <Td align="right">{r.quantity}</Td>
                 <Td align="right">{formatNPR(r.revenuePaisa)}</Td>
-                <Td align="right">{formatNPR(r.costPaisa)}</Td>
-                <Td align="right">{formatNPR(r.revenuePaisa - r.costPaisa)}</Td>
               </Tr>
             ))}
           </TBody>
@@ -217,42 +211,6 @@ function CollectionsReportView({ from, to }: { from: string; to: string }) {
         )}
       </Card>
     </div>
-  );
-}
-
-function ProfitReportView({ from, to }: { from: string; to: string }) {
-  const report = useReport((signal) => reportService.profitLoss({ from, to }, signal), [from, to]);
-  if (report.loading) return <LoadingState />;
-  if (report.error || !report.data) return <Card><EmptyState title="Could not load the report" description={report.error ?? ''} /></Card>;
-  const d = report.data;
-  return (
-    <Card>
-      <CardHeader
-        title="Profit & Loss"
-        subtitle={`${formatDate(d.from)} – ${formatDate(d.to)}`}
-        action={d.grossProfitEstimated ? <Badge tone="amber">Gross profit estimated</Badge> : <Badge tone="green">Complete</Badge>}
-      />
-      <CardBody>
-        <dl className="grid max-w-md grid-cols-2 gap-y-2 text-sm">
-          <dt className="text-gray-500">Revenue (accrual)</dt>
-          <dd className="text-right tabular-nums">{formatNPR(d.revenue)}</dd>
-          <dt className="text-gray-500">COGS ({d.costCoveragePct}% covered)</dt>
-          <dd className="text-right tabular-nums">{formatNPR(d.cogs)}</dd>
-          <dt className="text-gray-500">Gross profit</dt>
-          <dd className="text-right tabular-nums font-medium">{formatNPR(d.grossProfit)}</dd>
-          <dt className="text-gray-500">Operating expenses</dt>
-          <dd className="text-right tabular-nums">{formatNPR(d.operatingExpense)}</dd>
-          <dt className="text-gray-500">Net profit</dt>
-          <dd className="text-right tabular-nums font-semibold text-brand-700">{formatNPR(d.netProfit)}</dd>
-          <dt className="text-gray-500">Collected</dt>
-          <dd className="text-right tabular-nums">{formatNPR(d.collected)}</dd>
-          <dt className="text-gray-500">Outstanding</dt>
-          <dd className="text-right tabular-nums">{formatNPR(d.outstanding)}</dd>
-          <dt className="text-gray-500">Cash surplus</dt>
-          <dd className="text-right tabular-nums">{formatNPR(d.cashSurplus)}</dd>
-        </dl>
-      </CardBody>
-    </Card>
   );
 }
 

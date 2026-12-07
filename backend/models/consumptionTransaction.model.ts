@@ -48,7 +48,6 @@ const consumptionTransactionSchema = new Schema(
     // chosen option is literally the half plate, otherwise 'FULL'.
     servingSize: { type: String, enum: SERVING_SIZES, default: 'FULL' },
     unitPricePaisa: { type: Number, required: true, min: 0 }, // SNAPSHOT
-    unitCostPaisa: { type: Number, default: null, min: 0 }, // SNAPSHOT — real COGS
     // Signed: positive on ORDER, negative on REVERSAL. The per-type check
     // replaces the old blanket `min: 1`, which rejected every reversal.
     quantity: {

@@ -72,16 +72,6 @@ export interface DashboardOverview {
   recentOrders: DashboardRecentOrder[];
   recentPayments: DashboardRecentPayment[];
   topOutstanding: OutstandingRow[];
-  profitLoss: {
-    revenuePaisa: number;
-    cogsPaisa: number;
-    costCoveragePct: number;
-    grossProfitEstimated: boolean;
-    grossProfitPaisa: number;
-    operatingExpensePaisa: number;
-    netProfitPaisa: number;
-    cashSurplusPaisa: number;
-  };
   salesExpenseSeries: Array<{ date: string; salesPaisa: number; expensePaisa: number }>;
   topItems: Array<{
     itemId: string;
@@ -92,7 +82,6 @@ export interface DashboardOverview {
     servingSize: ServingSize;
     quantity: number;
     revenuePaisa: number;
-    costPaisa: number;
   }>;
 }
 
@@ -195,21 +184,6 @@ export interface ExpenseReport {
   byDay: Array<{ date: string; amountPaisa: number }>;
 }
 
-export interface ProfitLossReport {
-  from: string;
-  to: string;
-  revenue: number;
-  cogs: number;
-  costCoveragePct: number;
-  grossProfitEstimated: boolean;
-  grossProfit: number;
-  operatingExpense: number;
-  netProfit: number;
-  cashSurplus: number;
-  collected: number;
-  outstanding: number;
-}
-
 export interface CollectionsReport {
   from: string;
   to: string;
@@ -231,7 +205,6 @@ export interface ItemReportRow {
   servingSize: ServingSize;
   quantity: number;
   revenuePaisa: number;
-  costPaisa: number;
 }
 
 export interface CustomerReportRow {
@@ -264,10 +237,6 @@ export const reportService = {
 
   expenses(params: { from?: string; to?: string }, signal?: AbortSignal) {
     return apiClient.get<ExpenseReport>('/reports/expenses', { ...params }, signal);
-  },
-
-  profitLoss(params: { from?: string; to?: string }, signal?: AbortSignal) {
-    return apiClient.get<ProfitLossReport>('/reports/profit-loss', { ...params }, signal);
   },
 
   collections(params: { from?: string; to?: string }, signal?: AbortSignal) {

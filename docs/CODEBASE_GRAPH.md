@@ -119,8 +119,9 @@ derived from immutable transactions.
 `Khata` is the payer/account root. An individual Khata bills directly; an
 office Khata can contain several independent Boss billing groups, with Staff
 as consumers under a boss. Financial events carry a `khataId` and optional
-`bossId`; consumer identity is separate from who pays. `Item` price/cost and
-consumer names are snapshotted onto consumption so history remains stable.
+`bossId`; consumer identity is separate from who pays. Item price/name and
+consumer names are snapshotted onto consumption so history remains stable;
+COGS/profit fields are not part of the current model.
 
 Important write/read paths:
 
@@ -136,7 +137,8 @@ Important write/read paths:
    allocations.
 4. **Reporting:** dashboard/report services read consumption aggregates,
    bills, payments, expenses, and customer/office models. All monetary values
-   are integer paisa; business dates use the Kathmandu date helpers.
+   are integer paisa. Business dates are BS `YYYY-MM-DD` (Kathmandu calendar);
+   reporting does not compute COGS/profit.
 5. **Audit:** mutations call `audit.service`; audit records preserve action,
    entity, actor, and before/after snapshots.
 
@@ -162,6 +164,17 @@ are authoritative for the deployed schema.
 - This graph describes imports and documented runtime/data-flow relationships;
   it does not replace reading the specific implementation before changing
   behavior.
+- Business dates are canonical Bikram Sambat (BS) `YYYY-MM-DD` values in the
+  `Asia/Kathmandu` calendar. Technical timestamps remain UTC `Date` values and
+  are converted to BS only for display/grouping. Conversion/validation lives in
+  `backend/utils/date.ts` and `frontend/utils/date.ts` (using
+  `nepali-date-converter`); `frontend/components/ui/Input.tsx` provides the
+  BS-aware date picker behavior.
+- One-time maintenance scripts live in `backend/seed/`: `migrate-bs-dates.ts`
+  converts legacy AD business-date fields to BS (dry-run by default; apply with
+  `--apply --backup`, with unsupported/invalid dates reported, not guessed) and
+  `remove-cogs.ts` archives/removes legacy COGS fields (same dry-run/apply
+  pattern).
 - `backend/src/services/period.service.ts` is outside the backend TypeScript
   build's configured `include`, is not imported by the active application,
   and refers to a missing `backend/src/utils/date` module. The active period

@@ -27,7 +27,6 @@ const baseItemSchema = z.object({
   servingMode: z.enum(SERVING_MODES).optional(),
   sellingPricePaisa: z.coerce.number().int().min(0, 'Selling price must be >= 0').optional(),
   halfPlatePricePaisa: z.coerce.number().int().min(0).nullable().optional(),
-  costPricePaisa: z.coerce.number().int().min(0).nullable().optional(),
   unit: z.string().trim().max(30).optional(),
   isActive: z.boolean().optional(),
   description: z.string().trim().max(300).optional(),

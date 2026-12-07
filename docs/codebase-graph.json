@@ -14,9 +14,9 @@
     "*.d.ts"
   ],
   "stats": {
-    "nodes": 162,
-    "edges": 620,
-    "unresolvedLocalImports": 1
+    "nodes": 242,
+    "edges": 1183,
+    "unresolvedLocalImports": 0
   },
   "nodes": [
     {
@@ -41,6 +41,18 @@
       "id": "backend/config/env.ts",
       "application": "backend",
       "layer": "config",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/config/origins.ts",
+      "application": "backend",
+      "layer": "config",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/controllers/analytics.controller.ts",
+      "application": "backend",
+      "layer": "controllers",
       "extension": "ts"
     },
     {
@@ -74,6 +86,12 @@
       "extension": "ts"
     },
     {
+      "id": "backend/controllers/customerRequest.controller.ts",
+      "application": "backend",
+      "layer": "controllers",
+      "extension": "ts"
+    },
+    {
       "id": "backend/controllers/dashboard.controller.ts",
       "application": "backend",
       "layer": "controllers",
@@ -98,13 +116,31 @@
       "extension": "ts"
     },
     {
+      "id": "backend/controllers/order.controller.ts",
+      "application": "backend",
+      "layer": "controllers",
+      "extension": "ts"
+    },
+    {
       "id": "backend/controllers/payment.controller.ts",
       "application": "backend",
       "layer": "controllers",
       "extension": "ts"
     },
     {
+      "id": "backend/controllers/paymentRequest.controller.ts",
+      "application": "backend",
+      "layer": "controllers",
+      "extension": "ts"
+    },
+    {
       "id": "backend/controllers/report.controller.ts",
+      "application": "backend",
+      "layer": "controllers",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/controllers/retention.controller.ts",
       "application": "backend",
       "layer": "controllers",
       "extension": "ts"
@@ -117,6 +153,18 @@
     },
     {
       "id": "backend/controllers/staff.controller.ts",
+      "application": "backend",
+      "layer": "controllers",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/controllers/staffUser.controller.ts",
+      "application": "backend",
+      "layer": "controllers",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/controllers/visitorOrder.controller.ts",
       "application": "backend",
       "layer": "controllers",
       "extension": "ts"
@@ -200,6 +248,12 @@
       "extension": "ts"
     },
     {
+      "id": "backend/models/customerRequest.model.ts",
+      "application": "backend",
+      "layer": "models",
+      "extension": "ts"
+    },
+    {
       "id": "backend/models/dailyConsumption.model.ts",
       "application": "backend",
       "layer": "models",
@@ -242,7 +296,25 @@
       "extension": "ts"
     },
     {
+      "id": "backend/models/monthlySummary.model.ts",
+      "application": "backend",
+      "layer": "models",
+      "extension": "ts"
+    },
+    {
       "id": "backend/models/payment.model.ts",
+      "application": "backend",
+      "layer": "models",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/models/paymentRequest.model.ts",
+      "application": "backend",
+      "layer": "models",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/models/retentionJobRun.model.ts",
       "application": "backend",
       "layer": "models",
       "extension": "ts"
@@ -254,7 +326,19 @@
       "extension": "ts"
     },
     {
+      "id": "backend/models/staffOrder.model.ts",
+      "application": "backend",
+      "layer": "models",
+      "extension": "ts"
+    },
+    {
       "id": "backend/models/stockMovement.model.ts",
+      "application": "backend",
+      "layer": "models",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/models/temporaryVisitorOrder.model.ts",
       "application": "backend",
       "layer": "models",
       "extension": "ts"
@@ -270,6 +354,12 @@
       "application": "backend",
       "layer": "package.json",
       "extension": "json"
+    },
+    {
+      "id": "backend/routes/analytics.routes.ts",
+      "application": "backend",
+      "layer": "routes",
+      "extension": "ts"
     },
     {
       "id": "backend/routes/auditLog.routes.ts",
@@ -303,6 +393,12 @@
     },
     {
       "id": "backend/routes/customer.routes.ts",
+      "application": "backend",
+      "layer": "routes",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/routes/customerRequest.routes.ts",
       "application": "backend",
       "layer": "routes",
       "extension": "ts"
@@ -350,7 +446,19 @@
       "extension": "ts"
     },
     {
+      "id": "backend/routes/me.routes.ts",
+      "application": "backend",
+      "layer": "routes",
+      "extension": "ts"
+    },
+    {
       "id": "backend/routes/office.routes.ts",
+      "application": "backend",
+      "layer": "routes",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/routes/order.routes.ts",
       "application": "backend",
       "layer": "routes",
       "extension": "ts"
@@ -362,7 +470,19 @@
       "extension": "ts"
     },
     {
+      "id": "backend/routes/paymentRequest.routes.ts",
+      "application": "backend",
+      "layer": "routes",
+      "extension": "ts"
+    },
+    {
       "id": "backend/routes/report.routes.ts",
+      "application": "backend",
+      "layer": "routes",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/routes/retention.routes.ts",
       "application": "backend",
       "layer": "routes",
       "extension": "ts"
@@ -380,7 +500,97 @@
       "extension": "ts"
     },
     {
+      "id": "backend/routes/staffUser.routes.ts",
+      "application": "backend",
+      "layer": "routes",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/routes/visitorOrder.routes.ts",
+      "application": "backend",
+      "layer": "routes",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/seed/catalog.ts",
+      "application": "backend",
+      "layer": "seed",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/seed/inventory.ts",
+      "application": "backend",
+      "layer": "seed",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/seed/khaja-2026-11-20.ts",
+      "application": "backend",
+      "layer": "seed",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/seed/khaja-nov-2026.ts",
+      "application": "backend",
+      "layer": "seed",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/seed/khaja-nov29-dec04-2026.ts",
+      "application": "backend",
+      "layer": "seed",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/seed/khaja-nov29-dec04-data.json",
+      "application": "backend",
+      "layer": "seed",
+      "extension": "json"
+    },
+    {
+      "id": "backend/seed/khatas.ts",
+      "application": "backend",
+      "layer": "seed",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/seed/migrate-bs-dates.ts",
+      "application": "backend",
+      "layer": "seed",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/seed/migrate-office-direct.ts",
+      "application": "backend",
+      "layer": "seed",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/seed/migrate-serving-sizes.ts",
+      "application": "backend",
+      "layer": "seed",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/seed/remove-cogs.ts",
+      "application": "backend",
+      "layer": "seed",
+      "extension": "ts"
+    },
+    {
       "id": "backend/seed/seed.ts",
+      "application": "backend",
+      "layer": "seed",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/seed/verify-khatas.ts",
+      "application": "backend",
+      "layer": "seed",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/seed/wipe.ts",
       "application": "backend",
       "layer": "seed",
       "extension": "ts"
@@ -389,6 +599,12 @@
       "id": "backend/server.ts",
       "application": "backend",
       "layer": "entrypoint",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/services/account.service.ts",
+      "application": "backend",
+      "layer": "services",
       "extension": "ts"
     },
     {
@@ -428,6 +644,12 @@
       "extension": "ts"
     },
     {
+      "id": "backend/services/customerRequest.service.ts",
+      "application": "backend",
+      "layer": "services",
+      "extension": "ts"
+    },
+    {
       "id": "backend/services/dashboard.service.ts",
       "application": "backend",
       "layer": "services",
@@ -458,7 +680,25 @@
       "extension": "ts"
     },
     {
+      "id": "backend/services/opening.service.ts",
+      "application": "backend",
+      "layer": "services",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/services/order.service.ts",
+      "application": "backend",
+      "layer": "services",
+      "extension": "ts"
+    },
+    {
       "id": "backend/services/payment.service.ts",
+      "application": "backend",
+      "layer": "services",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/services/paymentRequest.service.ts",
       "application": "backend",
       "layer": "services",
       "extension": "ts"
@@ -476,19 +716,61 @@
       "extension": "ts"
     },
     {
+      "id": "backend/services/retention.service.ts",
+      "application": "backend",
+      "layer": "services",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/services/sales.service.ts",
+      "application": "backend",
+      "layer": "services",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/services/serving.util.ts",
+      "application": "backend",
+      "layer": "services",
+      "extension": "ts"
+    },
+    {
       "id": "backend/services/settings.service.ts",
       "application": "backend",
       "layer": "services",
       "extension": "ts"
     },
     {
-      "id": "backend/src/services/period.service.ts",
+      "id": "backend/services/staffUser.service.ts",
       "application": "backend",
-      "layer": "src",
+      "layer": "services",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/services/visitorOrder.service.ts",
+      "application": "backend",
+      "layer": "services",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/tests/accountSearch.test.ts",
+      "application": "backend",
+      "layer": "tests",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/tests/billingModes.test.ts",
+      "application": "backend",
+      "layer": "tests",
       "extension": "ts"
     },
     {
       "id": "backend/tests/canteen.integration.test.ts",
+      "application": "backend",
+      "layer": "tests",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/tests/dateUtils.test.ts",
       "application": "backend",
       "layer": "tests",
       "extension": "ts"
@@ -512,7 +794,25 @@
       "extension": "ts"
     },
     {
+      "id": "backend/tests/routing.test.ts",
+      "application": "backend",
+      "layer": "tests",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/tests/servingSizes.test.ts",
+      "application": "backend",
+      "layer": "tests",
+      "extension": "ts"
+    },
+    {
       "id": "backend/tests/setup.ts",
+      "application": "backend",
+      "layer": "tests",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/tests/staffPortal.test.ts",
       "application": "backend",
       "layer": "tests",
       "extension": "ts"
@@ -572,6 +872,12 @@
       "extension": "ts"
     },
     {
+      "id": "backend/validators/analytics.validator.ts",
+      "application": "backend",
+      "layer": "validators",
+      "extension": "ts"
+    },
+    {
       "id": "backend/validators/auth.validator.ts",
       "application": "backend",
       "layer": "validators",
@@ -591,6 +897,12 @@
     },
     {
       "id": "backend/validators/consumption.validator.ts",
+      "application": "backend",
+      "layer": "validators",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/validators/customerRequest.validator.ts",
       "application": "backend",
       "layer": "validators",
       "extension": "ts"
@@ -620,7 +932,19 @@
       "extension": "ts"
     },
     {
+      "id": "backend/validators/order.validator.ts",
+      "application": "backend",
+      "layer": "validators",
+      "extension": "ts"
+    },
+    {
       "id": "backend/validators/payment.validator.ts",
+      "application": "backend",
+      "layer": "validators",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/validators/paymentRequest.validator.ts",
       "application": "backend",
       "layer": "validators",
       "extension": "ts"
@@ -632,10 +956,34 @@
       "extension": "ts"
     },
     {
+      "id": "backend/validators/retention.validator.ts",
+      "application": "backend",
+      "layer": "validators",
+      "extension": "ts"
+    },
+    {
       "id": "backend/validators/staff.validator.ts",
       "application": "backend",
       "layer": "validators",
       "extension": "ts"
+    },
+    {
+      "id": "backend/validators/staffUser.validator.ts",
+      "application": "backend",
+      "layer": "validators",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/validators/visitorOrder.validator.ts",
+      "application": "backend",
+      "layer": "validators",
+      "extension": "ts"
+    },
+    {
+      "id": "frontend/app/(admin)/analytics/page.tsx",
+      "application": "frontend",
+      "layer": "routes",
+      "extension": "tsx"
     },
     {
       "id": "frontend/app/(admin)/audit-logs/page.tsx",
@@ -704,6 +1052,18 @@
       "extension": "tsx"
     },
     {
+      "id": "frontend/app/(admin)/office-staff/[id]/page.tsx",
+      "application": "frontend",
+      "layer": "routes",
+      "extension": "tsx"
+    },
+    {
+      "id": "frontend/app/(admin)/office-staff/page.tsx",
+      "application": "frontend",
+      "layer": "routes",
+      "extension": "tsx"
+    },
+    {
       "id": "frontend/app/(admin)/offices/[id]/page.tsx",
       "application": "frontend",
       "layer": "routes",
@@ -722,6 +1082,18 @@
       "extension": "tsx"
     },
     {
+      "id": "frontend/app/(admin)/portal-staff/page.tsx",
+      "application": "frontend",
+      "layer": "routes",
+      "extension": "tsx"
+    },
+    {
+      "id": "frontend/app/(admin)/registrations/page.tsx",
+      "application": "frontend",
+      "layer": "routes",
+      "extension": "tsx"
+    },
+    {
       "id": "frontend/app/(admin)/reports/page.tsx",
       "application": "frontend",
       "layer": "routes",
@@ -734,7 +1106,13 @@
       "extension": "tsx"
     },
     {
-      "id": "frontend/app/(admin)/staff/page.tsx",
+      "id": "frontend/app/(admin)/verification/page.tsx",
+      "application": "frontend",
+      "layer": "routes",
+      "extension": "tsx"
+    },
+    {
+      "id": "frontend/app/(admin)/visitors/page.tsx",
       "application": "frontend",
       "layer": "routes",
       "extension": "tsx"
@@ -758,6 +1136,54 @@
       "extension": "tsx"
     },
     {
+      "id": "frontend/app/(staff)/layout.tsx",
+      "application": "frontend",
+      "layer": "routes",
+      "extension": "tsx"
+    },
+    {
+      "id": "frontend/app/(staff)/staff/customers/page.tsx",
+      "application": "frontend",
+      "layer": "routes",
+      "extension": "tsx"
+    },
+    {
+      "id": "frontend/app/(staff)/staff/orders/new/page.tsx",
+      "application": "frontend",
+      "layer": "routes",
+      "extension": "tsx"
+    },
+    {
+      "id": "frontend/app/(staff)/staff/orders/page.tsx",
+      "application": "frontend",
+      "layer": "routes",
+      "extension": "tsx"
+    },
+    {
+      "id": "frontend/app/(staff)/staff/page.tsx",
+      "application": "frontend",
+      "layer": "routes",
+      "extension": "tsx"
+    },
+    {
+      "id": "frontend/app/(staff)/staff/payments/new/page.tsx",
+      "application": "frontend",
+      "layer": "routes",
+      "extension": "tsx"
+    },
+    {
+      "id": "frontend/app/(staff)/staff/requests/page.tsx",
+      "application": "frontend",
+      "layer": "routes",
+      "extension": "tsx"
+    },
+    {
+      "id": "frontend/app/(staff)/staff/visitor/page.tsx",
+      "application": "frontend",
+      "layer": "routes",
+      "extension": "tsx"
+    },
+    {
       "id": "frontend/app/globals.css",
       "application": "frontend",
       "layer": "routes",
@@ -776,7 +1202,25 @@
       "extension": "tsx"
     },
     {
+      "id": "frontend/components/khata/AccountSearch.tsx",
+      "application": "frontend",
+      "layer": "components",
+      "extension": "tsx"
+    },
+    {
       "id": "frontend/components/layout/AdminShell.tsx",
+      "application": "frontend",
+      "layer": "components",
+      "extension": "tsx"
+    },
+    {
+      "id": "frontend/components/layout/ChangePasswordGate.tsx",
+      "application": "frontend",
+      "layer": "components",
+      "extension": "tsx"
+    },
+    {
+      "id": "frontend/components/layout/StaffShell.tsx",
       "application": "frontend",
       "layer": "components",
       "extension": "tsx"
@@ -836,6 +1280,12 @@
       "extension": "tsx"
     },
     {
+      "id": "frontend/components/ui/SearchableSelect.tsx",
+      "application": "frontend",
+      "layer": "components",
+      "extension": "tsx"
+    },
+    {
       "id": "frontend/components/ui/Spinner.tsx",
       "application": "frontend",
       "layer": "components",
@@ -878,6 +1328,12 @@
       "extension": "ts"
     },
     {
+      "id": "frontend/lib/services/analyticsService.ts",
+      "application": "frontend",
+      "layer": "lib",
+      "extension": "ts"
+    },
+    {
       "id": "frontend/lib/services/authService.ts",
       "application": "frontend",
       "layer": "lib",
@@ -909,6 +1365,24 @@
     },
     {
       "id": "frontend/lib/services/operationService.ts",
+      "application": "frontend",
+      "layer": "lib",
+      "extension": "ts"
+    },
+    {
+      "id": "frontend/lib/services/orderService.ts",
+      "application": "frontend",
+      "layer": "lib",
+      "extension": "ts"
+    },
+    {
+      "id": "frontend/lib/services/queueService.ts",
+      "application": "frontend",
+      "layer": "lib",
+      "extension": "ts"
+    },
+    {
+      "id": "frontend/lib/services/staffUserService.ts",
       "application": "frontend",
       "layer": "lib",
       "extension": "ts"
@@ -974,6 +1448,12 @@
       "extension": "ts"
     },
     {
+      "id": "frontend/utils/batchDraft.ts",
+      "application": "frontend",
+      "layer": "utils",
+      "extension": "ts"
+    },
+    {
       "id": "frontend/utils/cn.ts",
       "application": "frontend",
       "layer": "utils",
@@ -1001,21 +1481,45 @@
     },
     {
       "from": "backend/app.ts",
+      "to": "backend/config/origins.ts",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "backend/app.ts",
       "to": "backend/middleware/errorHandler.ts",
       "kind": "import",
-      "line": 9
+      "line": 11
+    },
+    {
+      "from": "backend/app.ts",
+      "to": "backend/middleware/rateLimit.ts",
+      "kind": "import",
+      "line": 10
     },
     {
       "from": "backend/app.ts",
       "to": "backend/routes/index.ts",
       "kind": "import",
-      "line": 8
+      "line": 9
     },
     {
       "from": "backend/config/db.ts",
       "to": "backend/config/env.ts",
       "kind": "import",
       "line": 2
+    },
+    {
+      "from": "backend/config/db.ts",
+      "to": "backend/models/bill.model.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/config/db.ts",
+      "to": "backend/models/dailyConsumption.model.ts",
+      "kind": "import",
+      "line": 6
     },
     {
       "from": "backend/config/db.ts",
@@ -1026,6 +1530,30 @@
     {
       "from": "backend/config/db.ts",
       "to": "backend/utils/logger.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/config/origins.ts",
+      "to": "backend/config/env.ts",
+      "kind": "import",
+      "line": 1
+    },
+    {
+      "from": "backend/controllers/analytics.controller.ts",
+      "to": "backend/services/sales.service.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/controllers/analytics.controller.ts",
+      "to": "backend/utils/asyncHandler.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/controllers/analytics.controller.ts",
+      "to": "backend/utils/response.ts",
       "kind": "import",
       "line": 3
     },
@@ -1129,6 +1657,12 @@
       "from": "backend/controllers/consumption.controller.ts",
       "to": "backend/services/consumption.service.ts",
       "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "backend/controllers/consumption.controller.ts",
+      "to": "backend/utils/ApiError.ts",
+      "kind": "import",
       "line": 5
     },
     {
@@ -1136,6 +1670,12 @@
       "to": "backend/utils/asyncHandler.ts",
       "kind": "import",
       "line": 2
+    },
+    {
+      "from": "backend/controllers/consumption.controller.ts",
+      "to": "backend/utils/date.ts",
+      "kind": "import",
+      "line": 6
     },
     {
       "from": "backend/controllers/consumption.controller.ts",
@@ -1157,6 +1697,36 @@
     },
     {
       "from": "backend/controllers/customer.controller.ts",
+      "to": "backend/utils/response.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/controllers/customerRequest.controller.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/controllers/customerRequest.controller.ts",
+      "to": "backend/services/customerRequest.service.ts",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "backend/controllers/customerRequest.controller.ts",
+      "to": "backend/utils/ApiError.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/controllers/customerRequest.controller.ts",
+      "to": "backend/utils/asyncHandler.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/controllers/customerRequest.controller.ts",
       "to": "backend/utils/response.ts",
       "kind": "import",
       "line": 3
@@ -1235,6 +1805,12 @@
     },
     {
       "from": "backend/controllers/khata.controller.ts",
+      "to": "backend/services/account.service.ts",
+      "kind": "import",
+      "line": 14
+    },
+    {
+      "from": "backend/controllers/khata.controller.ts",
       "to": "backend/services/khata.service.ts",
       "kind": "import",
       "line": 5
@@ -1252,6 +1828,36 @@
       "line": 3
     },
     {
+      "from": "backend/controllers/order.controller.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/controllers/order.controller.ts",
+      "to": "backend/services/order.service.ts",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "backend/controllers/order.controller.ts",
+      "to": "backend/utils/ApiError.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/controllers/order.controller.ts",
+      "to": "backend/utils/asyncHandler.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/controllers/order.controller.ts",
+      "to": "backend/utils/response.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
       "from": "backend/controllers/payment.controller.ts",
       "to": "backend/middleware/auth.ts",
       "kind": "import",
@@ -1261,7 +1867,13 @@
       "from": "backend/controllers/payment.controller.ts",
       "to": "backend/services/payment.service.ts",
       "kind": "import",
-      "line": 5
+      "line": 7
+    },
+    {
+      "from": "backend/controllers/payment.controller.ts",
+      "to": "backend/utils/ApiError.ts",
+      "kind": "import",
+      "line": 6
     },
     {
       "from": "backend/controllers/payment.controller.ts",
@@ -1271,6 +1883,42 @@
     },
     {
       "from": "backend/controllers/payment.controller.ts",
+      "to": "backend/utils/date.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/controllers/payment.controller.ts",
+      "to": "backend/utils/response.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/controllers/paymentRequest.controller.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/controllers/paymentRequest.controller.ts",
+      "to": "backend/services/paymentRequest.service.ts",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "backend/controllers/paymentRequest.controller.ts",
+      "to": "backend/utils/ApiError.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/controllers/paymentRequest.controller.ts",
+      "to": "backend/utils/asyncHandler.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/controllers/paymentRequest.controller.ts",
       "to": "backend/utils/response.ts",
       "kind": "import",
       "line": 3
@@ -1289,6 +1937,24 @@
     },
     {
       "from": "backend/controllers/report.controller.ts",
+      "to": "backend/utils/response.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/controllers/retention.controller.ts",
+      "to": "backend/services/retention.service.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/controllers/retention.controller.ts",
+      "to": "backend/utils/asyncHandler.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/controllers/retention.controller.ts",
       "to": "backend/utils/response.ts",
       "kind": "import",
       "line": 3
@@ -1354,6 +2020,60 @@
       "line": 3
     },
     {
+      "from": "backend/controllers/staffUser.controller.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/controllers/staffUser.controller.ts",
+      "to": "backend/services/staffUser.service.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/controllers/staffUser.controller.ts",
+      "to": "backend/utils/asyncHandler.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/controllers/staffUser.controller.ts",
+      "to": "backend/utils/response.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/controllers/visitorOrder.controller.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/controllers/visitorOrder.controller.ts",
+      "to": "backend/services/visitorOrder.service.ts",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "backend/controllers/visitorOrder.controller.ts",
+      "to": "backend/utils/ApiError.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/controllers/visitorOrder.controller.ts",
+      "to": "backend/utils/asyncHandler.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/controllers/visitorOrder.controller.ts",
+      "to": "backend/utils/response.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
       "from": "backend/middleware/auth.ts",
       "to": "backend/config/env.ts",
       "kind": "import",
@@ -1373,7 +2093,7 @@
     },
     {
       "from": "backend/middleware/csrf.ts",
-      "to": "backend/config/env.ts",
+      "to": "backend/config/origins.ts",
       "kind": "import",
       "line": 2
     },
@@ -1403,6 +2123,12 @@
     },
     {
       "from": "backend/middleware/rateLimit.ts",
+      "to": "backend/config/env.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/middleware/rateLimit.ts",
       "to": "backend/utils/ApiError.ts",
       "kind": "import",
       "line": 3
@@ -1417,7 +2143,7 @@
       "from": "backend/models/index.ts",
       "to": "backend/models/admin.model.ts",
       "kind": "re-export",
-      "line": 18
+      "line": 24
     },
     {
       "from": "backend/models/index.ts",
@@ -1429,7 +2155,7 @@
       "from": "backend/models/index.ts",
       "to": "backend/models/auditLog.model.ts",
       "kind": "re-export",
-      "line": 33
+      "line": 39
     },
     {
       "from": "backend/models/index.ts",
@@ -1441,7 +2167,7 @@
       "from": "backend/models/index.ts",
       "to": "backend/models/bill.model.ts",
       "kind": "re-export",
-      "line": 26
+      "line": 32
     },
     {
       "from": "backend/models/index.ts",
@@ -1453,7 +2179,7 @@
       "from": "backend/models/index.ts",
       "to": "backend/models/boss.model.ts",
       "kind": "re-export",
-      "line": 21
+      "line": 27
     },
     {
       "from": "backend/models/index.ts",
@@ -1465,7 +2191,7 @@
       "from": "backend/models/index.ts",
       "to": "backend/models/canteenProfile.model.ts",
       "kind": "re-export",
-      "line": 19
+      "line": 25
     },
     {
       "from": "backend/models/index.ts",
@@ -1477,7 +2203,7 @@
       "from": "backend/models/index.ts",
       "to": "backend/models/consumptionTransaction.model.ts",
       "kind": "re-export",
-      "line": 24
+      "line": 30
     },
     {
       "from": "backend/models/index.ts",
@@ -1489,7 +2215,19 @@
       "from": "backend/models/index.ts",
       "to": "backend/models/counter.model.ts",
       "kind": "re-export",
-      "line": 32
+      "line": 38
+    },
+    {
+      "from": "backend/models/index.ts",
+      "to": "backend/models/customerRequest.model.ts",
+      "kind": "import",
+      "line": 18
+    },
+    {
+      "from": "backend/models/index.ts",
+      "to": "backend/models/customerRequest.model.ts",
+      "kind": "re-export",
+      "line": 45
     },
     {
       "from": "backend/models/index.ts",
@@ -1501,7 +2239,7 @@
       "from": "backend/models/index.ts",
       "to": "backend/models/dailyConsumption.model.ts",
       "kind": "re-export",
-      "line": 25
+      "line": 31
     },
     {
       "from": "backend/models/index.ts",
@@ -1513,7 +2251,7 @@
       "from": "backend/models/index.ts",
       "to": "backend/models/expense.model.ts",
       "kind": "re-export",
-      "line": 29
+      "line": 35
     },
     {
       "from": "backend/models/index.ts",
@@ -1525,7 +2263,7 @@
       "from": "backend/models/index.ts",
       "to": "backend/models/expenseCategory.model.ts",
       "kind": "re-export",
-      "line": 28
+      "line": 34
     },
     {
       "from": "backend/models/index.ts",
@@ -1537,7 +2275,7 @@
       "from": "backend/models/index.ts",
       "to": "backend/models/inventoryItem.model.ts",
       "kind": "re-export",
-      "line": 30
+      "line": 36
     },
     {
       "from": "backend/models/index.ts",
@@ -1549,7 +2287,7 @@
       "from": "backend/models/index.ts",
       "to": "backend/models/item.model.ts",
       "kind": "re-export",
-      "line": 23
+      "line": 29
     },
     {
       "from": "backend/models/index.ts",
@@ -1561,7 +2299,19 @@
       "from": "backend/models/index.ts",
       "to": "backend/models/khata.model.ts",
       "kind": "re-export",
-      "line": 20
+      "line": 26
+    },
+    {
+      "from": "backend/models/index.ts",
+      "to": "backend/models/monthlySummary.model.ts",
+      "kind": "import",
+      "line": 21
+    },
+    {
+      "from": "backend/models/index.ts",
+      "to": "backend/models/monthlySummary.model.ts",
+      "kind": "re-export",
+      "line": 52
     },
     {
       "from": "backend/models/index.ts",
@@ -1573,7 +2323,31 @@
       "from": "backend/models/index.ts",
       "to": "backend/models/payment.model.ts",
       "kind": "re-export",
-      "line": 27
+      "line": 33
+    },
+    {
+      "from": "backend/models/index.ts",
+      "to": "backend/models/paymentRequest.model.ts",
+      "kind": "import",
+      "line": 17
+    },
+    {
+      "from": "backend/models/index.ts",
+      "to": "backend/models/paymentRequest.model.ts",
+      "kind": "re-export",
+      "line": 40
+    },
+    {
+      "from": "backend/models/index.ts",
+      "to": "backend/models/retentionJobRun.model.ts",
+      "kind": "import",
+      "line": 22
+    },
+    {
+      "from": "backend/models/index.ts",
+      "to": "backend/models/retentionJobRun.model.ts",
+      "kind": "re-export",
+      "line": 53
     },
     {
       "from": "backend/models/index.ts",
@@ -1585,7 +2359,19 @@
       "from": "backend/models/index.ts",
       "to": "backend/models/staff.model.ts",
       "kind": "re-export",
-      "line": 22
+      "line": 28
+    },
+    {
+      "from": "backend/models/index.ts",
+      "to": "backend/models/staffOrder.model.ts",
+      "kind": "import",
+      "line": 20
+    },
+    {
+      "from": "backend/models/index.ts",
+      "to": "backend/models/staffOrder.model.ts",
+      "kind": "re-export",
+      "line": 51
     },
     {
       "from": "backend/models/index.ts",
@@ -1597,7 +2383,37 @@
       "from": "backend/models/index.ts",
       "to": "backend/models/stockMovement.model.ts",
       "kind": "re-export",
-      "line": 31
+      "line": 37
+    },
+    {
+      "from": "backend/models/index.ts",
+      "to": "backend/models/temporaryVisitorOrder.model.ts",
+      "kind": "import",
+      "line": 19
+    },
+    {
+      "from": "backend/models/index.ts",
+      "to": "backend/models/temporaryVisitorOrder.model.ts",
+      "kind": "re-export",
+      "line": 50
+    },
+    {
+      "from": "backend/routes/analytics.routes.ts",
+      "to": "backend/controllers/analytics.controller.ts",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "backend/routes/analytics.routes.ts",
+      "to": "backend/middleware/validate.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/routes/analytics.routes.ts",
+      "to": "backend/validators/analytics.validator.ts",
+      "kind": "import",
+      "line": 3
     },
     {
       "from": "backend/routes/auditLog.routes.ts",
@@ -1651,7 +2467,13 @@
       "from": "backend/routes/bill.routes.ts",
       "to": "backend/controllers/bill.controller.ts",
       "kind": "import",
-      "line": 4
+      "line": 5
+    },
+    {
+      "from": "backend/routes/bill.routes.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
+      "line": 3
     },
     {
       "from": "backend/routes/bill.routes.ts",
@@ -1663,7 +2485,7 @@
       "from": "backend/routes/bill.routes.ts",
       "to": "backend/validators/bill.validator.ts",
       "kind": "import",
-      "line": 3
+      "line": 4
     },
     {
       "from": "backend/routes/boss.routes.ts",
@@ -1693,7 +2515,13 @@
       "from": "backend/routes/consumption.routes.ts",
       "to": "backend/controllers/consumption.controller.ts",
       "kind": "import",
-      "line": 10
+      "line": 11
+    },
+    {
+      "from": "backend/routes/consumption.routes.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
+      "line": 3
     },
     {
       "from": "backend/routes/consumption.routes.ts",
@@ -1705,19 +2533,49 @@
       "from": "backend/routes/consumption.routes.ts",
       "to": "backend/validators/consumption.validator.ts",
       "kind": "import",
-      "line": 3
+      "line": 4
     },
     {
       "from": "backend/routes/customer.routes.ts",
       "to": "backend/controllers/customer.controller.ts",
       "kind": "import",
-      "line": 4
+      "line": 5
     },
     {
       "from": "backend/routes/customer.routes.ts",
       "to": "backend/middleware/validate.ts",
       "kind": "import",
       "line": 3
+    },
+    {
+      "from": "backend/routes/customer.routes.ts",
+      "to": "backend/validators/common.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/routes/customerRequest.routes.ts",
+      "to": "backend/controllers/customerRequest.controller.ts",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "backend/routes/customerRequest.routes.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/routes/customerRequest.routes.ts",
+      "to": "backend/middleware/validate.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/routes/customerRequest.routes.ts",
+      "to": "backend/validators/customerRequest.validator.ts",
+      "kind": "import",
+      "line": 4
     },
     {
       "from": "backend/routes/dashboard.routes.ts",
@@ -1781,9 +2639,15 @@
     },
     {
       "from": "backend/routes/index.ts",
+      "to": "backend/routes/analytics.routes.ts",
+      "kind": "import",
+      "line": 27
+    },
+    {
+      "from": "backend/routes/index.ts",
       "to": "backend/routes/auditLog.routes.ts",
       "kind": "import",
-      "line": 20
+      "line": 21
     },
     {
       "from": "backend/routes/index.ts",
@@ -1795,43 +2659,49 @@
       "from": "backend/routes/index.ts",
       "to": "backend/routes/bill.routes.ts",
       "kind": "import",
-      "line": 13
+      "line": 14
     },
     {
       "from": "backend/routes/index.ts",
       "to": "backend/routes/boss.routes.ts",
       "kind": "import",
-      "line": 7
+      "line": 8
     },
     {
       "from": "backend/routes/index.ts",
       "to": "backend/routes/consumption.routes.ts",
       "kind": "import",
-      "line": 12
+      "line": 13
     },
     {
       "from": "backend/routes/index.ts",
       "to": "backend/routes/customer.routes.ts",
       "kind": "import",
-      "line": 11
+      "line": 12
+    },
+    {
+      "from": "backend/routes/index.ts",
+      "to": "backend/routes/customerRequest.routes.ts",
+      "kind": "import",
+      "line": 26
     },
     {
       "from": "backend/routes/index.ts",
       "to": "backend/routes/dashboard.routes.ts",
       "kind": "import",
-      "line": 17
+      "line": 18
     },
     {
       "from": "backend/routes/index.ts",
       "to": "backend/routes/expense.routes.ts",
       "kind": "import",
-      "line": 15
+      "line": 16
     },
     {
       "from": "backend/routes/index.ts",
       "to": "backend/routes/expenseCategory.routes.ts",
       "kind": "import",
-      "line": 16
+      "line": 17
     },
     {
       "from": "backend/routes/index.ts",
@@ -1843,11 +2713,17 @@
       "from": "backend/routes/index.ts",
       "to": "backend/routes/item.routes.ts",
       "kind": "import",
-      "line": 10
+      "line": 11
     },
     {
       "from": "backend/routes/index.ts",
       "to": "backend/routes/khata.routes.ts",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "backend/routes/index.ts",
+      "to": "backend/routes/me.routes.ts",
       "kind": "import",
       "line": 6
     },
@@ -1855,37 +2731,73 @@
       "from": "backend/routes/index.ts",
       "to": "backend/routes/office.routes.ts",
       "kind": "import",
-      "line": 8
+      "line": 9
+    },
+    {
+      "from": "backend/routes/index.ts",
+      "to": "backend/routes/order.routes.ts",
+      "kind": "import",
+      "line": 23
     },
     {
       "from": "backend/routes/index.ts",
       "to": "backend/routes/payment.routes.ts",
       "kind": "import",
-      "line": 14
+      "line": 15
+    },
+    {
+      "from": "backend/routes/index.ts",
+      "to": "backend/routes/paymentRequest.routes.ts",
+      "kind": "import",
+      "line": 25
     },
     {
       "from": "backend/routes/index.ts",
       "to": "backend/routes/report.routes.ts",
       "kind": "import",
-      "line": 18
+      "line": 19
+    },
+    {
+      "from": "backend/routes/index.ts",
+      "to": "backend/routes/retention.routes.ts",
+      "kind": "import",
+      "line": 28
     },
     {
       "from": "backend/routes/index.ts",
       "to": "backend/routes/settings.routes.ts",
       "kind": "import",
-      "line": 19
+      "line": 20
     },
     {
       "from": "backend/routes/index.ts",
       "to": "backend/routes/staff.routes.ts",
       "kind": "import",
-      "line": 9
+      "line": 10
+    },
+    {
+      "from": "backend/routes/index.ts",
+      "to": "backend/routes/staffUser.routes.ts",
+      "kind": "import",
+      "line": 22
+    },
+    {
+      "from": "backend/routes/index.ts",
+      "to": "backend/routes/visitorOrder.routes.ts",
+      "kind": "import",
+      "line": 24
     },
     {
       "from": "backend/routes/item.routes.ts",
       "to": "backend/controllers/item.controller.ts",
       "kind": "import",
-      "line": 4
+      "line": 5
+    },
+    {
+      "from": "backend/routes/item.routes.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
+      "line": 3
     },
     {
       "from": "backend/routes/item.routes.ts",
@@ -1897,13 +2809,13 @@
       "from": "backend/routes/item.routes.ts",
       "to": "backend/validators/item.validator.ts",
       "kind": "import",
-      "line": 3
+      "line": 4
     },
     {
       "from": "backend/routes/khata.routes.ts",
       "to": "backend/controllers/khata.controller.ts",
       "kind": "import",
-      "line": 11
+      "line": 13
     },
     {
       "from": "backend/routes/khata.routes.ts",
@@ -1914,6 +2826,24 @@
     {
       "from": "backend/routes/khata.routes.ts",
       "to": "backend/validators/khata.validator.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/routes/me.routes.ts",
+      "to": "backend/controllers/auth.controller.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/routes/me.routes.ts",
+      "to": "backend/middleware/validate.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/routes/me.routes.ts",
+      "to": "backend/validators/auth.validator.ts",
       "kind": "import",
       "line": 3
     },
@@ -1942,10 +2872,34 @@
       "line": 4
     },
     {
+      "from": "backend/routes/order.routes.ts",
+      "to": "backend/controllers/order.controller.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/routes/order.routes.ts",
+      "to": "backend/middleware/validate.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/routes/order.routes.ts",
+      "to": "backend/validators/order.validator.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
       "from": "backend/routes/payment.routes.ts",
       "to": "backend/controllers/payment.controller.ts",
       "kind": "import",
-      "line": 4
+      "line": 7
+    },
+    {
+      "from": "backend/routes/payment.routes.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
+      "line": 3
     },
     {
       "from": "backend/routes/payment.routes.ts",
@@ -1955,9 +2909,39 @@
     },
     {
       "from": "backend/routes/payment.routes.ts",
+      "to": "backend/utils/ApiError.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/routes/payment.routes.ts",
       "to": "backend/validators/payment.validator.ts",
       "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "backend/routes/paymentRequest.routes.ts",
+      "to": "backend/controllers/paymentRequest.controller.ts",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "backend/routes/paymentRequest.routes.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
       "line": 3
+    },
+    {
+      "from": "backend/routes/paymentRequest.routes.ts",
+      "to": "backend/middleware/validate.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/routes/paymentRequest.routes.ts",
+      "to": "backend/validators/paymentRequest.validator.ts",
+      "kind": "import",
+      "line": 4
     },
     {
       "from": "backend/routes/report.routes.ts",
@@ -1986,6 +2970,24 @@
     {
       "from": "backend/routes/report.routes.ts",
       "to": "backend/validators/report.validator.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/routes/retention.routes.ts",
+      "to": "backend/controllers/retention.controller.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/routes/retention.routes.ts",
+      "to": "backend/middleware/validate.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/routes/retention.routes.ts",
+      "to": "backend/validators/retention.validator.ts",
       "kind": "import",
       "line": 3
     },
@@ -2020,86 +3022,752 @@
       "line": 4
     },
     {
-      "from": "backend/seed/seed.ts",
-      "to": "backend/config/env.ts",
+      "from": "backend/routes/staffUser.routes.ts",
+      "to": "backend/controllers/staffUser.controller.ts",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "backend/routes/staffUser.routes.ts",
+      "to": "backend/middleware/validate.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/routes/staffUser.routes.ts",
+      "to": "backend/validators/staffUser.validator.ts",
       "kind": "import",
       "line": 3
     },
     {
-      "from": "backend/seed/seed.ts",
-      "to": "backend/middleware/auth.ts",
+      "from": "backend/routes/visitorOrder.routes.ts",
+      "to": "backend/controllers/visitorOrder.controller.ts",
       "kind": "import",
-      "line": 16
+      "line": 8
     },
     {
-      "from": "backend/seed/seed.ts",
+      "from": "backend/routes/visitorOrder.routes.ts",
+      "to": "backend/middleware/validate.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/routes/visitorOrder.routes.ts",
+      "to": "backend/validators/visitorOrder.validator.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/seed/catalog.ts",
+      "to": "backend/config/env.ts",
+      "kind": "import",
+      "line": 20
+    },
+    {
+      "from": "backend/seed/catalog.ts",
+      "to": "backend/models/index.ts",
+      "kind": "import",
+      "line": 21
+    },
+    {
+      "from": "backend/seed/catalog.ts",
+      "to": "backend/models/item.model.ts",
+      "kind": "import",
+      "line": 22
+    },
+    {
+      "from": "backend/seed/catalog.ts",
+      "to": "backend/services/serving.util.ts",
+      "kind": "import",
+      "line": 24
+    },
+    {
+      "from": "backend/seed/catalog.ts",
+      "to": "backend/utils/pagination.ts",
+      "kind": "import",
+      "line": 23
+    },
+    {
+      "from": "backend/seed/inventory.ts",
+      "to": "backend/config/env.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/seed/inventory.ts",
       "to": "backend/models/admin.model.ts",
       "kind": "import",
       "line": 4
     },
     {
-      "from": "backend/seed/seed.ts",
-      "to": "backend/models/canteenProfile.model.ts",
+      "from": "backend/seed/inventory.ts",
+      "to": "backend/models/auditLog.model.ts",
       "kind": "import",
-      "line": 5
+      "line": 17
     },
     {
-      "from": "backend/seed/seed.ts",
-      "to": "backend/models/khata.model.ts",
+      "from": "backend/seed/inventory.ts",
+      "to": "backend/models/bill.model.ts",
       "kind": "import",
       "line": 6
     },
     {
-      "from": "backend/seed/seed.ts",
-      "to": "backend/services/bill.service.ts",
-      "kind": "import",
-      "line": 11
-    },
-    {
-      "from": "backend/seed/seed.ts",
-      "to": "backend/services/consumption.service.ts",
-      "kind": "import",
-      "line": 10
-    },
-    {
-      "from": "backend/seed/seed.ts",
-      "to": "backend/services/expense.service.ts",
-      "kind": "import",
-      "line": 13
-    },
-    {
-      "from": "backend/seed/seed.ts",
-      "to": "backend/services/item.service.ts",
-      "kind": "import",
-      "line": 9
-    },
-    {
-      "from": "backend/seed/seed.ts",
-      "to": "backend/services/khata.service.ts",
-      "kind": "import",
-      "line": 7
-    },
-    {
-      "from": "backend/seed/seed.ts",
-      "to": "backend/services/office.service.ts",
+      "from": "backend/seed/inventory.ts",
+      "to": "backend/models/boss.model.ts",
       "kind": "import",
       "line": 8
     },
     {
-      "from": "backend/seed/seed.ts",
+      "from": "backend/seed/inventory.ts",
+      "to": "backend/models/canteenProfile.model.ts",
+      "kind": "import",
+      "line": 19
+    },
+    {
+      "from": "backend/seed/inventory.ts",
+      "to": "backend/models/consumptionTransaction.model.ts",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "backend/seed/inventory.ts",
+      "to": "backend/models/counter.model.ts",
+      "kind": "import",
+      "line": 18
+    },
+    {
+      "from": "backend/seed/inventory.ts",
+      "to": "backend/models/dailyConsumption.model.ts",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "backend/seed/inventory.ts",
+      "to": "backend/models/expense.model.ts",
+      "kind": "import",
+      "line": 13
+    },
+    {
+      "from": "backend/seed/inventory.ts",
+      "to": "backend/models/expenseCategory.model.ts",
+      "kind": "import",
+      "line": 14
+    },
+    {
+      "from": "backend/seed/inventory.ts",
+      "to": "backend/models/index.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/seed/inventory.ts",
+      "to": "backend/models/inventoryItem.model.ts",
+      "kind": "import",
+      "line": 15
+    },
+    {
+      "from": "backend/seed/inventory.ts",
+      "to": "backend/models/item.model.ts",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "backend/seed/inventory.ts",
+      "to": "backend/models/khata.model.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/seed/inventory.ts",
+      "to": "backend/models/payment.model.ts",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "backend/seed/inventory.ts",
+      "to": "backend/models/staff.model.ts",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "backend/seed/inventory.ts",
+      "to": "backend/models/stockMovement.model.ts",
+      "kind": "import",
+      "line": 16
+    },
+    {
+      "from": "backend/seed/khaja-2026-11-20.ts",
+      "to": "backend/config/env.ts",
+      "kind": "import",
+      "line": 15
+    },
+    {
+      "from": "backend/seed/khaja-2026-11-20.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
+      "line": 27
+    },
+    {
+      "from": "backend/seed/khaja-2026-11-20.ts",
+      "to": "backend/models/admin.model.ts",
+      "kind": "import",
+      "line": 21
+    },
+    {
+      "from": "backend/seed/khaja-2026-11-20.ts",
+      "to": "backend/models/boss.model.ts",
+      "kind": "import",
+      "line": 18
+    },
+    {
+      "from": "backend/seed/khaja-2026-11-20.ts",
+      "to": "backend/models/consumptionTransaction.model.ts",
+      "kind": "import",
+      "line": 22
+    },
+    {
+      "from": "backend/seed/khaja-2026-11-20.ts",
+      "to": "backend/models/index.ts",
+      "kind": "import",
+      "line": 16
+    },
+    {
+      "from": "backend/seed/khaja-2026-11-20.ts",
+      "to": "backend/models/item.model.ts",
+      "kind": "import",
+      "line": 20
+    },
+    {
+      "from": "backend/seed/khaja-2026-11-20.ts",
+      "to": "backend/models/khata.model.ts",
+      "kind": "import",
+      "line": 17
+    },
+    {
+      "from": "backend/seed/khaja-2026-11-20.ts",
+      "to": "backend/models/staff.model.ts",
+      "kind": "import",
+      "line": 19
+    },
+    {
+      "from": "backend/seed/khaja-2026-11-20.ts",
+      "to": "backend/services/consumption.service.ts",
+      "kind": "import",
+      "line": 23
+    },
+    {
+      "from": "backend/seed/khaja-2026-11-20.ts",
+      "to": "backend/services/customer.service.ts",
+      "kind": "import",
+      "line": 26
+    },
+    {
+      "from": "backend/seed/khaja-2026-11-20.ts",
+      "to": "backend/services/serving.util.ts",
+      "kind": "import",
+      "line": 24
+    },
+    {
+      "from": "backend/seed/khaja-2026-11-20.ts",
+      "to": "backend/utils/pagination.ts",
+      "kind": "import",
+      "line": 25
+    },
+    {
+      "from": "backend/seed/khaja-nov-2026.ts",
+      "to": "backend/config/db.ts",
+      "kind": "import",
+      "line": 24
+    },
+    {
+      "from": "backend/seed/khaja-nov-2026.ts",
+      "to": "backend/models/admin.model.ts",
+      "kind": "import",
+      "line": 32
+    },
+    {
+      "from": "backend/seed/khaja-nov-2026.ts",
+      "to": "backend/models/bill.model.ts",
+      "kind": "import",
+      "line": 30
+    },
+    {
+      "from": "backend/seed/khaja-nov-2026.ts",
+      "to": "backend/models/boss.model.ts",
+      "kind": "import",
+      "line": 27
+    },
+    {
+      "from": "backend/seed/khaja-nov-2026.ts",
+      "to": "backend/models/consumptionTransaction.model.ts",
+      "kind": "import",
+      "line": 31
+    },
+    {
+      "from": "backend/seed/khaja-nov-2026.ts",
+      "to": "backend/models/index.ts",
+      "kind": "import",
+      "line": 25
+    },
+    {
+      "from": "backend/seed/khaja-nov-2026.ts",
+      "to": "backend/models/item.model.ts",
+      "kind": "import",
+      "line": 29
+    },
+    {
+      "from": "backend/seed/khaja-nov-2026.ts",
+      "to": "backend/models/khata.model.ts",
+      "kind": "import",
+      "line": 26
+    },
+    {
+      "from": "backend/seed/khaja-nov-2026.ts",
+      "to": "backend/models/staff.model.ts",
+      "kind": "import",
+      "line": 28
+    },
+    {
+      "from": "backend/seed/khaja-nov-2026.ts",
+      "to": "backend/services/consumption.service.ts",
+      "kind": "import",
+      "line": 35
+    },
+    {
+      "from": "backend/seed/khaja-nov-2026.ts",
+      "to": "backend/services/counter.service.ts",
+      "kind": "import",
+      "line": 37
+    },
+    {
+      "from": "backend/seed/khaja-nov-2026.ts",
+      "to": "backend/services/customer.service.ts",
+      "kind": "import",
+      "line": 36
+    },
+    {
+      "from": "backend/seed/khaja-nov-2026.ts",
+      "to": "backend/services/serving.util.ts",
+      "kind": "import",
+      "line": 34
+    },
+    {
+      "from": "backend/seed/khaja-nov-2026.ts",
+      "to": "backend/utils/pagination.ts",
+      "kind": "import",
+      "line": 33
+    },
+    {
+      "from": "backend/seed/khaja-nov29-dec04-2026.ts",
+      "to": "backend/config/db.ts",
+      "kind": "import",
+      "line": 17
+    },
+    {
+      "from": "backend/seed/khaja-nov29-dec04-2026.ts",
+      "to": "backend/models/admin.model.ts",
+      "kind": "import",
+      "line": 25
+    },
+    {
+      "from": "backend/seed/khaja-nov29-dec04-2026.ts",
+      "to": "backend/models/bill.model.ts",
+      "kind": "import",
+      "line": 23
+    },
+    {
+      "from": "backend/seed/khaja-nov29-dec04-2026.ts",
+      "to": "backend/models/boss.model.ts",
+      "kind": "import",
+      "line": 20
+    },
+    {
+      "from": "backend/seed/khaja-nov29-dec04-2026.ts",
+      "to": "backend/models/consumptionTransaction.model.ts",
+      "kind": "import",
+      "line": 24
+    },
+    {
+      "from": "backend/seed/khaja-nov29-dec04-2026.ts",
+      "to": "backend/models/index.ts",
+      "kind": "import",
+      "line": 18
+    },
+    {
+      "from": "backend/seed/khaja-nov29-dec04-2026.ts",
+      "to": "backend/models/item.model.ts",
+      "kind": "import",
+      "line": 22
+    },
+    {
+      "from": "backend/seed/khaja-nov29-dec04-2026.ts",
+      "to": "backend/models/khata.model.ts",
+      "kind": "import",
+      "line": 19
+    },
+    {
+      "from": "backend/seed/khaja-nov29-dec04-2026.ts",
+      "to": "backend/models/payment.model.ts",
+      "kind": "import",
+      "line": 26
+    },
+    {
+      "from": "backend/seed/khaja-nov29-dec04-2026.ts",
+      "to": "backend/models/staff.model.ts",
+      "kind": "import",
+      "line": 21
+    },
+    {
+      "from": "backend/seed/khaja-nov29-dec04-2026.ts",
+      "to": "backend/services/consumption.service.ts",
+      "kind": "import",
+      "line": 29
+    },
+    {
+      "from": "backend/seed/khaja-nov29-dec04-2026.ts",
+      "to": "backend/services/counter.service.ts",
+      "kind": "import",
+      "line": 32
+    },
+    {
+      "from": "backend/seed/khaja-nov29-dec04-2026.ts",
+      "to": "backend/services/customer.service.ts",
+      "kind": "import",
+      "line": 31
+    },
+    {
+      "from": "backend/seed/khaja-nov29-dec04-2026.ts",
       "to": "backend/services/payment.service.ts",
+      "kind": "import",
+      "line": 30
+    },
+    {
+      "from": "backend/seed/khaja-nov29-dec04-2026.ts",
+      "to": "backend/services/serving.util.ts",
+      "kind": "import",
+      "line": 28
+    },
+    {
+      "from": "backend/seed/khaja-nov29-dec04-2026.ts",
+      "to": "backend/utils/pagination.ts",
+      "kind": "import",
+      "line": 27
+    },
+    {
+      "from": "backend/seed/khatas.ts",
+      "to": "backend/config/env.ts",
+      "kind": "import",
+      "line": 19
+    },
+    {
+      "from": "backend/seed/khatas.ts",
+      "to": "backend/models/bill.model.ts",
+      "kind": "import",
+      "line": 24
+    },
+    {
+      "from": "backend/seed/khatas.ts",
+      "to": "backend/models/boss.model.ts",
+      "kind": "import",
+      "line": 22
+    },
+    {
+      "from": "backend/seed/khatas.ts",
+      "to": "backend/models/consumptionTransaction.model.ts",
+      "kind": "import",
+      "line": 26
+    },
+    {
+      "from": "backend/seed/khatas.ts",
+      "to": "backend/models/counter.model.ts",
+      "kind": "import",
+      "line": 27
+    },
+    {
+      "from": "backend/seed/khatas.ts",
+      "to": "backend/models/index.ts",
+      "kind": "import",
+      "line": 20
+    },
+    {
+      "from": "backend/seed/khatas.ts",
+      "to": "backend/models/khata.model.ts",
+      "kind": "import",
+      "line": 21
+    },
+    {
+      "from": "backend/seed/khatas.ts",
+      "to": "backend/models/payment.model.ts",
+      "kind": "import",
+      "line": 25
+    },
+    {
+      "from": "backend/seed/khatas.ts",
+      "to": "backend/models/staff.model.ts",
+      "kind": "import",
+      "line": 23
+    },
+    {
+      "from": "backend/seed/khatas.ts",
+      "to": "backend/services/counter.service.ts",
+      "kind": "import",
+      "line": 28
+    },
+    {
+      "from": "backend/seed/khatas.ts",
+      "to": "backend/utils/date.ts",
+      "kind": "import",
+      "line": 30
+    },
+    {
+      "from": "backend/seed/khatas.ts",
+      "to": "backend/utils/pagination.ts",
+      "kind": "import",
+      "line": 29
+    },
+    {
+      "from": "backend/seed/migrate-bs-dates.ts",
+      "to": "backend/config/env.ts",
+      "kind": "import",
+      "line": 13
+    },
+    {
+      "from": "backend/seed/migrate-bs-dates.ts",
+      "to": "backend/utils/date.ts",
+      "kind": "import",
+      "line": 14
+    },
+    {
+      "from": "backend/seed/migrate-office-direct.ts",
+      "to": "backend/config/env.ts",
+      "kind": "import",
+      "line": 29
+    },
+    {
+      "from": "backend/seed/migrate-office-direct.ts",
+      "to": "backend/models/bill.model.ts",
+      "kind": "import",
+      "line": 34
+    },
+    {
+      "from": "backend/seed/migrate-office-direct.ts",
+      "to": "backend/models/boss.model.ts",
+      "kind": "import",
+      "line": 32
+    },
+    {
+      "from": "backend/seed/migrate-office-direct.ts",
+      "to": "backend/models/index.ts",
+      "kind": "import",
+      "line": 30
+    },
+    {
+      "from": "backend/seed/migrate-office-direct.ts",
+      "to": "backend/models/khata.model.ts",
+      "kind": "import",
+      "line": 31
+    },
+    {
+      "from": "backend/seed/migrate-office-direct.ts",
+      "to": "backend/models/staff.model.ts",
+      "kind": "import",
+      "line": 33
+    },
+    {
+      "from": "backend/seed/migrate-serving-sizes.ts",
+      "to": "backend/config/env.ts",
+      "kind": "import",
+      "line": 29
+    },
+    {
+      "from": "backend/seed/migrate-serving-sizes.ts",
+      "to": "backend/models/bill.model.ts",
+      "kind": "import",
+      "line": 34
+    },
+    {
+      "from": "backend/seed/migrate-serving-sizes.ts",
+      "to": "backend/models/consumptionTransaction.model.ts",
+      "kind": "import",
+      "line": 32
+    },
+    {
+      "from": "backend/seed/migrate-serving-sizes.ts",
+      "to": "backend/models/dailyConsumption.model.ts",
+      "kind": "import",
+      "line": 33
+    },
+    {
+      "from": "backend/seed/migrate-serving-sizes.ts",
+      "to": "backend/models/index.ts",
+      "kind": "import",
+      "line": 30
+    },
+    {
+      "from": "backend/seed/migrate-serving-sizes.ts",
+      "to": "backend/models/item.model.ts",
+      "kind": "import",
+      "line": 31
+    },
+    {
+      "from": "backend/seed/migrate-serving-sizes.ts",
+      "to": "backend/services/serving.util.ts",
+      "kind": "import",
+      "line": 35
+    },
+    {
+      "from": "backend/seed/remove-cogs.ts",
+      "to": "backend/config/env.ts",
       "kind": "import",
       "line": 12
     },
     {
       "from": "backend/seed/seed.ts",
-      "to": "backend/services/period.service.ts",
+      "to": "backend/config/env.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/seed/seed.ts",
+      "to": "backend/services/expense.service.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/seed/verify-khatas.ts",
+      "to": "backend/config/env.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/seed/verify-khatas.ts",
+      "to": "backend/models/boss.model.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/seed/verify-khatas.ts",
+      "to": "backend/models/index.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/seed/verify-khatas.ts",
+      "to": "backend/models/khata.model.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/seed/verify-khatas.ts",
+      "to": "backend/models/staff.model.ts",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "backend/seed/wipe.ts",
+      "to": "backend/config/env.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/seed/wipe.ts",
+      "to": "backend/models/admin.model.ts",
+      "kind": "import",
+      "line": 17
+    },
+    {
+      "from": "backend/seed/wipe.ts",
+      "to": "backend/models/auditLog.model.ts",
       "kind": "import",
       "line": 15
     },
     {
-      "from": "backend/seed/seed.ts",
-      "to": "backend/utils/date.ts",
+      "from": "backend/seed/wipe.ts",
+      "to": "backend/models/bill.model.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/seed/wipe.ts",
+      "to": "backend/models/boss.model.ts",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "backend/seed/wipe.ts",
+      "to": "backend/models/canteenProfile.model.ts",
+      "kind": "import",
+      "line": 19
+    },
+    {
+      "from": "backend/seed/wipe.ts",
+      "to": "backend/models/consumptionTransaction.model.ts",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "backend/seed/wipe.ts",
+      "to": "backend/models/counter.model.ts",
+      "kind": "import",
+      "line": 16
+    },
+    {
+      "from": "backend/seed/wipe.ts",
+      "to": "backend/models/dailyConsumption.model.ts",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "backend/seed/wipe.ts",
+      "to": "backend/models/expense.model.ts",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "backend/seed/wipe.ts",
+      "to": "backend/models/expenseCategory.model.ts",
+      "kind": "import",
+      "line": 18
+    },
+    {
+      "from": "backend/seed/wipe.ts",
+      "to": "backend/models/index.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/seed/wipe.ts",
+      "to": "backend/models/inventoryItem.model.ts",
+      "kind": "import",
+      "line": 13
+    },
+    {
+      "from": "backend/seed/wipe.ts",
+      "to": "backend/models/item.model.ts",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "backend/seed/wipe.ts",
+      "to": "backend/models/khata.model.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/seed/wipe.ts",
+      "to": "backend/models/payment.model.ts",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "backend/seed/wipe.ts",
+      "to": "backend/models/staff.model.ts",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "backend/seed/wipe.ts",
+      "to": "backend/models/stockMovement.model.ts",
       "kind": "import",
       "line": 14
     },
@@ -2123,9 +3791,63 @@
     },
     {
       "from": "backend/server.ts",
+      "to": "backend/services/retention.service.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/server.ts",
       "to": "backend/utils/logger.ts",
       "kind": "import",
       "line": 4
+    },
+    {
+      "from": "backend/services/account.service.ts",
+      "to": "backend/models/bill.model.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/services/account.service.ts",
+      "to": "backend/models/boss.model.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/services/account.service.ts",
+      "to": "backend/models/consumptionTransaction.model.ts",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "backend/services/account.service.ts",
+      "to": "backend/models/khata.model.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/services/account.service.ts",
+      "to": "backend/models/payment.model.ts",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "backend/services/account.service.ts",
+      "to": "backend/models/staff.model.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/services/account.service.ts",
+      "to": "backend/utils/ApiError.ts",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "backend/services/account.service.ts",
+      "to": "backend/utils/pagination.ts",
+      "kind": "import",
+      "line": 9
     },
     {
       "from": "backend/services/audit.service.ts",
@@ -2167,7 +3889,7 @@
       "from": "backend/services/bill.service.ts",
       "to": "backend/middleware/auth.ts",
       "kind": "import",
-      "line": 14
+      "line": 15
     },
     {
       "from": "backend/services/bill.service.ts",
@@ -2185,7 +3907,7 @@
       "from": "backend/services/bill.service.ts",
       "to": "backend/models/dailyConsumption.model.ts",
       "kind": "import",
-      "line": 5
+      "line": 6
     },
     {
       "from": "backend/services/bill.service.ts",
@@ -2197,55 +3919,61 @@
       "from": "backend/services/bill.service.ts",
       "to": "backend/models/payment.model.ts",
       "kind": "import",
-      "line": 6
+      "line": 7
+    },
+    {
+      "from": "backend/services/bill.service.ts",
+      "to": "backend/models/staff.model.ts",
+      "kind": "import",
+      "line": 5
     },
     {
       "from": "backend/services/bill.service.ts",
       "to": "backend/services/audit.service.ts",
       "kind": "import",
-      "line": 12
+      "line": 13
     },
     {
       "from": "backend/services/bill.service.ts",
       "to": "backend/services/counter.service.ts",
       "kind": "import",
-      "line": 11
+      "line": 12
     },
     {
       "from": "backend/services/bill.service.ts",
       "to": "backend/services/period.service.ts",
       "kind": "import",
-      "line": 13
+      "line": 14
     },
     {
       "from": "backend/services/bill.service.ts",
       "to": "backend/utils/ApiError.ts",
       "kind": "import",
-      "line": 7
+      "line": 8
     },
     {
       "from": "backend/services/bill.service.ts",
       "to": "backend/utils/date.ts",
       "kind": "import",
-      "line": 8
+      "line": 9
     },
     {
       "from": "backend/services/bill.service.ts",
       "to": "backend/utils/pagination.ts",
       "kind": "import",
-      "line": 9
+      "line": 10
     },
     {
       "from": "backend/services/bill.service.ts",
       "to": "backend/utils/transaction.ts",
       "kind": "import",
-      "line": 10
+      "line": 11
     },
     {
       "from": "backend/services/consumption.service.ts",
       "to": "backend/middleware/auth.ts",
       "kind": "import",
-      "line": 14
+      "line": 15
     },
     {
       "from": "backend/services/consumption.service.ts",
@@ -2291,6 +4019,12 @@
     },
     {
       "from": "backend/services/consumption.service.ts",
+      "to": "backend/services/serving.util.ts",
+      "kind": "import",
+      "line": 14
+    },
+    {
+      "from": "backend/services/consumption.service.ts",
       "to": "backend/utils/ApiError.ts",
       "kind": "import",
       "line": 6
@@ -2333,37 +4067,109 @@
     },
     {
       "from": "backend/services/customer.service.ts",
-      "to": "backend/models/boss.model.ts",
-      "kind": "import",
-      "line": 2
-    },
-    {
-      "from": "backend/services/customer.service.ts",
-      "to": "backend/models/khata.model.ts",
-      "kind": "import",
-      "line": 1
-    },
-    {
-      "from": "backend/services/customer.service.ts",
-      "to": "backend/models/staff.model.ts",
-      "kind": "import",
-      "line": 3
-    },
-    {
-      "from": "backend/services/customer.service.ts",
-      "to": "backend/utils/ApiError.ts",
+      "to": "backend/models/bill.model.ts",
       "kind": "import",
       "line": 5
     },
     {
       "from": "backend/services/customer.service.ts",
-      "to": "backend/utils/pagination.ts",
+      "to": "backend/models/boss.model.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/services/customer.service.ts",
+      "to": "backend/models/khata.model.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/services/customer.service.ts",
+      "to": "backend/models/staff.model.ts",
       "kind": "import",
       "line": 4
     },
     {
       "from": "backend/services/customer.service.ts",
+      "to": "backend/utils/ApiError.ts",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "backend/services/customer.service.ts",
+      "to": "backend/utils/pagination.ts",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "backend/services/customer.service.ts",
       "to": "backend/validators/common.ts",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "backend/services/customerRequest.service.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "backend/services/customerRequest.service.ts",
+      "to": "backend/models/customerRequest.model.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/services/customerRequest.service.ts",
+      "to": "backend/models/khata.model.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/services/customerRequest.service.ts",
+      "to": "backend/models/staff.model.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/services/customerRequest.service.ts",
+      "to": "backend/services/audit.service.ts",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "backend/services/customerRequest.service.ts",
+      "to": "backend/services/counter.service.ts",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "backend/services/customerRequest.service.ts",
+      "to": "backend/services/khata.service.ts",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "backend/services/customerRequest.service.ts",
+      "to": "backend/services/office.service.ts",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "backend/services/customerRequest.service.ts",
+      "to": "backend/utils/ApiError.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/services/customerRequest.service.ts",
+      "to": "backend/utils/date.ts",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "backend/services/customerRequest.service.ts",
+      "to": "backend/utils/pagination.ts",
       "kind": "import",
       "line": 6
     },
@@ -2372,6 +4178,12 @@
       "to": "backend/models/bill.model.ts",
       "kind": "import",
       "line": 3
+    },
+    {
+      "from": "backend/services/dashboard.service.ts",
+      "to": "backend/models/consumptionTransaction.model.ts",
+      "kind": "import",
+      "line": 7
     },
     {
       "from": "backend/services/dashboard.service.ts",
@@ -2399,9 +4211,21 @@
     },
     {
       "from": "backend/services/dashboard.service.ts",
+      "to": "backend/models/temporaryVisitorOrder.model.ts",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "backend/services/dashboard.service.ts",
+      "to": "backend/services/opening.service.ts",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "backend/services/dashboard.service.ts",
       "to": "backend/utils/date.ts",
       "kind": "import",
-      "line": 7
+      "line": 10
     },
     {
       "from": "backend/services/expense.service.ts",
@@ -2449,7 +4273,7 @@
       "from": "backend/services/item.service.ts",
       "to": "backend/middleware/auth.ts",
       "kind": "import",
-      "line": 5
+      "line": 10
     },
     {
       "from": "backend/services/item.service.ts",
@@ -2462,6 +4286,12 @@
       "to": "backend/services/audit.service.ts",
       "kind": "import",
       "line": 4
+    },
+    {
+      "from": "backend/services/item.service.ts",
+      "to": "backend/services/serving.util.ts",
+      "kind": "import",
+      "line": 5
     },
     {
       "from": "backend/services/item.service.ts",
@@ -2479,7 +4309,7 @@
       "from": "backend/services/khata.service.ts",
       "to": "backend/middleware/auth.ts",
       "kind": "import",
-      "line": 17
+      "line": 18
     },
     {
       "from": "backend/services/khata.service.ts",
@@ -2543,6 +4373,12 @@
     },
     {
       "from": "backend/services/khata.service.ts",
+      "to": "backend/services/opening.service.ts",
+      "kind": "import",
+      "line": 17
+    },
+    {
+      "from": "backend/services/khata.service.ts",
       "to": "backend/services/period.service.ts",
       "kind": "import",
       "line": 15
@@ -2575,7 +4411,7 @@
       "from": "backend/services/office.service.ts",
       "to": "backend/middleware/auth.ts",
       "kind": "import",
-      "line": 11
+      "line": 13
     },
     {
       "from": "backend/services/office.service.ts",
@@ -2593,13 +4429,19 @@
       "from": "backend/services/office.service.ts",
       "to": "backend/models/consumptionTransaction.model.ts",
       "kind": "import",
-      "line": 6
+      "line": 7
     },
     {
       "from": "backend/services/office.service.ts",
       "to": "backend/models/khata.model.ts",
       "kind": "import",
       "line": 3
+    },
+    {
+      "from": "backend/services/office.service.ts",
+      "to": "backend/models/payment.model.ts",
+      "kind": "import",
+      "line": 6
     },
     {
       "from": "backend/services/office.service.ts",
@@ -2611,23 +4453,149 @@
       "from": "backend/services/office.service.ts",
       "to": "backend/services/audit.service.ts",
       "kind": "import",
-      "line": 10
+      "line": 11
+    },
+    {
+      "from": "backend/services/office.service.ts",
+      "to": "backend/services/opening.service.ts",
+      "kind": "import",
+      "line": 12
     },
     {
       "from": "backend/services/office.service.ts",
       "to": "backend/utils/ApiError.ts",
       "kind": "import",
-      "line": 7
+      "line": 8
     },
     {
       "from": "backend/services/office.service.ts",
       "to": "backend/utils/date.ts",
       "kind": "import",
-      "line": 8
+      "line": 9
     },
     {
       "from": "backend/services/office.service.ts",
       "to": "backend/utils/pagination.ts",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "backend/services/opening.service.ts",
+      "to": "backend/models/bill.model.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/services/opening.service.ts",
+      "to": "backend/models/boss.model.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/services/opening.service.ts",
+      "to": "backend/models/khata.model.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/services/opening.service.ts",
+      "to": "backend/models/staff.model.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/services/opening.service.ts",
+      "to": "backend/utils/ApiError.ts",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "backend/services/order.service.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
+      "line": 16
+    },
+    {
+      "from": "backend/services/order.service.ts",
+      "to": "backend/models/customerRequest.model.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/services/order.service.ts",
+      "to": "backend/models/item.model.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/services/order.service.ts",
+      "to": "backend/models/paymentRequest.model.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/services/order.service.ts",
+      "to": "backend/models/staffOrder.model.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/services/order.service.ts",
+      "to": "backend/services/audit.service.ts",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "backend/services/order.service.ts",
+      "to": "backend/services/consumption.service.ts",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "backend/services/order.service.ts",
+      "to": "backend/services/counter.service.ts",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "backend/services/order.service.ts",
+      "to": "backend/services/customer.service.ts",
+      "kind": "import",
+      "line": 13
+    },
+    {
+      "from": "backend/services/order.service.ts",
+      "to": "backend/services/paymentRequest.service.ts",
+      "kind": "import",
+      "line": 15
+    },
+    {
+      "from": "backend/services/order.service.ts",
+      "to": "backend/services/serving.util.ts",
+      "kind": "import",
+      "line": 14
+    },
+    {
+      "from": "backend/services/order.service.ts",
+      "to": "backend/utils/ApiError.ts",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "backend/services/order.service.ts",
+      "to": "backend/utils/date.ts",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "backend/services/order.service.ts",
+      "to": "backend/utils/pagination.ts",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "backend/services/order.service.ts",
+      "to": "backend/utils/paisa.ts",
       "kind": "import",
       "line": 9
     },
@@ -2635,7 +4603,7 @@
       "from": "backend/services/payment.service.ts",
       "to": "backend/middleware/auth.ts",
       "kind": "import",
-      "line": 12
+      "line": 13
     },
     {
       "from": "backend/services/payment.service.ts",
@@ -2663,45 +4631,117 @@
     },
     {
       "from": "backend/services/payment.service.ts",
-      "to": "backend/services/audit.service.ts",
-      "kind": "import",
-      "line": 11
-    },
-    {
-      "from": "backend/services/payment.service.ts",
-      "to": "backend/services/counter.service.ts",
-      "kind": "import",
-      "line": 10
-    },
-    {
-      "from": "backend/services/payment.service.ts",
-      "to": "backend/utils/ApiError.ts",
+      "to": "backend/models/staff.model.ts",
       "kind": "import",
       "line": 6
     },
     {
       "from": "backend/services/payment.service.ts",
-      "to": "backend/utils/date.ts",
+      "to": "backend/services/audit.service.ts",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "backend/services/payment.service.ts",
+      "to": "backend/services/counter.service.ts",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "backend/services/payment.service.ts",
+      "to": "backend/utils/ApiError.ts",
       "kind": "import",
       "line": 7
     },
     {
       "from": "backend/services/payment.service.ts",
-      "to": "backend/utils/pagination.ts",
+      "to": "backend/utils/date.ts",
       "kind": "import",
       "line": 8
     },
     {
       "from": "backend/services/payment.service.ts",
-      "to": "backend/utils/transaction.ts",
+      "to": "backend/utils/pagination.ts",
       "kind": "import",
       "line": 9
+    },
+    {
+      "from": "backend/services/payment.service.ts",
+      "to": "backend/utils/transaction.ts",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "backend/services/paymentRequest.service.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "backend/services/paymentRequest.service.ts",
+      "to": "backend/models/boss.model.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/services/paymentRequest.service.ts",
+      "to": "backend/models/khata.model.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/services/paymentRequest.service.ts",
+      "to": "backend/models/paymentRequest.model.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/services/paymentRequest.service.ts",
+      "to": "backend/models/staff.model.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/services/paymentRequest.service.ts",
+      "to": "backend/services/audit.service.ts",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "backend/services/paymentRequest.service.ts",
+      "to": "backend/services/counter.service.ts",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "backend/services/paymentRequest.service.ts",
+      "to": "backend/services/payment.service.ts",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "backend/services/paymentRequest.service.ts",
+      "to": "backend/utils/ApiError.ts",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "backend/services/paymentRequest.service.ts",
+      "to": "backend/utils/date.ts",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "backend/services/paymentRequest.service.ts",
+      "to": "backend/utils/pagination.ts",
+      "kind": "import",
+      "line": 7
     },
     {
       "from": "backend/services/period.service.ts",
       "to": "backend/utils/date.ts",
       "kind": "import",
-      "line": 2
+      "line": 1
     },
     {
       "from": "backend/services/report.service.ts",
@@ -2747,21 +4787,243 @@
     },
     {
       "from": "backend/services/report.service.ts",
-      "to": "backend/utils/ApiError.ts",
+      "to": "backend/services/opening.service.ts",
       "kind": "import",
       "line": 9
     },
     {
       "from": "backend/services/report.service.ts",
-      "to": "backend/utils/date.ts",
+      "to": "backend/utils/ApiError.ts",
       "kind": "import",
       "line": 10
+    },
+    {
+      "from": "backend/services/report.service.ts",
+      "to": "backend/utils/date.ts",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "backend/services/retention.service.ts",
+      "to": "backend/models/payment.model.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/services/retention.service.ts",
+      "to": "backend/models/paymentRequest.model.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/services/retention.service.ts",
+      "to": "backend/models/retentionJobRun.model.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/services/retention.service.ts",
+      "to": "backend/models/temporaryVisitorOrder.model.ts",
+      "kind": "import",
+      "line": 1
+    },
+    {
+      "from": "backend/services/retention.service.ts",
+      "to": "backend/services/sales.service.ts",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "backend/services/retention.service.ts",
+      "to": "backend/utils/date.ts",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "backend/services/retention.service.ts",
+      "to": "backend/utils/logger.ts",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "backend/services/retention.service.ts",
+      "to": "backend/utils/pagination.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/services/sales.service.ts",
+      "to": "backend/models/bill.model.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/services/sales.service.ts",
+      "to": "backend/models/dailyConsumption.model.ts",
+      "kind": "import",
+      "line": 1
+    },
+    {
+      "from": "backend/services/sales.service.ts",
+      "to": "backend/models/monthlySummary.model.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/services/sales.service.ts",
+      "to": "backend/models/payment.model.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/services/sales.service.ts",
+      "to": "backend/models/temporaryVisitorOrder.model.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/services/sales.service.ts",
+      "to": "backend/utils/date.ts",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "backend/services/sales.service.ts",
+      "to": "backend/utils/pagination.ts",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "backend/services/serving.util.ts",
+      "to": "backend/utils/ApiError.ts",
+      "kind": "import",
+      "line": 1
     },
     {
       "from": "backend/services/settings.service.ts",
       "to": "backend/models/canteenProfile.model.ts",
       "kind": "import",
       "line": 1
+    },
+    {
+      "from": "backend/services/staffUser.service.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "backend/services/staffUser.service.ts",
+      "to": "backend/models/admin.model.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/services/staffUser.service.ts",
+      "to": "backend/services/audit.service.ts",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "backend/services/staffUser.service.ts",
+      "to": "backend/services/counter.service.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/services/staffUser.service.ts",
+      "to": "backend/utils/ApiError.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/services/staffUser.service.ts",
+      "to": "backend/utils/pagination.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/services/visitorOrder.service.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "backend/services/visitorOrder.service.ts",
+      "to": "backend/models/item.model.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/services/visitorOrder.service.ts",
+      "to": "backend/models/temporaryVisitorOrder.model.ts",
+      "kind": "import",
+      "line": 1
+    },
+    {
+      "from": "backend/services/visitorOrder.service.ts",
+      "to": "backend/services/audit.service.ts",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "backend/services/visitorOrder.service.ts",
+      "to": "backend/services/counter.service.ts",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "backend/services/visitorOrder.service.ts",
+      "to": "backend/services/serving.util.ts",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "backend/services/visitorOrder.service.ts",
+      "to": "backend/utils/ApiError.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/services/visitorOrder.service.ts",
+      "to": "backend/utils/date.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/services/visitorOrder.service.ts",
+      "to": "backend/utils/pagination.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/services/visitorOrder.service.ts",
+      "to": "backend/utils/paisa.ts",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "backend/tests/accountSearch.test.ts",
+      "to": "backend/app.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/tests/billingModes.test.ts",
+      "to": "backend/app.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/tests/billingModes.test.ts",
+      "to": "backend/models/bill.model.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/tests/billingModes.test.ts",
+      "to": "backend/models/staff.model.ts",
+      "kind": "import",
+      "line": 3
     },
     {
       "from": "backend/tests/canteen.integration.test.ts",
@@ -2798,6 +5060,12 @@
       "to": "backend/models/payment.model.ts",
       "kind": "import",
       "line": 6
+    },
+    {
+      "from": "backend/tests/dateUtils.test.ts",
+      "to": "backend/utils/date.ts",
+      "kind": "import",
+      "line": 1
     },
     {
       "from": "backend/tests/health.test.ts",
@@ -2856,8 +5124,98 @@
     {
       "from": "backend/tests/regressions.test.ts",
       "to": "backend/utils/transaction.ts",
-      "kind": "dynamic-import",
-      "line": 74
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "backend/tests/routing.test.ts",
+      "to": "backend/app.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/tests/routing.test.ts",
+      "to": "backend/utils/date.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/tests/servingSizes.test.ts",
+      "to": "backend/app.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/tests/servingSizes.test.ts",
+      "to": "backend/models/dailyConsumption.model.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/tests/servingSizes.test.ts",
+      "to": "backend/services/consumption.service.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/tests/staffPortal.test.ts",
+      "to": "backend/app.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/tests/staffPortal.test.ts",
+      "to": "backend/models/consumptionTransaction.model.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/tests/staffPortal.test.ts",
+      "to": "backend/models/dailyConsumption.model.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/tests/staffPortal.test.ts",
+      "to": "backend/models/khata.model.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/tests/staffPortal.test.ts",
+      "to": "backend/models/monthlySummary.model.ts",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "backend/tests/staffPortal.test.ts",
+      "to": "backend/models/payment.model.ts",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "backend/tests/staffPortal.test.ts",
+      "to": "backend/models/paymentRequest.model.ts",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "backend/tests/staffPortal.test.ts",
+      "to": "backend/models/staffOrder.model.ts",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "backend/tests/staffPortal.test.ts",
+      "to": "backend/models/temporaryVisitorOrder.model.ts",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "backend/tests/staffPortal.test.ts",
+      "to": "backend/utils/date.ts",
+      "kind": "import",
+      "line": 11
     },
     {
       "from": "backend/utils/date.ts",
@@ -2866,8 +5224,20 @@
       "line": 5
     },
     {
+      "from": "backend/validators/analytics.validator.ts",
+      "to": "backend/validators/common.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
       "from": "backend/validators/bill.validator.ts",
       "to": "backend/validators/common.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/validators/common.ts",
+      "to": "backend/utils/date.ts",
       "kind": "import",
       "line": 2
     },
@@ -2878,10 +5248,22 @@
       "line": 2
     },
     {
+      "from": "backend/validators/customerRequest.validator.ts",
+      "to": "backend/validators/common.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
       "from": "backend/validators/expense.validator.ts",
       "to": "backend/validators/common.ts",
       "kind": "import",
       "line": 2
+    },
+    {
+      "from": "backend/validators/item.validator.ts",
+      "to": "backend/models/item.model.ts",
+      "kind": "import",
+      "line": 3
     },
     {
       "from": "backend/validators/item.validator.ts",
@@ -2902,7 +5284,19 @@
       "line": 2
     },
     {
+      "from": "backend/validators/order.validator.ts",
+      "to": "backend/validators/common.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
       "from": "backend/validators/payment.validator.ts",
+      "to": "backend/validators/common.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/validators/paymentRequest.validator.ts",
       "to": "backend/validators/common.ts",
       "kind": "import",
       "line": 2
@@ -2914,10 +5308,124 @@
       "line": 2
     },
     {
+      "from": "backend/validators/retention.validator.ts",
+      "to": "backend/validators/common.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
       "from": "backend/validators/staff.validator.ts",
       "to": "backend/validators/common.ts",
       "kind": "import",
       "line": 2
+    },
+    {
+      "from": "backend/validators/staffUser.validator.ts",
+      "to": "backend/validators/common.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/validators/visitorOrder.validator.ts",
+      "to": "backend/validators/common.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "frontend/app/(admin)/analytics/page.tsx",
+      "to": "frontend/components/ui/Badge.tsx",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "frontend/app/(admin)/analytics/page.tsx",
+      "to": "frontend/components/ui/Button.tsx",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "frontend/app/(admin)/analytics/page.tsx",
+      "to": "frontend/components/ui/Card.tsx",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "frontend/app/(admin)/analytics/page.tsx",
+      "to": "frontend/components/ui/ConfirmDialog.tsx",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "frontend/app/(admin)/analytics/page.tsx",
+      "to": "frontend/components/ui/EmptyState.tsx",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "frontend/app/(admin)/analytics/page.tsx",
+      "to": "frontend/components/ui/Input.tsx",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "frontend/app/(admin)/analytics/page.tsx",
+      "to": "frontend/components/ui/Pagination.tsx",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "frontend/app/(admin)/analytics/page.tsx",
+      "to": "frontend/components/ui/Spinner.tsx",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "frontend/app/(admin)/analytics/page.tsx",
+      "to": "frontend/components/ui/StatCard.tsx",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "frontend/app/(admin)/analytics/page.tsx",
+      "to": "frontend/components/ui/Table.tsx",
+      "kind": "import",
+      "line": 13
+    },
+    {
+      "from": "frontend/app/(admin)/analytics/page.tsx",
+      "to": "frontend/hooks/useAsync.ts",
+      "kind": "import",
+      "line": 15
+    },
+    {
+      "from": "frontend/app/(admin)/analytics/page.tsx",
+      "to": "frontend/lib/apiClient.ts",
+      "kind": "import",
+      "line": 17
+    },
+    {
+      "from": "frontend/app/(admin)/analytics/page.tsx",
+      "to": "frontend/lib/services/analyticsService.ts",
+      "kind": "import",
+      "line": 16
+    },
+    {
+      "from": "frontend/app/(admin)/analytics/page.tsx",
+      "to": "frontend/providers/ToastProvider.tsx",
+      "kind": "import",
+      "line": 14
+    },
+    {
+      "from": "frontend/app/(admin)/analytics/page.tsx",
+      "to": "frontend/utils/date.ts",
+      "kind": "import",
+      "line": 19
+    },
+    {
+      "from": "frontend/app/(admin)/analytics/page.tsx",
+      "to": "frontend/utils/money.ts",
+      "kind": "import",
+      "line": 18
     },
     {
       "from": "frontend/app/(admin)/audit-logs/page.tsx",
@@ -3089,6 +5597,12 @@
     },
     {
       "from": "frontend/app/(admin)/bills/[id]/page.tsx",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 22
+    },
+    {
+      "from": "frontend/app/(admin)/bills/[id]/page.tsx",
       "to": "frontend/utils/date.ts",
       "kind": "import",
       "line": 21
@@ -3103,7 +5617,7 @@
       "from": "frontend/app/(admin)/bills/page.tsx",
       "to": "frontend/components/ui/Badge.tsx",
       "kind": "import",
-      "line": 10
+      "line": 11
     },
     {
       "from": "frontend/app/(admin)/bills/page.tsx",
@@ -3121,7 +5635,7 @@
       "from": "frontend/app/(admin)/bills/page.tsx",
       "to": "frontend/components/ui/EmptyState.tsx",
       "kind": "import",
-      "line": 13
+      "line": 14
     },
     {
       "from": "frontend/app/(admin)/bills/page.tsx",
@@ -3133,7 +5647,7 @@
       "from": "frontend/app/(admin)/bills/page.tsx",
       "to": "frontend/components/ui/Modal.tsx",
       "kind": "import",
-      "line": 11
+      "line": 12
     },
     {
       "from": "frontend/app/(admin)/bills/page.tsx",
@@ -3145,67 +5659,79 @@
       "from": "frontend/app/(admin)/bills/page.tsx",
       "to": "frontend/components/ui/Pagination.tsx",
       "kind": "import",
-      "line": 15
+      "line": 16
+    },
+    {
+      "from": "frontend/app/(admin)/bills/page.tsx",
+      "to": "frontend/components/ui/SearchableSelect.tsx",
+      "kind": "import",
+      "line": 10
     },
     {
       "from": "frontend/app/(admin)/bills/page.tsx",
       "to": "frontend/components/ui/Spinner.tsx",
       "kind": "import",
-      "line": 14
+      "line": 15
     },
     {
       "from": "frontend/app/(admin)/bills/page.tsx",
       "to": "frontend/components/ui/Table.tsx",
       "kind": "import",
-      "line": 12
+      "line": 13
     },
     {
       "from": "frontend/app/(admin)/bills/page.tsx",
       "to": "frontend/hooks/useAsync.ts",
       "kind": "import",
-      "line": 17
+      "line": 18
     },
     {
       "from": "frontend/app/(admin)/bills/page.tsx",
       "to": "frontend/lib/apiClient.ts",
       "kind": "import",
-      "line": 20
+      "line": 21
     },
     {
       "from": "frontend/app/(admin)/bills/page.tsx",
       "to": "frontend/lib/services/khataService.ts",
       "kind": "import",
-      "line": 18
+      "line": 19
     },
     {
       "from": "frontend/app/(admin)/bills/page.tsx",
       "to": "frontend/lib/services/operationService.ts",
       "kind": "import",
-      "line": 19
+      "line": 20
     },
     {
       "from": "frontend/app/(admin)/bills/page.tsx",
       "to": "frontend/providers/ToastProvider.tsx",
       "kind": "import",
-      "line": 16
+      "line": 17
     },
     {
       "from": "frontend/app/(admin)/bills/page.tsx",
       "to": "frontend/types/api.ts",
       "kind": "import",
-      "line": 21
+      "line": 22
     },
     {
       "from": "frontend/app/(admin)/bills/page.tsx",
       "to": "frontend/utils/date.ts",
       "kind": "import",
-      "line": 23
+      "line": 24
     },
     {
       "from": "frontend/app/(admin)/bills/page.tsx",
       "to": "frontend/utils/money.ts",
       "kind": "import",
-      "line": 22
+      "line": 23
+    },
+    {
+      "from": "frontend/app/(admin)/dashboard/page.tsx",
+      "to": "frontend/components/khata/AccountSearch.tsx",
+      "kind": "import",
+      "line": 12
     },
     {
       "from": "frontend/app/(admin)/dashboard/page.tsx",
@@ -3259,25 +5785,31 @@
       "from": "frontend/app/(admin)/dashboard/page.tsx",
       "to": "frontend/hooks/useAsync.ts",
       "kind": "import",
-      "line": 12
+      "line": 14
     },
     {
       "from": "frontend/app/(admin)/dashboard/page.tsx",
       "to": "frontend/lib/services/insightService.ts",
       "kind": "import",
-      "line": 13
+      "line": 15
+    },
+    {
+      "from": "frontend/app/(admin)/dashboard/page.tsx",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 17
     },
     {
       "from": "frontend/app/(admin)/dashboard/page.tsx",
       "to": "frontend/utils/date.ts",
       "kind": "import",
-      "line": 15
+      "line": 18
     },
     {
       "from": "frontend/app/(admin)/dashboard/page.tsx",
       "to": "frontend/utils/money.ts",
       "kind": "import",
-      "line": 14
+      "line": 16
     },
     {
       "from": "frontend/app/(admin)/expenses/page.tsx",
@@ -3487,109 +6019,103 @@
       "from": "frontend/app/(admin)/khaja/page.tsx",
       "to": "frontend/components/ui/Badge.tsx",
       "kind": "import",
-      "line": 8
+      "line": 7
     },
     {
       "from": "frontend/app/(admin)/khaja/page.tsx",
       "to": "frontend/components/ui/Button.tsx",
       "kind": "import",
-      "line": 6
+      "line": 5
     },
     {
       "from": "frontend/app/(admin)/khaja/page.tsx",
       "to": "frontend/components/ui/Card.tsx",
       "kind": "import",
-      "line": 5
+      "line": 4
     },
     {
       "from": "frontend/app/(admin)/khaja/page.tsx",
       "to": "frontend/components/ui/EmptyState.tsx",
       "kind": "import",
-      "line": 10
+      "line": 9
     },
     {
       "from": "frontend/app/(admin)/khaja/page.tsx",
       "to": "frontend/components/ui/Input.tsx",
       "kind": "import",
-      "line": 7
-    },
-    {
-      "from": "frontend/app/(admin)/khaja/page.tsx",
-      "to": "frontend/components/ui/PageHeader.tsx",
-      "kind": "import",
-      "line": 4
+      "line": 6
     },
     {
       "from": "frontend/app/(admin)/khaja/page.tsx",
       "to": "frontend/components/ui/Spinner.tsx",
       "kind": "import",
-      "line": 11
+      "line": 10
     },
     {
       "from": "frontend/app/(admin)/khaja/page.tsx",
       "to": "frontend/components/ui/Table.tsx",
       "kind": "import",
-      "line": 9
+      "line": 8
     },
     {
       "from": "frontend/app/(admin)/khaja/page.tsx",
       "to": "frontend/hooks/useAsync.ts",
       "kind": "import",
-      "line": 13
+      "line": 12
     },
     {
       "from": "frontend/app/(admin)/khaja/page.tsx",
       "to": "frontend/hooks/useDebounce.ts",
       "kind": "import",
-      "line": 14
+      "line": 13
     },
     {
       "from": "frontend/app/(admin)/khaja/page.tsx",
       "to": "frontend/lib/apiClient.ts",
       "kind": "import",
-      "line": 18
+      "line": 16
     },
     {
       "from": "frontend/app/(admin)/khaja/page.tsx",
       "to": "frontend/lib/services/insightService.ts",
       "kind": "import",
-      "line": 17
-    },
-    {
-      "from": "frontend/app/(admin)/khaja/page.tsx",
-      "to": "frontend/lib/services/khataService.ts",
-      "kind": "import",
-      "line": 16
+      "line": 15
     },
     {
       "from": "frontend/app/(admin)/khaja/page.tsx",
       "to": "frontend/lib/services/operationService.ts",
       "kind": "import",
-      "line": 15
+      "line": 14
     },
     {
       "from": "frontend/app/(admin)/khaja/page.tsx",
       "to": "frontend/providers/ToastProvider.tsx",
       "kind": "import",
-      "line": 12
+      "line": 11
     },
     {
       "from": "frontend/app/(admin)/khaja/page.tsx",
       "to": "frontend/types/api.ts",
       "kind": "import",
-      "line": 19
+      "line": 17
+    },
+    {
+      "from": "frontend/app/(admin)/khaja/page.tsx",
+      "to": "frontend/utils/batchDraft.ts",
+      "kind": "import",
+      "line": 20
     },
     {
       "from": "frontend/app/(admin)/khaja/page.tsx",
       "to": "frontend/utils/date.ts",
       "kind": "import",
-      "line": 21
+      "line": 19
     },
     {
       "from": "frontend/app/(admin)/khaja/page.tsx",
       "to": "frontend/utils/money.ts",
       "kind": "import",
-      "line": 20
+      "line": 18
     },
     {
       "from": "frontend/app/(admin)/khatas/[id]/page.tsx",
@@ -3641,6 +6167,12 @@
     },
     {
       "from": "frontend/app/(admin)/khatas/[id]/page.tsx",
+      "to": "frontend/components/ui/Pagination.tsx",
+      "kind": "import",
+      "line": 17
+    },
+    {
+      "from": "frontend/app/(admin)/khatas/[id]/page.tsx",
       "to": "frontend/components/ui/Spinner.tsx",
       "kind": "import",
       "line": 16
@@ -3661,37 +6193,49 @@
       "from": "frontend/app/(admin)/khatas/[id]/page.tsx",
       "to": "frontend/hooks/useAsync.ts",
       "kind": "import",
-      "line": 18
+      "line": 19
     },
     {
       "from": "frontend/app/(admin)/khatas/[id]/page.tsx",
       "to": "frontend/lib/apiClient.ts",
       "kind": "import",
-      "line": 20
+      "line": 22
     },
     {
       "from": "frontend/app/(admin)/khatas/[id]/page.tsx",
       "to": "frontend/lib/services/khataService.ts",
       "kind": "import",
-      "line": 19
+      "line": 20
+    },
+    {
+      "from": "frontend/app/(admin)/khatas/[id]/page.tsx",
+      "to": "frontend/lib/services/operationService.ts",
+      "kind": "import",
+      "line": 21
     },
     {
       "from": "frontend/app/(admin)/khatas/[id]/page.tsx",
       "to": "frontend/providers/ToastProvider.tsx",
       "kind": "import",
-      "line": 17
+      "line": 18
+    },
+    {
+      "from": "frontend/app/(admin)/khatas/[id]/page.tsx",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 23
     },
     {
       "from": "frontend/app/(admin)/khatas/[id]/page.tsx",
       "to": "frontend/utils/date.ts",
       "kind": "import",
-      "line": 22
+      "line": 25
     },
     {
       "from": "frontend/app/(admin)/khatas/[id]/page.tsx",
       "to": "frontend/utils/money.ts",
       "kind": "import",
-      "line": 21
+      "line": 24
     },
     {
       "from": "frontend/app/(admin)/khatas/new/page.tsx",
@@ -3841,19 +6385,205 @@
       "from": "frontend/app/(admin)/layout.tsx",
       "to": "frontend/components/layout/AdminShell.tsx",
       "kind": "import",
-      "line": 4
+      "line": 6
+    },
+    {
+      "from": "frontend/app/(admin)/layout.tsx",
+      "to": "frontend/components/layout/ChangePasswordGate.tsx",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "frontend/app/(admin)/layout.tsx",
+      "to": "frontend/components/ui/Button.tsx",
+      "kind": "import",
+      "line": 9
     },
     {
       "from": "frontend/app/(admin)/layout.tsx",
       "to": "frontend/components/ui/Spinner.tsx",
       "kind": "import",
-      "line": 5
+      "line": 8
     },
     {
       "from": "frontend/app/(admin)/layout.tsx",
       "to": "frontend/providers/AuthProvider.tsx",
       "kind": "import",
-      "line": 3
+      "line": 5
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/[id]/page.tsx",
+      "to": "frontend/components/ui/Badge.tsx",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/[id]/page.tsx",
+      "to": "frontend/components/ui/Button.tsx",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/[id]/page.tsx",
+      "to": "frontend/components/ui/Card.tsx",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/[id]/page.tsx",
+      "to": "frontend/components/ui/EmptyState.tsx",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/[id]/page.tsx",
+      "to": "frontend/components/ui/PageHeader.tsx",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/[id]/page.tsx",
+      "to": "frontend/components/ui/Spinner.tsx",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/[id]/page.tsx",
+      "to": "frontend/components/ui/StatCard.tsx",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/[id]/page.tsx",
+      "to": "frontend/components/ui/Table.tsx",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/[id]/page.tsx",
+      "to": "frontend/hooks/useAsync.ts",
+      "kind": "import",
+      "line": 13
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/[id]/page.tsx",
+      "to": "frontend/lib/services/khataService.ts",
+      "kind": "import",
+      "line": 14
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/[id]/page.tsx",
+      "to": "frontend/utils/date.ts",
+      "kind": "import",
+      "line": 16
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/[id]/page.tsx",
+      "to": "frontend/utils/money.ts",
+      "kind": "import",
+      "line": 15
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/page.tsx",
+      "to": "frontend/components/ui/Badge.tsx",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/page.tsx",
+      "to": "frontend/components/ui/Button.tsx",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/page.tsx",
+      "to": "frontend/components/ui/Card.tsx",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/page.tsx",
+      "to": "frontend/components/ui/EmptyState.tsx",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/page.tsx",
+      "to": "frontend/components/ui/Input.tsx",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/page.tsx",
+      "to": "frontend/components/ui/Input.tsx",
+      "kind": "import",
+      "line": 14
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/page.tsx",
+      "to": "frontend/components/ui/Modal.tsx",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/page.tsx",
+      "to": "frontend/components/ui/PageHeader.tsx",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/page.tsx",
+      "to": "frontend/components/ui/Spinner.tsx",
+      "kind": "import",
+      "line": 13
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/page.tsx",
+      "to": "frontend/components/ui/Table.tsx",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/page.tsx",
+      "to": "frontend/hooks/useAsync.ts",
+      "kind": "import",
+      "line": 16
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/page.tsx",
+      "to": "frontend/hooks/useDebounce.ts",
+      "kind": "import",
+      "line": 17
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/page.tsx",
+      "to": "frontend/lib/apiClient.ts",
+      "kind": "import",
+      "line": 19
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/page.tsx",
+      "to": "frontend/lib/services/khataService.ts",
+      "kind": "import",
+      "line": 18
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/page.tsx",
+      "to": "frontend/providers/ToastProvider.tsx",
+      "kind": "import",
+      "line": 15
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/page.tsx",
+      "to": "frontend/utils/date.ts",
+      "kind": "import",
+      "line": 20
+    },
+    {
+      "from": "frontend/app/(admin)/office-staff/page.tsx",
+      "to": "frontend/utils/money.ts",
+      "kind": "import",
+      "line": 21
     },
     {
       "from": "frontend/app/(admin)/offices/[id]/page.tsx",
@@ -4033,7 +6763,7 @@
       "from": "frontend/app/(admin)/payments/page.tsx",
       "to": "frontend/components/ui/Badge.tsx",
       "kind": "import",
-      "line": 9
+      "line": 10
     },
     {
       "from": "frontend/app/(admin)/payments/page.tsx",
@@ -4051,7 +6781,7 @@
       "from": "frontend/app/(admin)/payments/page.tsx",
       "to": "frontend/components/ui/EmptyState.tsx",
       "kind": "import",
-      "line": 13
+      "line": 14
     },
     {
       "from": "frontend/app/(admin)/payments/page.tsx",
@@ -4063,13 +6793,13 @@
       "from": "frontend/app/(admin)/payments/page.tsx",
       "to": "frontend/components/ui/Input.tsx",
       "kind": "import",
-      "line": 11
+      "line": 12
     },
     {
       "from": "frontend/app/(admin)/payments/page.tsx",
       "to": "frontend/components/ui/Modal.tsx",
       "kind": "import",
-      "line": 10
+      "line": 11
     },
     {
       "from": "frontend/app/(admin)/payments/page.tsx",
@@ -4081,67 +6811,271 @@
       "from": "frontend/app/(admin)/payments/page.tsx",
       "to": "frontend/components/ui/Pagination.tsx",
       "kind": "import",
-      "line": 15
+      "line": 16
+    },
+    {
+      "from": "frontend/app/(admin)/payments/page.tsx",
+      "to": "frontend/components/ui/SearchableSelect.tsx",
+      "kind": "import",
+      "line": 9
     },
     {
       "from": "frontend/app/(admin)/payments/page.tsx",
       "to": "frontend/components/ui/Spinner.tsx",
       "kind": "import",
-      "line": 14
+      "line": 15
     },
     {
       "from": "frontend/app/(admin)/payments/page.tsx",
       "to": "frontend/components/ui/Table.tsx",
       "kind": "import",
-      "line": 12
+      "line": 13
     },
     {
       "from": "frontend/app/(admin)/payments/page.tsx",
       "to": "frontend/hooks/useAsync.ts",
       "kind": "import",
-      "line": 17
+      "line": 18
     },
     {
       "from": "frontend/app/(admin)/payments/page.tsx",
       "to": "frontend/lib/apiClient.ts",
       "kind": "import",
-      "line": 20
+      "line": 21
     },
     {
       "from": "frontend/app/(admin)/payments/page.tsx",
       "to": "frontend/lib/services/khataService.ts",
       "kind": "import",
-      "line": 18
+      "line": 19
     },
     {
       "from": "frontend/app/(admin)/payments/page.tsx",
       "to": "frontend/lib/services/operationService.ts",
       "kind": "import",
-      "line": 19
+      "line": 20
     },
     {
       "from": "frontend/app/(admin)/payments/page.tsx",
       "to": "frontend/providers/ToastProvider.tsx",
       "kind": "import",
-      "line": 16
+      "line": 17
     },
     {
       "from": "frontend/app/(admin)/payments/page.tsx",
       "to": "frontend/types/api.ts",
       "kind": "import",
-      "line": 21
+      "line": 22
     },
     {
       "from": "frontend/app/(admin)/payments/page.tsx",
       "to": "frontend/utils/date.ts",
       "kind": "import",
-      "line": 23
+      "line": 24
     },
     {
       "from": "frontend/app/(admin)/payments/page.tsx",
       "to": "frontend/utils/money.ts",
       "kind": "import",
-      "line": 22
+      "line": 23
+    },
+    {
+      "from": "frontend/app/(admin)/portal-staff/page.tsx",
+      "to": "frontend/components/ui/Badge.tsx",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "frontend/app/(admin)/portal-staff/page.tsx",
+      "to": "frontend/components/ui/Button.tsx",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "frontend/app/(admin)/portal-staff/page.tsx",
+      "to": "frontend/components/ui/Card.tsx",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "frontend/app/(admin)/portal-staff/page.tsx",
+      "to": "frontend/components/ui/ConfirmDialog.tsx",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "frontend/app/(admin)/portal-staff/page.tsx",
+      "to": "frontend/components/ui/EmptyState.tsx",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "frontend/app/(admin)/portal-staff/page.tsx",
+      "to": "frontend/components/ui/Input.tsx",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "frontend/app/(admin)/portal-staff/page.tsx",
+      "to": "frontend/components/ui/Modal.tsx",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "frontend/app/(admin)/portal-staff/page.tsx",
+      "to": "frontend/components/ui/Pagination.tsx",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "frontend/app/(admin)/portal-staff/page.tsx",
+      "to": "frontend/components/ui/Spinner.tsx",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "frontend/app/(admin)/portal-staff/page.tsx",
+      "to": "frontend/components/ui/Table.tsx",
+      "kind": "import",
+      "line": 13
+    },
+    {
+      "from": "frontend/app/(admin)/portal-staff/page.tsx",
+      "to": "frontend/hooks/useAsync.ts",
+      "kind": "import",
+      "line": 15
+    },
+    {
+      "from": "frontend/app/(admin)/portal-staff/page.tsx",
+      "to": "frontend/hooks/useDebounce.ts",
+      "kind": "import",
+      "line": 16
+    },
+    {
+      "from": "frontend/app/(admin)/portal-staff/page.tsx",
+      "to": "frontend/lib/apiClient.ts",
+      "kind": "import",
+      "line": 18
+    },
+    {
+      "from": "frontend/app/(admin)/portal-staff/page.tsx",
+      "to": "frontend/lib/services/staffUserService.ts",
+      "kind": "import",
+      "line": 17
+    },
+    {
+      "from": "frontend/app/(admin)/portal-staff/page.tsx",
+      "to": "frontend/providers/ToastProvider.tsx",
+      "kind": "import",
+      "line": 14
+    },
+    {
+      "from": "frontend/app/(admin)/portal-staff/page.tsx",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 19
+    },
+    {
+      "from": "frontend/app/(admin)/portal-staff/page.tsx",
+      "to": "frontend/utils/date.ts",
+      "kind": "import",
+      "line": 21
+    },
+    {
+      "from": "frontend/app/(admin)/portal-staff/page.tsx",
+      "to": "frontend/utils/money.ts",
+      "kind": "import",
+      "line": 20
+    },
+    {
+      "from": "frontend/app/(admin)/registrations/page.tsx",
+      "to": "frontend/components/ui/Badge.tsx",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "frontend/app/(admin)/registrations/page.tsx",
+      "to": "frontend/components/ui/Button.tsx",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "frontend/app/(admin)/registrations/page.tsx",
+      "to": "frontend/components/ui/Card.tsx",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "frontend/app/(admin)/registrations/page.tsx",
+      "to": "frontend/components/ui/EmptyState.tsx",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "frontend/app/(admin)/registrations/page.tsx",
+      "to": "frontend/components/ui/Input.tsx",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "frontend/app/(admin)/registrations/page.tsx",
+      "to": "frontend/components/ui/Modal.tsx",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "frontend/app/(admin)/registrations/page.tsx",
+      "to": "frontend/components/ui/Pagination.tsx",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "frontend/app/(admin)/registrations/page.tsx",
+      "to": "frontend/components/ui/Spinner.tsx",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "frontend/app/(admin)/registrations/page.tsx",
+      "to": "frontend/components/ui/Table.tsx",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "frontend/app/(admin)/registrations/page.tsx",
+      "to": "frontend/hooks/useAsync.ts",
+      "kind": "import",
+      "line": 14
+    },
+    {
+      "from": "frontend/app/(admin)/registrations/page.tsx",
+      "to": "frontend/lib/apiClient.ts",
+      "kind": "import",
+      "line": 16
+    },
+    {
+      "from": "frontend/app/(admin)/registrations/page.tsx",
+      "to": "frontend/lib/services/queueService.ts",
+      "kind": "import",
+      "line": 15
+    },
+    {
+      "from": "frontend/app/(admin)/registrations/page.tsx",
+      "to": "frontend/providers/ToastProvider.tsx",
+      "kind": "import",
+      "line": 13
+    },
+    {
+      "from": "frontend/app/(admin)/registrations/page.tsx",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 17
+    },
+    {
+      "from": "frontend/app/(admin)/registrations/page.tsx",
+      "to": "frontend/utils/date.ts",
+      "kind": "import",
+      "line": 18
     },
     {
       "from": "frontend/app/(admin)/reports/page.tsx",
@@ -4202,6 +7136,12 @@
       "to": "frontend/lib/services/insightService.ts",
       "kind": "import",
       "line": 14
+    },
+    {
+      "from": "frontend/app/(admin)/reports/page.tsx",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 17
     },
     {
       "from": "frontend/app/(admin)/reports/page.tsx",
@@ -4300,100 +7240,172 @@
       "line": 16
     },
     {
-      "from": "frontend/app/(admin)/staff/page.tsx",
+      "from": "frontend/app/(admin)/verification/page.tsx",
       "to": "frontend/components/ui/Badge.tsx",
-      "kind": "import",
-      "line": 9
-    },
-    {
-      "from": "frontend/app/(admin)/staff/page.tsx",
-      "to": "frontend/components/ui/Button.tsx",
       "kind": "import",
       "line": 7
     },
     {
-      "from": "frontend/app/(admin)/staff/page.tsx",
+      "from": "frontend/app/(admin)/verification/page.tsx",
+      "to": "frontend/components/ui/Button.tsx",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "frontend/app/(admin)/verification/page.tsx",
       "to": "frontend/components/ui/Card.tsx",
       "kind": "import",
-      "line": 6
+      "line": 4
     },
     {
-      "from": "frontend/app/(admin)/staff/page.tsx",
+      "from": "frontend/app/(admin)/verification/page.tsx",
       "to": "frontend/components/ui/EmptyState.tsx",
-      "kind": "import",
-      "line": 12
-    },
-    {
-      "from": "frontend/app/(admin)/staff/page.tsx",
-      "to": "frontend/components/ui/Input.tsx",
       "kind": "import",
       "line": 8
     },
     {
-      "from": "frontend/app/(admin)/staff/page.tsx",
+      "from": "frontend/app/(admin)/verification/page.tsx",
       "to": "frontend/components/ui/Input.tsx",
       "kind": "import",
-      "line": 14
+      "line": 6
     },
     {
-      "from": "frontend/app/(admin)/staff/page.tsx",
+      "from": "frontend/app/(admin)/verification/page.tsx",
       "to": "frontend/components/ui/Modal.tsx",
       "kind": "import",
       "line": 10
     },
     {
-      "from": "frontend/app/(admin)/staff/page.tsx",
-      "to": "frontend/components/ui/PageHeader.tsx",
+      "from": "frontend/app/(admin)/verification/page.tsx",
+      "to": "frontend/components/ui/Pagination.tsx",
       "kind": "import",
-      "line": 5
+      "line": 11
     },
     {
-      "from": "frontend/app/(admin)/staff/page.tsx",
+      "from": "frontend/app/(admin)/verification/page.tsx",
       "to": "frontend/components/ui/Spinner.tsx",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "frontend/app/(admin)/verification/page.tsx",
+      "to": "frontend/components/ui/Table.tsx",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "frontend/app/(admin)/verification/page.tsx",
+      "to": "frontend/hooks/useAsync.ts",
+      "kind": "import",
+      "line": 14
+    },
+    {
+      "from": "frontend/app/(admin)/verification/page.tsx",
+      "to": "frontend/lib/apiClient.ts",
+      "kind": "import",
+      "line": 16
+    },
+    {
+      "from": "frontend/app/(admin)/verification/page.tsx",
+      "to": "frontend/lib/services/queueService.ts",
+      "kind": "import",
+      "line": 15
+    },
+    {
+      "from": "frontend/app/(admin)/verification/page.tsx",
+      "to": "frontend/providers/ToastProvider.tsx",
       "kind": "import",
       "line": 13
     },
     {
-      "from": "frontend/app/(admin)/staff/page.tsx",
+      "from": "frontend/app/(admin)/verification/page.tsx",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 17
+    },
+    {
+      "from": "frontend/app/(admin)/verification/page.tsx",
+      "to": "frontend/utils/date.ts",
+      "kind": "import",
+      "line": 19
+    },
+    {
+      "from": "frontend/app/(admin)/verification/page.tsx",
+      "to": "frontend/utils/money.ts",
+      "kind": "import",
+      "line": 18
+    },
+    {
+      "from": "frontend/app/(admin)/visitors/page.tsx",
+      "to": "frontend/components/ui/Badge.tsx",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "frontend/app/(admin)/visitors/page.tsx",
+      "to": "frontend/components/ui/Button.tsx",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "frontend/app/(admin)/visitors/page.tsx",
+      "to": "frontend/components/ui/Card.tsx",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "frontend/app/(admin)/visitors/page.tsx",
+      "to": "frontend/components/ui/EmptyState.tsx",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "frontend/app/(admin)/visitors/page.tsx",
+      "to": "frontend/components/ui/Input.tsx",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "frontend/app/(admin)/visitors/page.tsx",
+      "to": "frontend/components/ui/Pagination.tsx",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "frontend/app/(admin)/visitors/page.tsx",
+      "to": "frontend/components/ui/Spinner.tsx",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "frontend/app/(admin)/visitors/page.tsx",
       "to": "frontend/components/ui/Table.tsx",
       "kind": "import",
       "line": 11
     },
     {
-      "from": "frontend/app/(admin)/staff/page.tsx",
+      "from": "frontend/app/(admin)/visitors/page.tsx",
       "to": "frontend/hooks/useAsync.ts",
       "kind": "import",
-      "line": 16
+      "line": 12
     },
     {
-      "from": "frontend/app/(admin)/staff/page.tsx",
-      "to": "frontend/hooks/useDebounce.ts",
+      "from": "frontend/app/(admin)/visitors/page.tsx",
+      "to": "frontend/lib/services/orderService.ts",
       "kind": "import",
-      "line": 17
+      "line": 13
     },
     {
-      "from": "frontend/app/(admin)/staff/page.tsx",
-      "to": "frontend/lib/apiClient.ts",
-      "kind": "import",
-      "line": 19
-    },
-    {
-      "from": "frontend/app/(admin)/staff/page.tsx",
-      "to": "frontend/lib/services/khataService.ts",
-      "kind": "import",
-      "line": 18
-    },
-    {
-      "from": "frontend/app/(admin)/staff/page.tsx",
-      "to": "frontend/providers/ToastProvider.tsx",
+      "from": "frontend/app/(admin)/visitors/page.tsx",
+      "to": "frontend/utils/date.ts",
       "kind": "import",
       "line": 15
     },
     {
-      "from": "frontend/app/(admin)/staff/page.tsx",
-      "to": "frontend/utils/date.ts",
+      "from": "frontend/app/(admin)/visitors/page.tsx",
+      "to": "frontend/utils/money.ts",
       "kind": "import",
-      "line": 20
+      "line": 14
     },
     {
       "from": "frontend/app/(auth)/login/page.tsx",
@@ -4472,6 +7484,660 @@
       "to": "frontend/providers/ToastProvider.tsx",
       "kind": "import",
       "line": 9
+    },
+    {
+      "from": "frontend/app/(staff)/layout.tsx",
+      "to": "frontend/components/layout/ChangePasswordGate.tsx",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "frontend/app/(staff)/layout.tsx",
+      "to": "frontend/components/layout/StaffShell.tsx",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "frontend/app/(staff)/layout.tsx",
+      "to": "frontend/components/ui/Button.tsx",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "frontend/app/(staff)/layout.tsx",
+      "to": "frontend/components/ui/Spinner.tsx",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "frontend/app/(staff)/layout.tsx",
+      "to": "frontend/providers/AuthProvider.tsx",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "frontend/app/(staff)/staff/customers/page.tsx",
+      "to": "frontend/components/ui/Badge.tsx",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "frontend/app/(staff)/staff/customers/page.tsx",
+      "to": "frontend/components/ui/Button.tsx",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "frontend/app/(staff)/staff/customers/page.tsx",
+      "to": "frontend/components/ui/Card.tsx",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "frontend/app/(staff)/staff/customers/page.tsx",
+      "to": "frontend/components/ui/Input.tsx",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "frontend/app/(staff)/staff/customers/page.tsx",
+      "to": "frontend/components/ui/Modal.tsx",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "frontend/app/(staff)/staff/customers/page.tsx",
+      "to": "frontend/components/ui/Spinner.tsx",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "frontend/app/(staff)/staff/customers/page.tsx",
+      "to": "frontend/components/ui/StatCard.tsx",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "frontend/app/(staff)/staff/customers/page.tsx",
+      "to": "frontend/hooks/useAsync.ts",
+      "kind": "import",
+      "line": 13
+    },
+    {
+      "from": "frontend/app/(staff)/staff/customers/page.tsx",
+      "to": "frontend/hooks/useDebounce.ts",
+      "kind": "import",
+      "line": 14
+    },
+    {
+      "from": "frontend/app/(staff)/staff/customers/page.tsx",
+      "to": "frontend/lib/apiClient.ts",
+      "kind": "import",
+      "line": 17
+    },
+    {
+      "from": "frontend/app/(staff)/staff/customers/page.tsx",
+      "to": "frontend/lib/services/insightService.ts",
+      "kind": "import",
+      "line": 15
+    },
+    {
+      "from": "frontend/app/(staff)/staff/customers/page.tsx",
+      "to": "frontend/lib/services/queueService.ts",
+      "kind": "import",
+      "line": 16
+    },
+    {
+      "from": "frontend/app/(staff)/staff/customers/page.tsx",
+      "to": "frontend/providers/ToastProvider.tsx",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "frontend/app/(staff)/staff/customers/page.tsx",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 18
+    },
+    {
+      "from": "frontend/app/(staff)/staff/customers/page.tsx",
+      "to": "frontend/utils/date.ts",
+      "kind": "import",
+      "line": 20
+    },
+    {
+      "from": "frontend/app/(staff)/staff/customers/page.tsx",
+      "to": "frontend/utils/money.ts",
+      "kind": "import",
+      "line": 19
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/new/page.tsx",
+      "to": "frontend/components/ui/Badge.tsx",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/new/page.tsx",
+      "to": "frontend/components/ui/Button.tsx",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/new/page.tsx",
+      "to": "frontend/components/ui/Card.tsx",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/new/page.tsx",
+      "to": "frontend/components/ui/EmptyState.tsx",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/new/page.tsx",
+      "to": "frontend/components/ui/Input.tsx",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/new/page.tsx",
+      "to": "frontend/components/ui/Spinner.tsx",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/new/page.tsx",
+      "to": "frontend/hooks/useAsync.ts",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/new/page.tsx",
+      "to": "frontend/hooks/useDebounce.ts",
+      "kind": "import",
+      "line": 13
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/new/page.tsx",
+      "to": "frontend/lib/apiClient.ts",
+      "kind": "import",
+      "line": 17
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/new/page.tsx",
+      "to": "frontend/lib/services/insightService.ts",
+      "kind": "import",
+      "line": 15
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/new/page.tsx",
+      "to": "frontend/lib/services/operationService.ts",
+      "kind": "import",
+      "line": 14
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/new/page.tsx",
+      "to": "frontend/lib/services/orderService.ts",
+      "kind": "import",
+      "line": 16
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/new/page.tsx",
+      "to": "frontend/providers/ToastProvider.tsx",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/new/page.tsx",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 18
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/new/page.tsx",
+      "to": "frontend/utils/date.ts",
+      "kind": "import",
+      "line": 25
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/new/page.tsx",
+      "to": "frontend/utils/money.ts",
+      "kind": "import",
+      "line": 24
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/page.tsx",
+      "to": "frontend/components/ui/Badge.tsx",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/page.tsx",
+      "to": "frontend/components/ui/Button.tsx",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/page.tsx",
+      "to": "frontend/components/ui/Card.tsx",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/page.tsx",
+      "to": "frontend/components/ui/EmptyState.tsx",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/page.tsx",
+      "to": "frontend/components/ui/Input.tsx",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/page.tsx",
+      "to": "frontend/components/ui/Modal.tsx",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/page.tsx",
+      "to": "frontend/components/ui/Pagination.tsx",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/page.tsx",
+      "to": "frontend/components/ui/Spinner.tsx",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/page.tsx",
+      "to": "frontend/components/ui/Table.tsx",
+      "kind": "import",
+      "line": 13
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/page.tsx",
+      "to": "frontend/hooks/useAsync.ts",
+      "kind": "import",
+      "line": 15
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/page.tsx",
+      "to": "frontend/lib/apiClient.ts",
+      "kind": "import",
+      "line": 18
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/page.tsx",
+      "to": "frontend/lib/services/orderService.ts",
+      "kind": "import",
+      "line": 16
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/page.tsx",
+      "to": "frontend/lib/services/queueService.ts",
+      "kind": "import",
+      "line": 17
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/page.tsx",
+      "to": "frontend/providers/ToastProvider.tsx",
+      "kind": "import",
+      "line": 14
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/page.tsx",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 19
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/page.tsx",
+      "to": "frontend/utils/date.ts",
+      "kind": "import",
+      "line": 21
+    },
+    {
+      "from": "frontend/app/(staff)/staff/orders/page.tsx",
+      "to": "frontend/utils/money.ts",
+      "kind": "import",
+      "line": 20
+    },
+    {
+      "from": "frontend/app/(staff)/staff/page.tsx",
+      "to": "frontend/components/ui/Badge.tsx",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "frontend/app/(staff)/staff/page.tsx",
+      "to": "frontend/components/ui/Button.tsx",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "frontend/app/(staff)/staff/page.tsx",
+      "to": "frontend/components/ui/Card.tsx",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "frontend/app/(staff)/staff/page.tsx",
+      "to": "frontend/components/ui/EmptyState.tsx",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "frontend/app/(staff)/staff/page.tsx",
+      "to": "frontend/components/ui/Spinner.tsx",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "frontend/app/(staff)/staff/page.tsx",
+      "to": "frontend/components/ui/StatCard.tsx",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "frontend/app/(staff)/staff/page.tsx",
+      "to": "frontend/components/ui/Table.tsx",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "frontend/app/(staff)/staff/page.tsx",
+      "to": "frontend/hooks/useAsync.ts",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "frontend/app/(staff)/staff/page.tsx",
+      "to": "frontend/lib/services/orderService.ts",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "frontend/app/(staff)/staff/page.tsx",
+      "to": "frontend/utils/date.ts",
+      "kind": "import",
+      "line": 14
+    },
+    {
+      "from": "frontend/app/(staff)/staff/page.tsx",
+      "to": "frontend/utils/money.ts",
+      "kind": "import",
+      "line": 13
+    },
+    {
+      "from": "frontend/app/(staff)/staff/payments/new/page.tsx",
+      "to": "frontend/components/ui/Button.tsx",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "frontend/app/(staff)/staff/payments/new/page.tsx",
+      "to": "frontend/components/ui/Card.tsx",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "frontend/app/(staff)/staff/payments/new/page.tsx",
+      "to": "frontend/components/ui/Input.tsx",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "frontend/app/(staff)/staff/payments/new/page.tsx",
+      "to": "frontend/components/ui/Spinner.tsx",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "frontend/app/(staff)/staff/payments/new/page.tsx",
+      "to": "frontend/hooks/useAsync.ts",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "frontend/app/(staff)/staff/payments/new/page.tsx",
+      "to": "frontend/hooks/useDebounce.ts",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "frontend/app/(staff)/staff/payments/new/page.tsx",
+      "to": "frontend/lib/apiClient.ts",
+      "kind": "import",
+      "line": 13
+    },
+    {
+      "from": "frontend/app/(staff)/staff/payments/new/page.tsx",
+      "to": "frontend/lib/services/insightService.ts",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "frontend/app/(staff)/staff/payments/new/page.tsx",
+      "to": "frontend/lib/services/operationService.ts",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "frontend/app/(staff)/staff/payments/new/page.tsx",
+      "to": "frontend/providers/ToastProvider.tsx",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "frontend/app/(staff)/staff/payments/new/page.tsx",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 14
+    },
+    {
+      "from": "frontend/app/(staff)/staff/payments/new/page.tsx",
+      "to": "frontend/utils/date.ts",
+      "kind": "import",
+      "line": 15
+    },
+    {
+      "from": "frontend/app/(staff)/staff/payments/new/page.tsx",
+      "to": "frontend/utils/money.ts",
+      "kind": "import",
+      "line": 16
+    },
+    {
+      "from": "frontend/app/(staff)/staff/requests/page.tsx",
+      "to": "frontend/components/ui/Badge.tsx",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "frontend/app/(staff)/staff/requests/page.tsx",
+      "to": "frontend/components/ui/Button.tsx",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "frontend/app/(staff)/staff/requests/page.tsx",
+      "to": "frontend/components/ui/Card.tsx",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "frontend/app/(staff)/staff/requests/page.tsx",
+      "to": "frontend/components/ui/ConfirmDialog.tsx",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "frontend/app/(staff)/staff/requests/page.tsx",
+      "to": "frontend/components/ui/EmptyState.tsx",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "frontend/app/(staff)/staff/requests/page.tsx",
+      "to": "frontend/components/ui/Pagination.tsx",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "frontend/app/(staff)/staff/requests/page.tsx",
+      "to": "frontend/components/ui/Spinner.tsx",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "frontend/app/(staff)/staff/requests/page.tsx",
+      "to": "frontend/components/ui/Table.tsx",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "frontend/app/(staff)/staff/requests/page.tsx",
+      "to": "frontend/hooks/useAsync.ts",
+      "kind": "import",
+      "line": 14
+    },
+    {
+      "from": "frontend/app/(staff)/staff/requests/page.tsx",
+      "to": "frontend/lib/apiClient.ts",
+      "kind": "import",
+      "line": 16
+    },
+    {
+      "from": "frontend/app/(staff)/staff/requests/page.tsx",
+      "to": "frontend/lib/services/queueService.ts",
+      "kind": "import",
+      "line": 15
+    },
+    {
+      "from": "frontend/app/(staff)/staff/requests/page.tsx",
+      "to": "frontend/providers/ToastProvider.tsx",
+      "kind": "import",
+      "line": 13
+    },
+    {
+      "from": "frontend/app/(staff)/staff/requests/page.tsx",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 17
+    },
+    {
+      "from": "frontend/app/(staff)/staff/requests/page.tsx",
+      "to": "frontend/utils/date.ts",
+      "kind": "import",
+      "line": 19
+    },
+    {
+      "from": "frontend/app/(staff)/staff/requests/page.tsx",
+      "to": "frontend/utils/money.ts",
+      "kind": "import",
+      "line": 18
+    },
+    {
+      "from": "frontend/app/(staff)/staff/visitor/page.tsx",
+      "to": "frontend/components/ui/Badge.tsx",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "frontend/app/(staff)/staff/visitor/page.tsx",
+      "to": "frontend/components/ui/Button.tsx",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "frontend/app/(staff)/staff/visitor/page.tsx",
+      "to": "frontend/components/ui/Card.tsx",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "frontend/app/(staff)/staff/visitor/page.tsx",
+      "to": "frontend/components/ui/EmptyState.tsx",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "frontend/app/(staff)/staff/visitor/page.tsx",
+      "to": "frontend/components/ui/Input.tsx",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "frontend/app/(staff)/staff/visitor/page.tsx",
+      "to": "frontend/components/ui/Pagination.tsx",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "frontend/app/(staff)/staff/visitor/page.tsx",
+      "to": "frontend/components/ui/Spinner.tsx",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "frontend/app/(staff)/staff/visitor/page.tsx",
+      "to": "frontend/components/ui/Table.tsx",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "frontend/app/(staff)/staff/visitor/page.tsx",
+      "to": "frontend/hooks/useAsync.ts",
+      "kind": "import",
+      "line": 13
+    },
+    {
+      "from": "frontend/app/(staff)/staff/visitor/page.tsx",
+      "to": "frontend/lib/apiClient.ts",
+      "kind": "import",
+      "line": 16
+    },
+    {
+      "from": "frontend/app/(staff)/staff/visitor/page.tsx",
+      "to": "frontend/lib/services/operationService.ts",
+      "kind": "import",
+      "line": 14
+    },
+    {
+      "from": "frontend/app/(staff)/staff/visitor/page.tsx",
+      "to": "frontend/lib/services/orderService.ts",
+      "kind": "import",
+      "line": 15
+    },
+    {
+      "from": "frontend/app/(staff)/staff/visitor/page.tsx",
+      "to": "frontend/providers/ToastProvider.tsx",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "frontend/app/(staff)/staff/visitor/page.tsx",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 17
+    },
+    {
+      "from": "frontend/app/(staff)/staff/visitor/page.tsx",
+      "to": "frontend/utils/date.ts",
+      "kind": "import",
+      "line": 19
+    },
+    {
+      "from": "frontend/app/(staff)/staff/visitor/page.tsx",
+      "to": "frontend/utils/money.ts",
+      "kind": "import",
+      "line": 18
     },
     {
       "from": "frontend/app/layout.tsx",
@@ -4486,16 +8152,112 @@
       "line": 3
     },
     {
+      "from": "frontend/components/khata/AccountSearch.tsx",
+      "to": "frontend/components/ui/Badge.tsx",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "frontend/components/khata/AccountSearch.tsx",
+      "to": "frontend/components/ui/Card.tsx",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "frontend/components/khata/AccountSearch.tsx",
+      "to": "frontend/components/ui/Spinner.tsx",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "frontend/components/khata/AccountSearch.tsx",
+      "to": "frontend/hooks/useAsync.ts",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "frontend/components/khata/AccountSearch.tsx",
+      "to": "frontend/hooks/useDebounce.ts",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "from": "frontend/components/khata/AccountSearch.tsx",
+      "to": "frontend/lib/services/insightService.ts",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "frontend/components/khata/AccountSearch.tsx",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "from": "frontend/components/khata/AccountSearch.tsx",
+      "to": "frontend/utils/money.ts",
+      "kind": "import",
+      "line": 13
+    },
+    {
       "from": "frontend/components/layout/AdminShell.tsx",
       "to": "frontend/providers/AuthProvider.tsx",
       "kind": "import",
-      "line": 24
+      "line": 29
     },
     {
       "from": "frontend/components/layout/AdminShell.tsx",
       "to": "frontend/utils/cn.ts",
       "kind": "import",
-      "line": 23
+      "line": 28
+    },
+    {
+      "from": "frontend/components/layout/ChangePasswordGate.tsx",
+      "to": "frontend/components/ui/Button.tsx",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "frontend/components/layout/ChangePasswordGate.tsx",
+      "to": "frontend/components/ui/Input.tsx",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "frontend/components/layout/ChangePasswordGate.tsx",
+      "to": "frontend/lib/apiClient.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "frontend/components/layout/ChangePasswordGate.tsx",
+      "to": "frontend/lib/services/authService.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "frontend/components/layout/ChangePasswordGate.tsx",
+      "to": "frontend/providers/AuthProvider.tsx",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "from": "frontend/components/layout/ChangePasswordGate.tsx",
+      "to": "frontend/providers/ToastProvider.tsx",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "from": "frontend/components/layout/StaffShell.tsx",
+      "to": "frontend/providers/AuthProvider.tsx",
+      "kind": "import",
+      "line": 15
+    },
+    {
+      "from": "frontend/components/layout/StaffShell.tsx",
+      "to": "frontend/utils/cn.ts",
+      "kind": "import",
+      "line": 14
     },
     {
       "from": "frontend/components/ui/Badge.tsx",
@@ -4531,7 +8293,13 @@
       "from": "frontend/components/ui/Input.tsx",
       "to": "frontend/utils/cn.ts",
       "kind": "import",
-      "line": 2
+      "line": 3
+    },
+    {
+      "from": "frontend/components/ui/Input.tsx",
+      "to": "frontend/utils/date.ts",
+      "kind": "import",
+      "line": 5
     },
     {
       "from": "frontend/components/ui/PageHeader.tsx",
@@ -4550,6 +8318,18 @@
       "to": "frontend/types/api.ts",
       "kind": "import",
       "line": 4
+    },
+    {
+      "from": "frontend/components/ui/SearchableSelect.tsx",
+      "to": "frontend/components/ui/Input.tsx",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "frontend/components/ui/SearchableSelect.tsx",
+      "to": "frontend/utils/cn.ts",
+      "kind": "import",
+      "line": 6
     },
     {
       "from": "frontend/components/ui/Spinner.tsx",
@@ -4576,6 +8356,24 @@
       "line": 4
     },
     {
+      "from": "frontend/lib/services/analyticsService.ts",
+      "to": "frontend/lib/apiClient.ts",
+      "kind": "import",
+      "line": 1
+    },
+    {
+      "from": "frontend/lib/services/analyticsService.ts",
+      "to": "frontend/lib/services/base.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "frontend/lib/services/analyticsService.ts",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
       "from": "frontend/lib/services/authService.ts",
       "to": "frontend/lib/apiClient.ts",
       "kind": "import",
@@ -4673,6 +8471,60 @@
     },
     {
       "from": "frontend/lib/services/operationService.ts",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "frontend/lib/services/orderService.ts",
+      "to": "frontend/lib/apiClient.ts",
+      "kind": "import",
+      "line": 1
+    },
+    {
+      "from": "frontend/lib/services/orderService.ts",
+      "to": "frontend/lib/services/base.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "frontend/lib/services/orderService.ts",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "frontend/lib/services/queueService.ts",
+      "to": "frontend/lib/apiClient.ts",
+      "kind": "import",
+      "line": 1
+    },
+    {
+      "from": "frontend/lib/services/queueService.ts",
+      "to": "frontend/lib/services/base.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "frontend/lib/services/queueService.ts",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "frontend/lib/services/staffUserService.ts",
+      "to": "frontend/lib/apiClient.ts",
+      "kind": "import",
+      "line": 1
+    },
+    {
+      "from": "frontend/lib/services/staffUserService.ts",
+      "to": "frontend/lib/services/base.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "frontend/lib/services/staffUserService.ts",
       "to": "frontend/types/api.ts",
       "kind": "import",
       "line": 3
@@ -4712,13 +8564,13 @@
       "to": "frontend/utils/cn.ts",
       "kind": "import",
       "line": 4
+    },
+    {
+      "from": "frontend/utils/batchDraft.ts",
+      "to": "frontend/types/api.ts",
+      "kind": "import",
+      "line": 1
     }
   ],
-  "unresolvedLocalImports": [
-    {
-      "from": "backend/src/services/period.service.ts",
-      "specifier": "../utils/date",
-      "line": 2
-    }
-  ]
+  "unresolvedLocalImports": []
 }

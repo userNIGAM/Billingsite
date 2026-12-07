@@ -1,6 +1,8 @@
-import { forwardRef, useId, useState } from 'react';
+import { forwardRef, useEffect, useId, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import { cn } from '../../utils/cn';
+import NepaliDate from 'nepali-date-converter';
+import { todayBusinessDate } from '../../utils/date';
 
 export interface FieldProps {
   label?: string;
@@ -55,6 +57,21 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const inputType = isPassword && showPasswordToggle
     ? passwordVisible ? 'text' : 'password'
     : type;
+  if (type === 'date') {
+    return (
+      <BSDateInput
+        {...rest}
+        ref={ref}
+        label={label}
+        hint={hint}
+        error={error}
+        required={required}
+        className={className}
+        value={value}
+        onChange={rest.onChange}
+      />
+    );
+  }
   return (
     <Field label={label} htmlFor={inputId} hint={hint} error={error} required={required} className={className}>
       <div className="relative">
@@ -78,6 +95,92 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           >
             {passwordVisible ? <EyeOff size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}
           </button>
+        ) : null}
+      </div>
+    </Field>
+  );
+});
+
+const BSDateInput = forwardRef<HTMLInputElement, InputProps>(function BSDateInput(
+  { label, hint, error, required, className, value, onChange, ...rest },
+  ref
+) {
+  const current = typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
+    ? value
+    : todayBusinessDate();
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState(typeof value === 'string' ? value : '');
+  const [cursor, setCursor] = useState(() => new NepaliDate(current));
+
+  useEffect(() => {
+    setDraft(typeof value === 'string' ? value : '');
+    if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+      try { setCursor(new NepaliDate(value)); } catch { /* validation remains server-side */ }
+    }
+  }, [value]);
+
+  const emit = (next: string) => {
+    setDraft(next);
+    onChange?.({ target: { value: next } } as React.ChangeEvent<HTMLInputElement>);
+  };
+  const year = cursor.getYear();
+  const month = cursor.getMonth();
+  const first = new NepaliDate(year, month, 1);
+  const last = new NepaliDate(year, month + 1, 1);
+  last.setDate(0);
+  const days = Array.from({ length: last.getDate() }, (_, index) => index + 1);
+  const blanks = Array.from({ length: first.getDay() });
+
+  return (
+    <Field label={label} hint={hint ?? 'Bikram Sambat date'} error={error} required={required} className={className}>
+      <div className="relative">
+        <input
+          {...rest}
+          ref={ref}
+          type="text"
+          inputMode="numeric"
+          value={draft}
+          required={required}
+          placeholder="YYYY-MM-DD"
+          aria-invalid={error ? true : undefined}
+          className={cn(BASE_CONTROL, error && 'border-red-500 focus:ring-red-100')}
+          onChange={(event) => setDraft(event.target.value)}
+          onBlur={() => {
+            if (/^\d{4}-\d{2}-\d{2}$/.test(draft)) emit(draft);
+          }}
+          onFocus={() => setOpen(true)}
+        />
+        {open ? (
+          <div className="absolute z-30 mt-1 w-72 rounded-lg border border-gray-200 bg-white p-3 shadow-lg">
+            <div className="mb-2 flex items-center justify-between">
+              <button type="button" className="px-2 text-gray-500" onClick={() => { const next = new NepaliDate(year, month - 1, 1); setCursor(next); }}>‹</button>
+              <span className="text-sm font-semibold">{cursor.format('MMMM YYYY')}</span>
+              <button type="button" className="px-2 text-gray-500" onClick={() => { const next = new NepaliDate(year, month + 1, 1); setCursor(next); }}>›</button>
+            </div>
+            <div className="grid grid-cols-7 gap-1 text-center text-[10px] text-gray-400">
+              {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((day) => <span key={day}>{day}</span>)}
+            </div>
+            <div className="mt-1 grid grid-cols-7 gap-1">
+              {blanks.map((_, index) => <span key={`blank-${index}`} />)}
+              {days.map((day) => {
+                const selected = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                return (
+                  <button
+                    key={selected}
+                    type="button"
+                    className={cn('rounded p-1 text-xs hover:bg-brand-50', draft === selected && 'bg-brand-600 text-white')}
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => { emit(selected); setOpen(false); }}
+                  >
+                    {day}
+                  </button>
+                );
+              })}
+            </div>
+            <button type="button" className="mt-2 w-full text-xs text-brand-700" onClick={() => { emit(todayBusinessDate()); setOpen(false); }}>
+              Today
+            </button>
+          </div>
         ) : null}
       </div>
     </Field>

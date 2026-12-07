@@ -4,7 +4,6 @@ import { sendSuccess } from '../utils/response';
 import {
   salesReport,
   expenseReport,
-  profitLossReport,
   customersReport,
   itemsReport,
   officesReport,
@@ -22,14 +21,6 @@ export const sales = asyncHandler(async (req: Request, res: Response) => {
 
 export const expenses = asyncHandler(async (req: Request, res: Response) => {
   const data = await expenseReport({
-    from: req.query.from as string | undefined,
-    to: req.query.to as string | undefined,
-  });
-  sendSuccess(res, data);
-});
-
-export const profitLoss = asyncHandler(async (req: Request, res: Response) => {
-  const data = await profitLossReport({
     from: req.query.from as string | undefined,
     to: req.query.to as string | undefined,
   });

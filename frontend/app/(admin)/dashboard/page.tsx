@@ -39,8 +39,6 @@ export default function DashboardPage() {
   }
 
   const d = overview.data;
-  const p = d.profitLoss;
-  const hasRevenue = p.revenuePaisa > 0;
   const hasWeekActivity = d.salesExpenseSeries.some((point) => point.salesPaisa > 0 || point.expensePaisa > 0);
   const maxSeries = Math.max(...d.salesExpenseSeries.map((s) => Math.max(s.salesPaisa, s.expensePaisa)), 1);
 
@@ -107,42 +105,6 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-        <Card>
-          <CardHeader
-            title="Profit &amp; Loss (this month)"
-            subtitle={
-              !hasRevenue
-                ? 'No sales have been recorded this month.'
-                : p.grossProfitEstimated
-                ? `Estimated — only ${p.costCoveragePct}% of revenue has a known cost price`
-                : 'All revenue has cost prices on record.'
-            }
-            action={
-              !hasRevenue
-                ? <Badge tone="gray">No data</Badge>
-                : p.grossProfitEstimated
-                  ? <Badge tone="amber">Estimated</Badge>
-                  : <Badge tone="green">Complete</Badge>
-            }
-          />
-          <CardBody>
-            <dl className="grid grid-cols-2 gap-y-2 text-sm">
-              <dt className="text-gray-500">Revenue (accrual)</dt>
-              <dd className="text-right tabular-nums text-gray-900">{formatNPR(p.revenuePaisa)}</dd>
-              <dt className="text-gray-500">COGS</dt>
-              <dd className="text-right tabular-nums text-gray-900">{formatNPR(p.cogsPaisa)}</dd>
-              <dt className="text-gray-500">Gross profit</dt>
-              <dd className="text-right tabular-nums font-medium text-gray-900">{formatNPR(p.grossProfitPaisa)}</dd>
-              <dt className="text-gray-500">Operating expenses</dt>
-              <dd className="text-right tabular-nums text-gray-900">{formatNPR(p.operatingExpensePaisa)}</dd>
-              <dt className="text-gray-500">Net profit</dt>
-              <dd className="text-right tabular-nums font-semibold text-brand-700">{formatNPR(p.netProfitPaisa)}</dd>
-              <dt className="text-gray-500">Cash surplus</dt>
-              <dd className="text-right tabular-nums text-gray-900">{formatNPR(p.cashSurplusPaisa)}</dd>
-            </dl>
-          </CardBody>
-        </Card>
-
         <Card>
           <CardHeader title="Sales &amp; Expenses" subtitle="Last 7 days" />
           <CardBody>

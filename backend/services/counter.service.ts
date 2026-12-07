@@ -1,5 +1,5 @@
 import { Counter } from '../models/counter.model';
-import { businessNow } from '../utils/date';
+import { todayBusinessDate } from '../utils/date';
 
 async function nextSequence(key: string): Promise<number> {
   const counter = await Counter.findByIdAndUpdate(
@@ -15,21 +15,21 @@ export function nextKhataCode(): Promise<string> {
 }
 
 export function nextTransactionCode(): Promise<string> {
-  const year = businessNow().year();
+  const year = todayBusinessDate().slice(0, 4);
   return nextSequence(`tx-${year}`).then(
     (seq) => `TX-${year}-${String(seq).padStart(6, '0')}`
   );
 }
 
 export function nextBillNumber(): Promise<string> {
-  const year = businessNow().year();
+  const year = todayBusinessDate().slice(0, 4);
   return nextSequence(`bill-${year}`).then(
     (seq) => `INV-${year}-${String(seq).padStart(6, '0')}`
   );
 }
 
 export function nextPaymentCode(): Promise<string> {
-  const year = businessNow().year();
+  const year = todayBusinessDate().slice(0, 4);
   return nextSequence(`pay-${year}`).then(
     (seq) => `PAY-${year}-${String(seq).padStart(6, '0')}`
   );
@@ -41,28 +41,28 @@ export function nextStaffCode(): Promise<string> {
 }
 
 export function nextOrderCode(): Promise<string> {
-  const year = businessNow().year();
+  const year = todayBusinessDate().slice(0, 4);
   return nextSequence(`order-${year}`).then(
     (seq) => `ORD-${year}-${String(seq).padStart(6, '0')}`
   );
 }
 
 export function nextPaymentRequestCode(): Promise<string> {
-  const year = businessNow().year();
+  const year = todayBusinessDate().slice(0, 4);
   return nextSequence(`prq-${year}`).then(
     (seq) => `PRQ-${year}-${String(seq).padStart(6, '0')}`
   );
 }
 
 export function nextCustomerRequestCode(): Promise<string> {
-  const year = businessNow().year();
+  const year = todayBusinessDate().slice(0, 4);
   return nextSequence(`crq-${year}`).then(
     (seq) => `CRQ-${year}-${String(seq).padStart(6, '0')}`
   );
 }
 
 export function nextVisitCode(): Promise<string> {
-  const year = businessNow().year();
+  const year = todayBusinessDate().slice(0, 4);
   return nextSequence(`tv-${year}`).then(
     (seq) => `TV-${year}-${String(seq).padStart(6, '0')}`
   );

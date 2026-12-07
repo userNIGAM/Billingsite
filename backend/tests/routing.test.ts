@@ -53,7 +53,6 @@ describe('portal list routes: mounting, contract and validation', () => {
       name: 'Route Tea',
       category: 'Drinks',
       sellingPricePaisa: 3000,
-      costPricePaisa: 1200,
     });
     expect(tea.status).toBe(201);
     teaId = data(tea).item._id;
@@ -117,7 +116,7 @@ describe('portal list routes: mounting, contract and validation', () => {
     });
 
     it('answers a run with no matching records with an empty page, not a 404', async () => {
-      const empty = await admin.get('/api/visitor-orders?from=2000-01-01&to=2000-01-31');
+      const empty = await admin.get('/api/visitor-orders?from=2080-01-01&to=2080-01-31');
       expect(empty.status).toBe(200);
       expect(rows(empty)).toEqual([]);
       expect(empty.body.meta.total).toBe(0);
@@ -220,7 +219,7 @@ describe('portal list routes: mounting, contract and validation', () => {
       expect(rows(inside).map((r: Record<string, unknown>) => r._id)).toContain(order._id);
       expect(inside.body.meta.total).toBe(1);
 
-      const outside = await admin.get('/api/visitor-orders?from=2001-01-01&to=2001-12-31');
+      const outside = await admin.get('/api/visitor-orders?from=2081-01-01&to=2081-12-31');
       expect(rows(outside)).toEqual([]);
     });
   });

@@ -7,7 +7,6 @@ const stockMovementSchema = new Schema(
     inventoryItemId: { type: Schema.Types.ObjectId, ref: 'InventoryItem', required: true },
     type: { type: String, enum: STOCK_MOVE_TYPES, required: true },
     quantity: { type: Number, required: true }, // positive for PURCHASE, negative for USAGE
-    unitCostPaisa: { type: Number, default: null, min: 0 },
     businessDate: { type: String, required: true },
     expenseId: { type: Schema.Types.ObjectId, ref: 'Expense', default: null }, // E-21 linkage
     note: { type: String, default: '', maxlength: 300 },

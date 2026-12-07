@@ -52,7 +52,6 @@ describe('half / full plate serving sizes', () => {
       name: 'Serving Tea',
       category: 'Drinks',
       sellingPricePaisa: 2500,
-      costPricePaisa: 1000,
     });
     expect(tea.status).toBe(201);
     teaId = tea.body.data.item._id;
@@ -63,7 +62,6 @@ describe('half / full plate serving sizes', () => {
       servingMode: 'HALF_AND_FULL',
       sellingPricePaisa: 3000,
       halfPlatePricePaisa: 1800,
-      costPricePaisa: 1200,
     });
     expect(combo.status).toBe(201);
     comboId = combo.body.data.item._id;
@@ -76,7 +74,6 @@ describe('half / full plate serving sizes', () => {
       servingMode: 'HALF_AND_FULL',
       sellingPricePaisa: 2000,
       halfPlatePricePaisa: 2000,
-      costPricePaisa: 500,
     });
     expect(twin.status).toBe(201);
     twinId = twin.body.data.item._id;
@@ -402,7 +399,6 @@ describe('half / full plate serving sizes', () => {
         name: 'Coca Cola',
         category: 'Cold Drinks',
         unit: 'bottle',
-        costPricePaisa: 1500,
         servings: [
           { label: '250 ml', unit: 'ml', pricePaisa: 2500 },
           { label: '500 ml', unit: 'ml', pricePaisa: 4000 },
@@ -432,7 +428,6 @@ describe('half / full plate serving sizes', () => {
       const res = await agent.post('/api/items').send({
         name: 'Dup Drink',
         category: 'Cold Drinks',
-        costPricePaisa: 1000,
         servings: [
           { label: '500 ml', unit: 'ml', pricePaisa: 3000 },
           { label: '500 ml', unit: 'ml', pricePaisa: 3500 },
@@ -513,7 +508,6 @@ describe('half / full plate serving sizes', () => {
       const created = await agent.post('/api/items').send({
         name: 'Updatable Drink',
         category: 'Cold Drinks',
-        costPricePaisa: 500,
         servings: [{ label: 'Small', unit: 'cup', pricePaisa: 1000 }],
       });
       expect(created.status).toBe(201);

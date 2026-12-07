@@ -36,7 +36,6 @@ const dailyConsumptionSchema = new Schema({
   servingUnit: { type: String, default: '', trim: true, maxlength: 30 },
   servingSize: { type: String, enum: ['HALF', 'FULL'], default: 'FULL' },
   unitPricePaisa: { type: Number, required: true, min: 0 },
-  unitCostPaisa: { type: Number, default: null, min: 0 },
   businessDate: { type: String, required: true },
   quantity: { type: Number, default: 0 },
   totalPaisa: { type: Number, default: 0 },

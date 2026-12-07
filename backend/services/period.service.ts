@@ -1,13 +1,16 @@
-import dayjs from 'dayjs';
-import { isBeforeOrEqual, todayBusinessDate } from '../utils/date';
+import {
+  addDays,
+  endOfMonthDate,
+  isBeforeOrEqual,
+  monthKey,
+  startOfMonthDate,
+  todayBusinessDate,
+  validateDateStr,
+} from '../utils/date';
 
 export interface BillingPeriod {
   periodStart: string;
   periodEnd: string;
-}
-
-function pad(n: number): string {
-  return String(n).padStart(2, '0');
 }
 
 /**
@@ -25,16 +28,19 @@ export function periodContaining(
   khataEndDate: string | null,
   refDate: string = todayBusinessDate()
 ): BillingPeriod | null {
-  const ref = dayjs(refDate, 'YYYY-MM-DD', true);
-  if (!ref.isValid()) throw new Error('Invalid reference date');
+  if (!validateDateStr(refDate)) throw new Error('Invalid reference BS date');
+  if (!validateDateStr(khataStartDate)) throw new Error('Invalid khata BS start date');
+  if (khataEndDate && !validateDateStr(khataEndDate)) throw new Error('Invalid khata BS end date');
 
-  let startCandidate = dayjs(`${ref.format('YYYY-MM')}-${pad(billingStartDay)}`, 'YYYY-MM-DD', true);
-  if (startCandidate.isAfter(ref)) {
-    startCandidate = startCandidate.subtract(1, 'month');
+  const refMonth = monthKey(refDate);
+  let periodStart = `${refMonth}-${String(billingStartDay).padStart(2, '0')}`;
+  if (periodStart > refDate) {
+    const previousMonth = addDays(startOfMonthDate(refMonth), -1);
+    periodStart = `${monthKey(previousMonth)}-${String(billingStartDay).padStart(2, '0')}`;
   }
-
-  let periodStart = startCandidate.format('YYYY-MM-DD');
-  let periodEnd = startCandidate.add(1, 'month').subtract(1, 'day').format('YYYY-MM-DD');
+  const nextMonthStart = addDays(endOfMonthDate(monthKey(periodStart)), 1);
+  const nextPeriodStart = `${monthKey(nextMonthStart)}-${String(billingStartDay).padStart(2, '0')}`;
+  let periodEnd = addDays(nextPeriodStart, -1);
 
   // Clamp to the khata's own start/end dates.
   if (isBeforeOrEqual(periodStart, khataStartDate)) {
@@ -67,9 +73,7 @@ export function previousPeriod(
   khataEndDate: string | null,
   refDate: string = todayBusinessDate()
 ): BillingPeriod | null {
-  const ref = dayjs(refDate, 'YYYY-MM-DD', true);
-  const previousMonthRef = ref.subtract(1, 'month').format('YYYY-MM-DD');
-  return periodContaining(billingStartDay, khataStartDate, khataEndDate, previousMonthRef);
+  return periodContaining(billingStartDay, khataStartDate, khataEndDate, addDays(refDate, -1));
 }
 
 export interface PeriodWindowInput {
@@ -81,13 +85,13 @@ export interface PeriodWindowInput {
 /** Full 12-period sweep helper for reports (startDate → today). */
 export function periodsSinceStart(input: PeriodWindowInput): BillingPeriod[] {
   const out: BillingPeriod[] = [];
-  let start = dayjs(`${dayjs(input.startDate, 'YYYY-MM-DD').format('YYYY-MM')}-01`, 'YYYY-MM-DD');
-  const today = dayjs(todayBusinessDate(), 'YYYY-MM-DD');
+  let start = startOfMonthDate(monthKey(input.startDate));
+  const today = todayBusinessDate();
   let guard = 0;
-  while (!start.isAfter(today) && guard < 36) {
-    const period = periodContaining(input.billingStartDay, input.startDate, input.endDate, start.format('YYYY-MM-DD'));
+  while (start <= today && guard < 36) {
+    const period = periodContaining(input.billingStartDay, input.startDate, input.endDate, start);
     if (period) out.push(period);
-    start = start.add(1, 'month');
+    start = addDays(endOfMonthDate(monthKey(start)), 1);
     guard += 1;
   }
   return out;

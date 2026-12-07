@@ -86,7 +86,6 @@ export default function ItemsPage() {
                   <Th>Name</Th>
                   <Th>Category</Th>
                   <Th>Serving sizes</Th>
-                  <Th align="right">Cost</Th>
                   <Th>Status</Th>
                   <Th align="right"> </Th>
                 </Tr>
@@ -106,7 +105,6 @@ export default function ItemsPage() {
                         ))}
                       </div>
                     </Td>
-                    <Td align="right">{item.costPricePaisa != null ? formatNPR(item.costPricePaisa) : '—'}</Td>
                     <Td><Badge tone={item.isActive ? 'green' : 'red'}>{item.isActive ? 'ACTIVE' : 'INACTIVE'}</Badge></Td>
                     <Td align="right">
                       <div className="flex justify-end gap-1">
@@ -172,7 +170,6 @@ function ItemModal({
         }))
       : [{ label: 'Full Plate', unit: 'plate', price: '' }]
   );
-  const [cost, setCost] = useState(item?.costPricePaisa != null ? String(paisaToRupees(item.costPricePaisa)) : '');
   const [description, setDescription] = useState(item?.description ?? '');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -224,7 +221,6 @@ function ItemModal({
       name: name.trim(),
       category: category.trim(),
       servings,
-      costPricePaisa: cost.trim() === '' ? null : rupeesToPaisa(Number(cost)),
       description: description.trim() || undefined,
     };
     try {
@@ -258,14 +254,6 @@ function ItemModal({
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Input label="Name" required value={name} onChange={(e) => setName(e.target.value)} className="sm:col-span-2" />
         <Input label="Category" value={category} onChange={(e) => setCategory(e.target.value)} />
-        <Input
-          label="Cost price (NPR)"
-          type="number"
-          step="0.01"
-          hint="Optional — used for profit estimates."
-          value={cost}
-          onChange={(e) => setCost(e.target.value)}
-        />
       </div>
 
       <div className="mt-4 flex flex-col gap-2">

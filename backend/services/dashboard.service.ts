@@ -7,11 +7,10 @@ import { Khata } from '../models/khata.model';
 import { ConsumptionTransaction } from '../models/consumptionTransaction.model';
 import { TemporaryVisitorOrder } from '../models/temporaryVisitorOrder.model';
 import { allOpeningBalancePaisa, unbilledOpeningByKhata } from './opening.service';
-import { businessNow, startOfMonthDate, endOfMonthDate, todayBusinessDate, dateSeries } from '../utils/date';
+import { startOfMonthDate, endOfMonthDate, todayBusinessDate, dateSeries, addDays, monthKey } from '../utils/date';
 
 function monthRange() {
-  const now = businessNow();
-  const key = now.format('YYYY-MM');
+  const key = monthKey();
   return { from: startOfMonthDate(key), to: endOfMonthDate(key) };
 }
 
@@ -89,7 +88,6 @@ async function topItems(from: string, to: string, limit = 5) {
         servingSize: { $first: { $ifNull: ['$servingSize', 'FULL'] } },
         quantity: { $sum: '$quantity' },
         revenue: { $sum: '$totalPaisa' },
-        cost: { $sum: { $multiply: [{ $ifNull: ['$unitCostPaisa', 0] }, '$quantity'] } },
       },
     },
     { $sort: { revenue: -1 } },
@@ -101,7 +99,7 @@ async function topItems(from: string, to: string, limit = 5) {
 export async function dashboardSummary() {
   const today = todayBusinessDate();
   const { from, to } = monthRange();
-  const weekStart = businessNow().subtract(6, 'day').format('YYYY-MM-DD');
+  const weekStart = addDays(today, -6);
 
   const [
     todaySales,
@@ -118,7 +116,6 @@ export async function dashboardSummary() {
     allOpeningPaisa,
     visitorRows,
     khataCounts,
-    grossRows,
     totalOrders,
     totalPaymentsReceivedRows,
     billStatusRows,
@@ -158,17 +155,6 @@ export async function dashboardSummary() {
       Khata.countDocuments({ status: 'ACTIVE' }),
       Khata.countDocuments({ type: 'OFFICE', status: 'ACTIVE' }),
       Khata.countDocuments({ type: 'INDIVIDUAL', status: 'ACTIVE' }),
-    ]),
-    DailyConsumption.aggregate<{ total: number; cost: number; revenueWithCost: number }>([
-      { $match: { businessDate: { $gte: from, $lte: to }, quantity: { $gt: 0 } } },
-      {
-        $group: {
-          _id: null,
-          total: { $sum: '$totalPaisa' },
-          cost: { $sum: { $multiply: [{ $ifNull: ['$unitCostPaisa', 0] }, '$quantity'] } },
-          revenueWithCost: { $sum: { $cond: [{ $ifNull: ['$unitCostPaisa', null] }, '$totalPaisa', 0] } },
-        },
-      },
     ]),
     ConsumptionTransaction.countDocuments({ entryType: 'ORDER', status: 'ACTIVE' }),
     Payment.aggregate<{ total: number }>([
@@ -211,15 +197,6 @@ export async function dashboardSummary() {
   );
 
   const [totalActiveKhatas, activeOffices, activeIndividuals] = khataCounts;
-
-  const gross = grossRows[0];
-  const revenue = gross?.total ?? 0;
-  const cogs = gross?.cost ?? 0;
-  const costCoveragePct = revenue > 0 ? Math.round(((gross?.revenueWithCost ?? 0) / revenue) * 100) : 0;
-  const grossProfit = revenue - cogs;
-  const operatingExpense = monthExpenses;
-  const netProfit = grossProfit - operatingExpense;
-  const cashSurplus = revenue - operatingExpense;
 
   const billStatus = { unpaid: 0, partiallyPaid: 0, paid: 0, overpaid: 0, voided: 0 };
   for (const row of billStatusRows) {
@@ -280,16 +257,6 @@ export async function dashboardSummary() {
       createdAt: row.createdAt,
     })),
     topOutstanding: topOutstandingRows.slice(0, 6),
-    profitLoss: {
-      revenuePaisa: revenue,
-      cogsPaisa: cogs,
-      costCoveragePct,
-      grossProfitEstimated: revenue > 0 && costCoveragePct < 95,
-      grossProfitPaisa: grossProfit,
-      operatingExpensePaisa: operatingExpense,
-      netProfitPaisa: netProfit,
-      cashSurplusPaisa: cashSurplus,
-    },
     salesExpenseSeries: series,
     topItems: items.map((i) => ({
       itemId: String(i._id.itemId),
@@ -300,7 +267,6 @@ export async function dashboardSummary() {
       servingSize: (i.servingSize ?? 'FULL') as 'HALF' | 'FULL',
       quantity: i.quantity,
       revenuePaisa: i.revenue,
-      costPaisa: i.cost,
     })),
   };
 }

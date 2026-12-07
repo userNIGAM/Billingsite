@@ -26,7 +26,6 @@ export interface CreateItemInput {
   servingMode?: ServingMode;
   sellingPricePaisa?: number;
   halfPlatePricePaisa?: number | null;
-  costPricePaisa?: number | null;
   unit?: string;
   isActive?: boolean;
   description?: string;
@@ -39,7 +38,6 @@ export interface UpdateItemInput {
   servingMode?: ServingMode;
   sellingPricePaisa?: number;
   halfPlatePricePaisa?: number | null;
-  costPricePaisa?: number | null;
   unit?: string;
   isActive?: boolean;
   description?: string;
@@ -100,7 +98,6 @@ export async function createItem(input: CreateItemInput, admin: CurrentAdmin) {
     servingMode: resolved.servingMode,
     sellingPricePaisa: resolved.sellingPricePaisa,
     halfPlatePricePaisa: resolved.halfPlatePricePaisa,
-    costPricePaisa: input.costPricePaisa ?? null,
     unit: resolved.unit,
     isActive: input.isActive ?? true,
     description: input.description ?? '',
@@ -162,7 +159,6 @@ export async function updateItem(id: string, input: UpdateItemInput, admin: Curr
     servingMode: item.servingMode,
     sellingPricePaisa: item.sellingPricePaisa,
     halfPlatePricePaisa: item.halfPlatePricePaisa,
-    costPricePaisa: item.costPricePaisa,
     unit: item.unit,
     isActive: item.isActive,
     description: item.description,
@@ -173,7 +169,6 @@ export async function updateItem(id: string, input: UpdateItemInput, admin: Curr
     item.searchName = normalizeSearch(input.name);
   }
   if (input.category !== undefined) item.category = input.category;
-  if (input.costPricePaisa !== undefined) item.costPricePaisa = input.costPricePaisa;
   if (input.isActive !== undefined) item.isActive = input.isActive;
   if (input.description !== undefined) item.description = input.description;
 
@@ -233,7 +228,6 @@ export async function updateItem(id: string, input: UpdateItemInput, admin: Curr
       servingMode: item.servingMode,
       sellingPricePaisa: item.sellingPricePaisa,
       halfPlatePricePaisa: item.halfPlatePricePaisa,
-      costPricePaisa: item.costPricePaisa,
     },
   });
 

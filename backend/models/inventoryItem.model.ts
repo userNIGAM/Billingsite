@@ -11,7 +11,6 @@ const inventoryItemSchema = new Schema(
     unit: { type: String, default: '', maxlength: 30 },
     currentStock: { type: Number, default: 0, min: 0 },
     minimumStock: { type: Number, default: 0, min: 0 },
-    costPricePaisa: { type: Number, default: null, min: 0 },
     isActive: { type: Boolean, default: true },
   },
   { timestamps: true }

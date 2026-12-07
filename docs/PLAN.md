@@ -346,24 +346,16 @@ corrupting one. Reversals write `quantity: -n` into the same cell plus a
 `REVERSAL` transaction row; reads filter `quantity > 0` and a nightly job
 cleans up zero-quantity cells.
 
-## 9. Expense & Profit Calculation
+## 9. Expense reporting
 
-Three clearly-labelled figures (§34, §60), never conflated:
+Financial views keep these clearly-labelled figures separate:
 ```
 ① Accrual Sales (Revenue)  = Σ DailyConsumption.totalPaisa in period
 ② Collected (Cash flow)    = Σ Payment.amountPaisa in period (cash + digital, shown separately)
 ③ Outstanding Receivables  = Σ Bill.duePaisa (all non-voided bills)
 ```
-Profit, with a data-completeness flag:
-```
-COGS          = Σ (unitCostPaisa × quantity) over DailyConsumption in period
-costCoverage  = share of revenue whose item had a cost price
-Gross Profit  = Revenue − COGS
-Net Profit    = Gross Profit − Operating Expense (Σ Expense.amountPaisa)
-Cash Surplus  = Revenue − Operating Expense   // always available, simplest view
-```
-The UI shows Gross Profit only when `costCoverage ≥ 95%`; otherwise it shows
-an "Estimated" badge with the coverage percentage, per §34.
+The system does not store or calculate cost prices, COGS, margins, or profit.
+Expenses remain available as an independent operating-expense report.
 
 ## 10. API Architecture
 
@@ -437,7 +429,6 @@ DELETE /api/expenses/:id
 GET    /api/dashboard
 GET    /api/reports/sales             ?from&to&groupBy=day|item|office
 GET    /api/reports/expenses
-GET    /api/reports/profit-loss
 GET    /api/reports/outstanding
 GET    /api/reports/customers
 GET    /api/reports/items
@@ -511,7 +502,7 @@ original spec discussion and expands as each phase adds pages.
 | E-18 | Concurrent bill generation for same payer | Mongo transaction + unique index → one wins, other 409 |
 | E-19 | Negative daily cell after reversal | Reads filter `quantity > 0`; nightly cleanup removes empties |
 | E-20 | Boss deactivated with active staff | 409 — must transfer staff first |
-| E-21 | Canteen buys stock but also has expenses | Expenses and inventory movements linked by optional `expenseId`; no double counting in P&L (P&L reads `Expense` only) |
+| E-21 | Canteen buys stock but also has expenses | Expenses and inventory movements linked by optional `expenseId`; inventory and expense reporting remain separate |
 
 ## 14. Indexes Summary
 

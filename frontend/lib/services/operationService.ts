@@ -30,7 +30,6 @@ export interface CreateItemInput {
   servingMode?: ServingMode;
   sellingPricePaisa?: number;
   halfPlatePricePaisa?: number | null;
-  costPricePaisa?: number | null;
   unit?: string;
   description?: string;
 }

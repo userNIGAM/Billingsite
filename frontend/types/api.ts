@@ -167,7 +167,6 @@ export interface Item {
   servingMode: ServingMode;
   sellingPricePaisa: number;
   halfPlatePricePaisa: number | null;
-  costPricePaisa: number | null;
   unit: string;
   isActive: boolean;
   description: string;
@@ -191,7 +190,6 @@ export interface ConsumptionTransaction {
   servingUnit?: string | null;
   servingSize: ServingSize;
   unitPricePaisa: number;
-  unitCostPaisa: number | null;
   quantity: number;
   totalPaisa: number;
   businessDate: string;
@@ -219,7 +217,6 @@ export interface DailyConsumptionRow {
   servingUnit?: string | null;
   servingSize: ServingSize;
   unitPricePaisa: number;
-  unitCostPaisa: number | null;
   businessDate: string;
   quantity: number;
   totalPaisa: number;

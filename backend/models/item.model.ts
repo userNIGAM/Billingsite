@@ -40,7 +40,6 @@ const itemSchema = new Schema(
     sellingPricePaisa: { type: Number, required: true, min: 0 },
     // Required by the API when servingMode is HALF_AND_FULL; null otherwise.
     halfPlatePricePaisa: { type: Number, default: null, min: 0 },
-    costPricePaisa: { type: Number, default: null, min: 0 },
     unit: { type: String, default: 'plate', trim: true, maxlength: 30 },
     isActive: { type: Boolean, default: true },
     description: { type: String, default: '', maxlength: 300 },

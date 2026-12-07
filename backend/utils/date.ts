@@ -1,79 +1,132 @@
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
-import customParseFormat from 'dayjs/plugin/customParseFormat';
+import NepaliDate from 'nepali-date-converter';
 import { env } from '../config/env';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
-// Without this plugin dayjs SILENTLY IGNORES the format/strictness arguments to
-// dayjs(date, format, strict), so validateDateStr below accepted '2026-13-45',
-// '2026-02-30' and '2026-1-5'.
-dayjs.extend(customParseFormat);
 
 /**
- * The canteen operates in Asia/Kathmandu (env.TZ). Business dates are always
- * computed at WRITE time in that zone and stored as 'YYYY-MM-DD' strings,
- * never derived from UTC on read (plan §55 / E-12).
+ * Business dates are Bikram Sambat calendar values. Technical timestamps stay
+ * native UTC Date values; only their Kathmandu calendar day is converted here.
+ *
+ * The converter package contains the verified variable-length BS calendar
+ * dataset (currently BS 2000–2090). Never replace this with an AD offset.
  */
 const TZ = env.timezone || 'Asia/Kathmandu';
+const BS_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 export function businessNow(): dayjs.Dayjs {
   return dayjs().tz(TZ);
 }
 
-/** Today's business date as 'YYYY-MM-DD' in Asia/Kathmandu. */
+function bsFromKathmanduParts(date: dayjs.Dayjs): NepaliDate {
+  return NepaliDate.fromAD(new Date(Date.UTC(date.year(), date.month(), date.date(), 12)));
+}
+
+function parseBs(value: string): NepaliDate | null {
+  if (!BS_DATE_RE.test(value)) return null;
+  try {
+    const parsed = new NepaliDate(value);
+    return parsed.format('YYYY-MM-DD') === value ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Today's BS business date in Asia/Kathmandu. */
 export function todayBusinessDate(): string {
-  return businessNow().format('YYYY-MM-DD');
+  return bsFromKathmanduParts(businessNow()).format('YYYY-MM-DD');
 }
 
-/** Convert an ISO/Date/string to a Kathmandu business date string. */
+/** Convert a technical instant to the BS date on the Kathmandu wall clock. */
 export function toBusinessDate(date: string | Date): string {
-  return dayjs(date).tz(TZ).format('YYYY-MM-DD');
+  const local = dayjs(date).tz(TZ);
+  return bsFromKathmanduParts(local).format('YYYY-MM-DD');
 }
 
-/** Month that contains `date` as 'YYYY-MM' (Kathmandu). */
-export function monthKey(date?: string | Date): string {
-  return (date ? dayjs(date) : businessNow()).format('YYYY-MM');
+/** Convert an AD date-only value to BS without UTC midnight shifting it. */
+export function adDateToBusinessDate(value: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) throw new Error(`Invalid AD date: ${value}`);
+  const [, year, month, date] = match;
+  const candidate = new Date(Date.UTC(Number(year), Number(month) - 1, Number(date), 12));
+  if (
+    candidate.getUTCFullYear() !== Number(year) ||
+    candidate.getUTCMonth() !== Number(month) - 1 ||
+    candidate.getUTCDate() !== Number(date)
+  ) {
+    throw new Error(`Invalid AD date: ${value}`);
+  }
+  return NepaliDate.fromAD(candidate)
+    .format('YYYY-MM-DD');
 }
 
-export function startOfMonthDate(monthKeyStr: string): string {
-  return `${monthKeyStr}-01`;
+/** Convert a canonical BS date to its AD date-only counterpart. */
+export function businessDateToAd(value: string): string {
+  const bs = parseBs(value);
+  if (!bs) throw new Error(`Invalid BS date: ${value}`);
+  const ad = bs.getAD();
+  return `${ad.year}-${String(ad.month + 1).padStart(2, '0')}-${String(ad.date).padStart(2, '0')}`;
 }
 
-export function endOfMonthDate(monthKeyStr: string): string {
-  return dayjs(`${monthKeyStr}-01`).tz(TZ).endOf('month').format('YYYY-MM-DD');
+export function validateDateStr(value: string): boolean {
+  return parseBs(value) !== null;
 }
 
-export function addDays(dateStr: string, days: number): string {
-  return dayjs(dateStr).tz(TZ).add(days, 'day').format('YYYY-MM-DD');
+export function formatBusinessDate(value: string): string {
+  const bs = parseBs(value);
+  if (!bs) return value;
+  return `${bs.format('YYYY-MM-DD')} (${bs.format('MMMM')} ${bs.getDate()}, ${bs.getYear()})`;
+}
+
+export function monthKey(value?: string | Date): string {
+  const date = value === undefined
+    ? todayBusinessDate()
+    : value instanceof Date
+      ? toBusinessDate(value)
+      : value;
+  const bs = parseBs(date);
+  if (!bs) throw new Error(`Invalid BS date: ${date}`);
+  return bs.format('YYYY-MM');
+}
+
+export function startOfMonthDate(key: string): string {
+  const [year, month] = key.split('-').map(Number);
+  const result = new NepaliDate(year, month - 1, 1);
+  return result.format('YYYY-MM-DD');
+}
+
+export function endOfMonthDate(key: string): string {
+  const [year, month] = key.split('-').map(Number);
+  const next = new NepaliDate(year, month, 1);
+  next.setDate(0);
+  return next.format('YYYY-MM-DD');
+}
+
+export function addDays(value: string, days: number): string {
+  const bs = parseBs(value);
+  if (!bs) throw new Error(`Invalid BS date: ${value}`);
+  bs.setDate(bs.getDate() + days);
+  return bs.format('YYYY-MM-DD');
+}
+
+export function dateSeries(start: string, end: string): string[] {
+  if (!validateDateStr(start) || !validateDateStr(end) || start > end) return [];
+  const out: string[] = [];
+  let cursor = start;
+  for (let guard = 0; cursor <= end && guard < 10000; guard += 1) {
+    out.push(cursor);
+    cursor = addDays(cursor, 1);
+  }
+  return out;
 }
 
 export function isBeforeOrEqual(a: string, b: string): boolean {
-  return a <= b; // ISO 'YYYY-MM-DD' strings compare lexicographically
+  return a <= b;
 }
 
 export function isAfterOrEqual(a: string, b: string): boolean {
   return a >= b;
-}
-
-export function validateDateStr(date: string): boolean {
-  return dayjs(date, 'YYYY-MM-DD', true).isValid();
-}
-
-/**
- * Generates a date series [start, start+1, ..., end] of 'YYYY-MM-DD' strings,
- * useful for chart axes (§36).
- */
-export function dateSeries(start: string, end: string): string[] {
-  const out: string[] = [];
-  let cursor = dayjs(start).tz(TZ);
-  const last = dayjs(end).tz(TZ);
-  let guard = 0;
-  while ((cursor.isBefore(last) || cursor.isSame(last)) && guard < 370) {
-    out.push(cursor.format('YYYY-MM-DD'));
-    cursor = cursor.add(1, 'day');
-    guard += 1;
-  }
-  return out;
 }
