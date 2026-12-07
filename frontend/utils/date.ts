@@ -5,6 +5,10 @@ const BS_MONTHS_EN = [
   'Baisakh', 'Jestha', 'Ashadh', 'Shrawan', 'Bhadra', 'Ashwin',
   'Kartik', 'Mangsir', 'Poush', 'Magh', 'Falgun', 'Chaitra',
 ] as const;
+const AD_MONTHS_EN = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+] as const;
 
 export const SUPPORTED_BS_YEAR_MIN = 2000;
 export const SUPPORTED_BS_YEAR_MAX = 2090;
@@ -13,8 +17,13 @@ function pad2(n: number): string {
   return String(n).padStart(2, '0');
 }
 
-function formatAdFromParts(year: number, month1: number, day: number): string {
+function formatAdIso(year: number, month1: number, day: number): string {
   return `${year}-${pad2(month1)}-${pad2(day)}`;
+}
+
+function formatAdLong(year: number, month1: number, day: number): string {
+  const m = AD_MONTHS_EN[month1 - 1];
+  return m ? `${m} ${day}, ${year} AD` : `${formatAdIso(year, month1, day)} AD`;
 }
 
 function parseBs(value: string): NepaliDate | null {
@@ -78,7 +87,7 @@ export function bsToAd(value: string): string {
   const bs = parseBs(value);
   if (!bs) throw new Error(`Invalid BS date: ${value}`);
   const ad = bs.getAD();
-  return formatAdFromParts(ad.year, ad.month + 1, ad.date);
+  return formatAdIso(ad.year, ad.month + 1, ad.date);
 }
 
 export function todayBusinessDate(): string {
@@ -87,22 +96,24 @@ export function todayBusinessDate(): string {
 
 export function formatADDate(value: string): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-  return m ? `${m[1]}-${m[2]}-${m[3]} AD` : value;
+  if (!m) return value;
+  return formatAdLong(Number(m[1]), Number(m[2]), Number(m[3]));
 }
 
 export function formatBSDate(value: string): string {
   const bs = parseBs(value);
   if (!bs) return value;
   const monthName = BS_MONTHS_EN[bs.getMonth()] || bs.format('MMMM');
-  return `${bs.format('YYYY-MM-DD')} BS (${monthName} ${bs.getDate()})`;
+  return `${monthName} ${bs.getDate()}, ${bs.getYear()} BS`;
 }
 
 export function formatDualDate(bsValue: string): string {
   const bs = parseBs(bsValue);
   if (!bs) return bsValue;
-  const ad = bsToAd(bsValue);
-  const monthName = BS_MONTHS_EN[bs.getMonth()] || bs.format('MMMM');
-  return `${bs.format('YYYY-MM-DD')} BS (${monthName} ${bs.getDate()}) | ${ad} AD`;
+  const ad = bs.getAD();
+  const bsMonth = BS_MONTHS_EN[bs.getMonth()] || bs.format('MMMM');
+  const adText = formatAdLong(ad.year, ad.month + 1, ad.date);
+  return `${bsMonth} ${bs.getDate()}, ${bs.getYear()} BS (${bs.format('YYYY-MM-DD')}) | ${adText} (${formatAdIso(ad.year, ad.month + 1, ad.date)})`;
 }
 
 export function formatBusinessDate(value: string): string {
