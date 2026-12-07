@@ -416,6 +416,17 @@ POST   /api/payments
 GET    /api/payments                  ?khataId&method&from&to&page
 POST   /api/payments/:id/void         { reason }
 
+### Staff portal permissions
+
+Staff accounts use the same HttpOnly JWT cookie as admins, but are restricted
+server-side to the staff portal surfaces: their own dashboard/order history,
+active menu and customer search, Khaja/order recording, and payment recording.
+Staff writes are attributed from the authenticated session and are limited to
+the current Kathmandu business date. Payment posting still uses the shared FIFO
+payment service; staff cannot void payments, edit prices/khatas, generate bills,
+or access admin reports and management APIs. Admins manage portal accounts via
+`/api/staff-users` (create, update, deactivate, and reset password).
+
 GET    /api/expense-categories
 POST   /api/expense-categories
 GET    /api/expenses                  ?from&to&categoryId&page

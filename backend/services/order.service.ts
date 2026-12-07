@@ -107,6 +107,9 @@ export async function recordOrder(input: RecordOrderInput, admin: CurrentAdmin) 
   }
 
   const businessDate = input.businessDate ?? todayBusinessDate();
+  if (admin.role === 'STAFF' && businessDate !== todayBusinessDate()) {
+    throw ApiError.forbidden('Staff can record orders only for today.', 'STAFF_CURRENT_DAY_ONLY');
+  }
   if (input.businessDate && !validateDateStr(input.businessDate)) {
     throw ApiError.validation('businessDate must be a valid YYYY-MM-DD date.');
   }

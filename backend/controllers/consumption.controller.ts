@@ -2,6 +2,8 @@ import { Request, Response } from 'express';
 import { asyncHandler } from '../utils/asyncHandler';
 import { sendSuccess } from '../utils/response';
 import { currentAdminInfo } from '../middleware/auth';
+import { ApiError } from '../utils/ApiError';
+import { todayBusinessDate } from '../utils/date';
 import {
   recordConsumption,
   voidConsumption,
@@ -10,6 +12,9 @@ import {
 } from '../services/consumption.service';
 
 export const create = asyncHandler(async (req: Request, res: Response) => {
+  if (req.admin?.role === 'STAFF' && (req.body.businessDate ?? todayBusinessDate()) !== todayBusinessDate()) {
+    throw ApiError.forbidden('Staff can record Khaja only for today.', 'STAFF_CURRENT_DAY_ONLY');
+  }
   const result = await recordConsumption(req.body, currentAdminInfo(req));
   sendSuccess(res, { transaction: result }, 201);
 });

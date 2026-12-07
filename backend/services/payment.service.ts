@@ -193,6 +193,7 @@ export async function listPayments(params: {
   isVoided?: boolean;
   from?: string;
   to?: string;
+  createdBy?: string;
   page: number;
   limit: number;
 }) {
@@ -208,6 +209,7 @@ export async function listPayments(params: {
       ...(params.to ? { $lte: params.to } : {}),
     };
   }
+  if (params.createdBy) filter.createdBy = params.createdBy;
 
   const [payments, total] = await Promise.all([
     Payment.find(filter).sort({ paymentDate: -1, createdAt: -1 }).skip((params.page - 1) * params.limit).limit(params.limit).lean(),
@@ -241,6 +243,7 @@ export async function getPayment(id: string) {
     khataId: String(payment.khataId),
     bossId: payment.bossId ? String(payment.bossId) : null,
     staffId: payment.staffId ? String(payment.staffId) : null,
+    createdBy: payment.createdBy ? String(payment.createdBy) : null,
   };
 }
 

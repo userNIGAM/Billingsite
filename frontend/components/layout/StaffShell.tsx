@@ -6,10 +6,7 @@ import { useState } from 'react';
 import {
   LayoutDashboard,
   PlusCircle,
-  ReceiptText,
-  BookUser,
-  Footprints,
-  ClipboardList,
+  WalletCards,
   Menu,
   X,
   LogOut,
@@ -29,26 +26,13 @@ const NAV_SECTIONS: Array<{ label: string; items: NavItem[] }> = [
     items: [
       { href: '/staff', label: 'My day', icon: LayoutDashboard },
       { href: '/staff/orders/new', label: 'New order', icon: PlusCircle },
-      { href: '/staff/orders', label: 'My orders', icon: ReceiptText },
+      { href: '/staff/payments/new', label: 'Record payment', icon: WalletCards },
     ],
-  },
-  {
-    label: 'Customers',
-    items: [
-      { href: '/staff/customers', label: 'Find customer', icon: BookUser },
-      { href: '/staff/visitor', label: 'Visitor sale', icon: Footprints },
-    ],
-  },
-  {
-    label: 'Approvals',
-    items: [{ href: '/staff/requests', label: 'My requests', icon: ClipboardList }],
   },
 ];
 
 /**
- * Sidebar shell for the staff portal — deliberately smaller than the admin
- * shell: a canteen worker gets order entry, customer lookup, and their own
- * approval queues, nothing else.
+ * Sidebar shell for the staff portal. The API remains the authoritative guard.
  */
 export function StaffShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
