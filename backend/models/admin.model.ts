@@ -1,6 +1,6 @@
 import mongoose, { Schema, InferSchemaType } from 'mongoose';
 
-export const ADMIN_ROLES = ['ADMIN', 'STAFF'] as const;
+export const ADMIN_ROLES = ['ADMIN', 'STAFF', 'KITCHEN'] as const;
 export const EMPLOYMENT_STATUSES = ['ACTIVE', 'INACTIVE'] as const;
 
 /**
@@ -29,8 +29,10 @@ const adminSchema = new Schema(
     isActive: { type: Boolean, default: true },
     lastLoginAt: { type: Date, default: null },
     mustChangePassword: { type: Boolean, default: false },
+    // Bumped on password reset/credential invalidation so existing JWTs fail.
+    tokenVersion: { type: Number, default: 0 },
 
-    // Staff-only identity + profile. Absent on admin accounts.
+    // Staff/kitchen identity + profile. Absent on admin accounts.
     username: { type: String, lowercase: true, trim: true, maxlength: 40 },
     staffCode: { type: String, uppercase: true, trim: true, maxlength: 20 },
     phone: { type: String, default: '', trim: true, maxlength: 30 },

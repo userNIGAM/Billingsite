@@ -1,17 +1,22 @@
-/**
- * One-time AD business-date migration.
+﻿/**
+ * One-time AD business-date migration / corrective audit.
  *
  * Safe usage:
  *   npm run migrate:bs-dates -- --dry-run
  *   npm run migrate:bs-dates -- --apply --backup
  *
- * The default is dry-run. `--apply` is mandatory for writes and `--backup`
- * copies every affected collection before changing it. Each converted document
+ * Default is dry-run. `--apply` is mandatory for writes and `--backup` copies
+ * every affected collection before changing it. Each converted document
  * receives an internal migration marker, making retries idempotent.
+ *
+ * IMPORTANT: YYYY-MM-DD strings are ambiguous when the year is 2000-2034
+ * because that value can be either an AD date or a BS date. This script does
+ * NOT guess for ambiguous values. It reports them for manual review unless
+ * --assume-ad is explicitly provided.
  */
 import mongoose from 'mongoose';
 import { env } from '../config/env';
-import { adDateToBusinessDate, validateDateStr } from '../utils/date';
+import { adToBs, validateDateStr } from '../utils/date';
 
 type Mapping = { collection: string; fields: string[] };
 
@@ -35,11 +40,14 @@ const mappings: Mapping[] = [
 const VERSION = 'bs-business-date-v1';
 const isApply = process.argv.includes('--apply');
 const isBackup = process.argv.includes('--backup');
+const assumeAd = process.argv.includes('--assume-ad');
 const isDryRun = !isApply;
 
-function isAdDateCandidate(value: unknown): value is string {
-  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
-    Number(value.slice(0, 4)) >= 1900 && Number(value.slice(0, 4)) <= 2034;
+function isDateStr(value: unknown): value is string {
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
+}
+function isMonthStr(value: unknown): value is string {
+  return typeof value === 'string' && /^\d{4}-\d{2}$/.test(value);
 }
 
 function getPath(source: Record<string, unknown>, path: string): unknown {
@@ -49,35 +57,54 @@ function getPath(source: Record<string, unknown>, path: string): unknown {
   }, source);
 }
 
-function convertedValue(value: unknown, source: string, failures: string[]): unknown {
+function convertedValue(value: unknown, source: string, failures: string[], ambiguous: string[]): unknown {
   if (value === null || value === undefined || value === '') return value;
-  if (
-    typeof value === 'string' &&
-    /^\d{4}-\d{2}$/.test(value) &&
-    Number(value.slice(0, 4)) >= 1900 &&
-    Number(value.slice(0, 4)) <= 2034
-  ) {
+
+  if (isMonthStr(value)) {
+    const year = Number(value.slice(0, 4));
+    const adCandidate = year >= 1900 && year <= 2034;
+    const bsCandidate = validateDateStr(`${value}-01`);
+    if (adCandidate && bsCandidate) {
+      ambiguous.push(`${source}: ${value} (ambiguous AD/BS month)`);
+      if (!assumeAd) return value;
+    }
+    if (adCandidate) {
+      try { return adToBs(`${value}-01`).slice(0, 7); } catch (error) {
+        failures.push(`${source}: ${error instanceof Error ? error.message : String(error)}`);
+        return value;
+      }
+    }
+    if (bsCandidate) return value;
+    failures.push(`${source}: unsupported or invalid month ${value}`);
+    return value;
+  }
+
+  if (!isDateStr(value)) return value;
+
+  const year = Number(value.slice(0, 4));
+  const adCandidate = year >= 1900 && year <= 2034;
+  const bsCandidate = validateDateStr(value);
+
+  if (adCandidate && bsCandidate) {
+    ambiguous.push(`${source}: ${value} (ambiguous: valid BS date and also looks like AD year range)`);
+    if (!assumeAd) return value;
+  }
+
+  if (adCandidate) {
     try {
-      return adDateToBusinessDate(`${value}-01`).slice(0, 7);
+      const converted = adToBs(value);
+      if (!validateDateStr(converted)) throw new Error(`converter returned ${converted}`);
+      return converted;
     } catch (error) {
       failures.push(`${source}: ${error instanceof Error ? error.message : String(error)}`);
       return value;
     }
   }
-  if (!isAdDateCandidate(value)) {
-    if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !validateDateStr(value)) {
-      failures.push(`${source}: unsupported or invalid date ${value}`);
-    }
-    return value;
-  }
-  try {
-    const converted = adDateToBusinessDate(value);
-    if (!validateDateStr(converted)) throw new Error(`converter returned ${converted}`);
-    return converted;
-  } catch (error) {
-    failures.push(`${source}: ${error instanceof Error ? error.message : String(error)}`);
-    return value;
-  }
+
+  if (bsCandidate) return value; // already canonical BS
+
+  failures.push(`${source}: unsupported or invalid date ${value}`);
+  return value;
 }
 
 async function backupCollection(name: string, suffix: string): Promise<void> {
@@ -96,9 +123,10 @@ async function main(): Promise<void> {
   let affected = 0;
   let converted = 0;
   const failures: string[] = [];
+  const ambiguous: string[] = [];
 
   try {
-    console.log(`Mode: ${isDryRun ? 'DRY RUN (no writes)' : 'APPLY'}`);
+    console.log(`Mode: ${isDryRun ? 'DRY RUN (no writes)' : 'APPLY'}${assumeAd ? ' [assume-ad]' : ''}`);
     for (const mapping of mappings) {
       if (!(await db.listCollections({ name: mapping.collection }).hasNext())) {
         console.log(`Skip missing collection: ${mapping.collection}`);
@@ -120,12 +148,12 @@ async function main(): Promise<void> {
             const rows = Array.isArray(document[arrayName]) ? document[arrayName] : [];
             rows.forEach((row, index) => {
               const value = getPath(row as Record<string, unknown>, childPath);
-              const next = convertedValue(value, `${mapping.collection}/${document._id}.${field}[${index}]`, failures);
+              const next = convertedValue(value, `${mapping.collection}/${document._id}.${field}[${index}]`, failures, ambiguous);
               if (next !== value) set[`${arrayName}.${index}.${childPath}`] = next;
             });
           } else {
             const value = document[field];
-            const next = convertedValue(value, `${mapping.collection}/${document._id}.${field}`, failures);
+            const next = convertedValue(value, `${mapping.collection}/${document._id}.${field}`, failures, ambiguous);
             if (next !== value) set[field] = next;
           }
         }
@@ -141,7 +169,10 @@ async function main(): Promise<void> {
       console.log(`${mapping.collection}: ${collectionAffected} documents, ${isApply ? 'written' : 'would convert'}`);
     }
 
-    console.log(JSON.stringify({ inspected, affected, converted, failures }, null, 2));
+    console.log(JSON.stringify({ inspected, affected, converted, ambiguousCount: ambiguous.length, failuresCount: failures.length, ambiguous, failures }, null, 2));
+    if (ambiguous.length > 0 && !assumeAd) {
+      console.warn('Ambiguous dates found (valid as both AD-year-range and BS date). Review manually. Rerun with --assume-ad only when you are certain source values are AD.');
+    }
     if (failures.length > 0) {
       throw new Error(`Migration stopped with ${failures.length} conversion failures; no guesses were made.`);
     }

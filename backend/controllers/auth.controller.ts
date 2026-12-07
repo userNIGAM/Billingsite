@@ -50,6 +50,7 @@ export const me = asyncHandler(async (req: Request, res: Response) => {
 
 export const changePassword = asyncHandler(async (req: Request, res: Response) => {
   const { currentPassword, newPassword } = req.body;
-  await changeOwnPassword(currentAdminInfo(req).adminId, currentPassword, newPassword);
+  const token = await changeOwnPassword(currentAdminInfo(req).adminId, currentPassword, newPassword);
+  setAuthCookie(res, token);
   sendSuccess(res, { message: 'Password updated.' });
 });

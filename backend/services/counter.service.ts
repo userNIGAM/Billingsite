@@ -1,4 +1,4 @@
-import { Counter } from '../models/counter.model';
+﻿import { Counter } from '../models/counter.model';
 import { todayBusinessDate } from '../utils/date';
 
 async function nextSequence(key: string): Promise<number> {
@@ -35,9 +35,14 @@ export function nextPaymentCode(): Promise<string> {
   );
 }
 
-/** Staff user code, e.g. STF-000007. Global (not per-year) — it is an identity. */
+/** Staff user code, e.g. STF-000007. Global (not per-year) - it is an identity. */
 export function nextStaffCode(): Promise<string> {
   return nextSequence('staff').then((seq) => `STF-${String(seq).padStart(6, '0')}`);
+}
+
+/** Kitchen user code, e.g. KIT-000001. Global (not per-year) - it is an identity. */
+export function nextKitchenCode(): Promise<string> {
+  return nextSequence('kitchen').then((seq) => `KIT-${String(seq).padStart(6, '0')}`);
 }
 
 export function nextOrderCode(): Promise<string> {

@@ -558,3 +558,12 @@ Legend: ᵘ = unique, ᵖᵘ = partial unique.
 6. Default "Office Direct" boss auto-created per office.
 7. `unitCostPaisa` snapshotted onto every consumption row for real COGS (accuracy badge depends on cost prices being entered).
 8. Seed data scaled up to ~2-3 months of transaction history (beyond the spec's bare minimum) so dashboard charts/reports have meaningful data.
+
+## Step 3A (implemented, backend foundation) � KITCHEN role + account management
+
+- Roles: Admin.role now supports ADMIN | STAFF | KITCHEN (same collection/auth system). Added 	okenVersion (default 0) for JWT session invalidation.
+- Auth: JWT payload includes {sub, role, tokenVersion}. equireAuth reloads account and rejects missing/disabled accounts and tokenVersion mismatch (401). Login remains POST /api/auth/login (identifier=email/username/staffCode) with HttpOnly cookie.
+- Session invalidation: staff/kitchen admin status changes and admin password resets bump 	okenVersion; self password change (POST /api/me/change-password) bumps 	okenVersion and reissues current-session cookie. Logout clears cookie.
+- Admin-only Kitchen account management endpoints (CSRF+auth+requireAdmin): GET/POST /api/kitchen-users, GET/PATCH /api/kitchen-users/:id, PATCH /api/kitchen-users/:id/status, POST /api/kitchen-users/:id/reset-password. Server forces role=KITCHEN; password hashes never returned.
+- Authorization boundaries: KITCHEN may authenticate and use /api/me/self password change/logout; KITCHEN is blocked (403) from admin-only prefixes and ADMIN/STAFF work surfaces (/items,/customers,/consumption,/orders,/visitor-orders,/payment-requests,/customer-requests,/bills,/payments) via route-level equireRole('ADMIN','STAFF'). Existing per-route admin-only mutations (e.g. payment/bill/consumption void, payment-request approve/edit/reject, item mutations) remain.
+- No public kitchen registration; no role self-assignment; no Kitchen UI/order workflow/realtime in this step.

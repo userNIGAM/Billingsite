@@ -1,4 +1,4 @@
-import bcrypt from 'bcryptjs';
+﻿import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { env } from '../config/env';
 import { Admin } from '../models/admin.model';
@@ -18,8 +18,8 @@ export interface LoginResult {
   token: string;
 }
 
-function signToken(sub: string, role: string): string {
-  return jwt.sign({ sub, role }, env.jwtSecret, {
+function signToken(sub: string, role: string, tokenVersion = 0): string {
+  return jwt.sign({ sub, role, tokenVersion }, env.jwtSecret, {
     expiresIn: env.jwtExpiresIn as jwt.SignOptions['expiresIn'],
   });
 }
@@ -69,7 +69,7 @@ export async function setupFirstAdmin(input: {
 
   return {
     admin: snapshot(admin),
-    token: signToken(String(admin._id), admin.role),
+    token: signToken(String(admin._id), admin.role, Number((admin as { tokenVersion?: number }).tokenVersion ?? 0)),
   };
 }
 
@@ -103,7 +103,10 @@ export async function loginByIdentifier(identifier: string, password: string): P
   admin.lastLoginAt = new Date();
   await admin.save();
 
-  return { admin: snapshot(admin), token: signToken(String(admin._id), admin.role) };
+  return {
+    admin: snapshot(admin),
+    token: signToken(String(admin._id), admin.role, Number((admin as { tokenVersion?: number }).tokenVersion ?? 0)),
+  };
 }
 
 /** Backward-compatible email login used by the setup/login controller. */
@@ -132,8 +135,10 @@ export async function getMe(adminId: string) {
 /**
  * Self-service password change for any signed-in account. Verifies the current
  * password, then re-hashes the new one and clears the first-login flag.
+ * Bumps tokenVersion to invalidate other sessions and returns a fresh token for
+ * the current session.
  */
-export async function changeOwnPassword(adminId: string, currentPassword: string, newPassword: string): Promise<void> {
+export async function changeOwnPassword(adminId: string, currentPassword: string, newPassword: string): Promise<string> {
   const admin = await Admin.findById(adminId);
   if (!admin) throw ApiError.unauthorized('Account not found.');
 
@@ -146,6 +151,7 @@ export async function changeOwnPassword(adminId: string, currentPassword: string
 
   admin.passwordHash = await bcrypt.hash(newPassword, 12);
   admin.mustChangePassword = false;
+  admin.tokenVersion = Number((admin as unknown as { tokenVersion?: number }).tokenVersion ?? 0) + 1;
   await admin.save();
 
   await writeAuditLog({
@@ -155,6 +161,8 @@ export async function changeOwnPassword(adminId: string, currentPassword: string
     entity: 'Admin',
     entityId: String(admin._id),
   });
+
+  return signToken(String(admin._id), admin.role, Number((admin as unknown as { tokenVersion?: number }).tokenVersion ?? 0));
 }
 
 export { signToken };

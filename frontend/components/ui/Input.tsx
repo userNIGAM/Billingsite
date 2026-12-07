@@ -1,8 +1,8 @@
-import { forwardRef, useEffect, useId, useState } from 'react';
+﻿import { forwardRef, useEffect, useId, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import NepaliDate from 'nepali-date-converter';
-import { todayBusinessDate } from '../../utils/date';
+import { bsToAd, formatDualDate, todayBusinessDate } from '../../utils/date';
 
 export interface FieldProps {
   label?: string;
@@ -101,11 +101,21 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   );
 });
 
+function isBsDateStr(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  try {
+    const parsed = new NepaliDate(value);
+    return parsed.format('YYYY-MM-DD') === value;
+  } catch {
+    return false;
+  }
+}
+
 const BSDateInput = forwardRef<HTMLInputElement, InputProps>(function BSDateInput(
   { label, hint, error, required, className, value, onChange, ...rest },
   ref
 ) {
-  const current = typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
+  const current = typeof value === 'string' && isBsDateStr(value)
     ? value
     : todayBusinessDate();
   const [open, setOpen] = useState(false);
@@ -114,7 +124,7 @@ const BSDateInput = forwardRef<HTMLInputElement, InputProps>(function BSDateInpu
 
   useEffect(() => {
     setDraft(typeof value === 'string' ? value : '');
-    if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    if (typeof value === 'string' && isBsDateStr(value)) {
       try { setCursor(new NepaliDate(value)); } catch { /* validation remains server-side */ }
     }
   }, [value]);
@@ -131,8 +141,20 @@ const BSDateInput = forwardRef<HTMLInputElement, InputProps>(function BSDateInpu
   const days = Array.from({ length: last.getDate() }, (_, index) => index + 1);
   const blanks = Array.from({ length: first.getDay() });
 
+  const selectedBs = isBsDateStr(draft) ? draft : null;
+  let adPreview = '';
+  if (selectedBs) {
+    try { adPreview = formatDualDate(selectedBs); } catch { adPreview = ''; }
+  }
+
   return (
-    <Field label={label} hint={hint ?? 'Bikram Sambat date'} error={error} required={required} className={className}>
+    <Field
+      label={label}
+      hint={adPreview || hint || 'Bikram Sambat (BS) date (YYYY-MM-DD). AD date shown for reference.'}
+      error={error}
+      required={required}
+      className={className}
+    >
       <div className="relative">
         <input
           {...rest}
@@ -141,12 +163,12 @@ const BSDateInput = forwardRef<HTMLInputElement, InputProps>(function BSDateInpu
           inputMode="numeric"
           value={draft}
           required={required}
-          placeholder="YYYY-MM-DD"
+          placeholder="YYYY-MM-DD (BS)"
           aria-invalid={error ? true : undefined}
           className={cn(BASE_CONTROL, error && 'border-red-500 focus:ring-red-100')}
           onChange={(event) => setDraft(event.target.value)}
           onBlur={() => {
-            if (/^\d{4}-\d{2}-\d{2}$/.test(draft)) emit(draft);
+            if (isBsDateStr(draft)) emit(draft);
           }}
           onFocus={() => setOpen(true)}
         />
@@ -154,7 +176,7 @@ const BSDateInput = forwardRef<HTMLInputElement, InputProps>(function BSDateInpu
           <div className="absolute z-30 mt-1 w-72 rounded-lg border border-gray-200 bg-white p-3 shadow-lg">
             <div className="mb-2 flex items-center justify-between">
               <button type="button" className="px-2 text-gray-500" onClick={() => { const next = new NepaliDate(year, month - 1, 1); setCursor(next); }}>‹</button>
-              <span className="text-sm font-semibold">{cursor.format('MMMM YYYY')}</span>
+              <span className="text-sm font-semibold">{cursor.format('MMMM YYYY')} BS</span>
               <button type="button" className="px-2 text-gray-500" onClick={() => { const next = new NepaliDate(year, month + 1, 1); setCursor(next); }}>›</button>
             </div>
             <div className="grid grid-cols-7 gap-1 text-center text-[10px] text-gray-400">
@@ -177,9 +199,12 @@ const BSDateInput = forwardRef<HTMLInputElement, InputProps>(function BSDateInpu
                 );
               })}
             </div>
-            <button type="button" className="mt-2 w-full text-xs text-brand-700" onClick={() => { emit(todayBusinessDate()); setOpen(false); }}>
-              Today
-            </button>
+            <div className="mt-2 flex items-center justify-between gap-2">
+              <button type="button" className="text-xs text-brand-700" onClick={() => { emit(todayBusinessDate()); setOpen(false); }}>
+                Today (BS)
+              </button>
+              {selectedBs ? <span className="text-[10px] text-gray-500">AD: {(() => { try { return bsToAd(selectedBs); } catch { return ''; } })()}</span> : null}
+            </div>
           </div>
         ) : null}
       </div>

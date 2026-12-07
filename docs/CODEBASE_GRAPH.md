@@ -182,3 +182,13 @@ are authoritative for the deployed schema.
   remains visible in `codebase-graph.json` rather than being hidden.
 - Update this graph when changing module ownership, route/service boundaries,
   or domain relationships, and rerun the generator to refresh the JSON edges.
+
+## Step 3A KITCHEN foundation (backend)
+
+- ackend/models/admin.model.ts: role enum includes KITCHEN; 	okenVersion added for session invalidation.
+- ackend/middleware/auth.ts: equireAuth validates DB user active state + tokenVersion; equireRole supports ADMIN|STAFF|KITCHEN.
+- ackend/services/auth.service.ts: issues JWT with tokenVersion; changeOwnPassword bumps tokenVersion and returns fresh token (controller resets cookie).
+- ackend/services/kitchenUser.service.ts + alidators/kitchenUser.validator.ts + controllers/kitchenUser.controller.ts + outes/kitchenUser.routes.ts: admin-managed Kitchen accounts (create/list/detail/update/status/reset-password), role forced to KITCHEN, password hash never exposed, audit logged.
+- ackend/routes/index.ts: mounts /kitchen-users (admin-only). Shared work surfaces guarded by equireRole('ADMIN','STAFF'); admin management/finance/report surfaces remain admin-only.
+- ackend/services/staffUser.service.ts: status/password reset bump tokenVersion (session invalidation).
+- ackend/tests/kitchenAccounts.test.ts, ackend/tests/sessionInvalidation.test.ts: cover KITCHEN auth/role boundaries/account management and token invalidation.

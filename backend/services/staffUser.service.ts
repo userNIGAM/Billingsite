@@ -160,6 +160,8 @@ export async function setStaffUserStatus(id: string, employmentStatus: 'ACTIVE' 
   staff.employmentStatus = employmentStatus;
   // Keyed off employmentStatus so the guard in requireAuth/login sees one truth.
   staff.isActive = employmentStatus === 'ACTIVE';
+  // Invalidate existing JWTs on any status change.
+  staff.tokenVersion = Number((staff as unknown as { tokenVersion?: number }).tokenVersion ?? 0) + 1;
   await staff.save();
 
   await writeAuditLog({
@@ -182,6 +184,7 @@ export async function resetStaffPassword(id: string, password: string, admin: Cu
   staff.passwordHash = await bcrypt.hash(password, 12);
   // An admin-set password must be replaced at next login.
   staff.mustChangePassword = true;
+  staff.tokenVersion = Number((staff as unknown as { tokenVersion?: number }).tokenVersion ?? 0) + 1;
   await staff.save();
 
   await writeAuditLog({

@@ -14,8 +14,8 @@
     "*.d.ts"
   ],
   "stats": {
-    "nodes": 242,
-    "edges": 1183,
+    "nodes": 248,
+    "edges": 1200,
     "unresolvedLocalImports": 0
   },
   "nodes": [
@@ -111,6 +111,12 @@
     },
     {
       "id": "backend/controllers/khata.controller.ts",
+      "application": "backend",
+      "layer": "controllers",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/controllers/kitchenUser.controller.ts",
       "application": "backend",
       "layer": "controllers",
       "extension": "ts"
@@ -446,6 +452,12 @@
       "extension": "ts"
     },
     {
+      "id": "backend/routes/kitchenUser.routes.ts",
+      "application": "backend",
+      "layer": "routes",
+      "extension": "ts"
+    },
+    {
       "id": "backend/routes/me.routes.ts",
       "application": "backend",
       "layer": "routes",
@@ -674,6 +686,12 @@
       "extension": "ts"
     },
     {
+      "id": "backend/services/kitchenUser.service.ts",
+      "application": "backend",
+      "layer": "services",
+      "extension": "ts"
+    },
+    {
       "id": "backend/services/office.service.ts",
       "application": "backend",
       "layer": "services",
@@ -788,6 +806,12 @@
       "extension": "ts"
     },
     {
+      "id": "backend/tests/kitchenAccounts.test.ts",
+      "application": "backend",
+      "layer": "tests",
+      "extension": "ts"
+    },
+    {
       "id": "backend/tests/regressions.test.ts",
       "application": "backend",
       "layer": "tests",
@@ -801,6 +825,12 @@
     },
     {
       "id": "backend/tests/servingSizes.test.ts",
+      "application": "backend",
+      "layer": "tests",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/tests/sessionInvalidation.test.ts",
       "application": "backend",
       "layer": "tests",
       "extension": "ts"
@@ -921,6 +951,12 @@
     },
     {
       "id": "backend/validators/khata.validator.ts",
+      "application": "backend",
+      "layer": "validators",
+      "extension": "ts"
+    },
+    {
+      "id": "backend/validators/kitchenUser.validator.ts",
       "application": "backend",
       "layer": "validators",
       "extension": "ts"
@@ -1828,6 +1864,30 @@
       "line": 3
     },
     {
+      "from": "backend/controllers/kitchenUser.controller.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
+      "from": "backend/controllers/kitchenUser.controller.ts",
+      "to": "backend/services/kitchenUser.service.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/controllers/kitchenUser.controller.ts",
+      "to": "backend/utils/asyncHandler.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/controllers/kitchenUser.controller.ts",
+      "to": "backend/utils/response.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
       "from": "backend/controllers/order.controller.ts",
       "to": "backend/middleware/auth.ts",
       "kind": "import",
@@ -2641,7 +2701,7 @@
       "from": "backend/routes/index.ts",
       "to": "backend/routes/analytics.routes.ts",
       "kind": "import",
-      "line": 27
+      "line": 28
     },
     {
       "from": "backend/routes/index.ts",
@@ -2683,7 +2743,7 @@
       "from": "backend/routes/index.ts",
       "to": "backend/routes/customerRequest.routes.ts",
       "kind": "import",
-      "line": 26
+      "line": 27
     },
     {
       "from": "backend/routes/index.ts",
@@ -2723,6 +2783,12 @@
     },
     {
       "from": "backend/routes/index.ts",
+      "to": "backend/routes/kitchenUser.routes.ts",
+      "kind": "import",
+      "line": 23
+    },
+    {
+      "from": "backend/routes/index.ts",
       "to": "backend/routes/me.routes.ts",
       "kind": "import",
       "line": 6
@@ -2737,7 +2803,7 @@
       "from": "backend/routes/index.ts",
       "to": "backend/routes/order.routes.ts",
       "kind": "import",
-      "line": 23
+      "line": 24
     },
     {
       "from": "backend/routes/index.ts",
@@ -2749,7 +2815,7 @@
       "from": "backend/routes/index.ts",
       "to": "backend/routes/paymentRequest.routes.ts",
       "kind": "import",
-      "line": 25
+      "line": 26
     },
     {
       "from": "backend/routes/index.ts",
@@ -2761,7 +2827,7 @@
       "from": "backend/routes/index.ts",
       "to": "backend/routes/retention.routes.ts",
       "kind": "import",
-      "line": 28
+      "line": 29
     },
     {
       "from": "backend/routes/index.ts",
@@ -2785,7 +2851,7 @@
       "from": "backend/routes/index.ts",
       "to": "backend/routes/visitorOrder.routes.ts",
       "kind": "import",
-      "line": 24
+      "line": 25
     },
     {
       "from": "backend/routes/item.routes.ts",
@@ -2826,6 +2892,24 @@
     {
       "from": "backend/routes/khata.routes.ts",
       "to": "backend/validators/khata.validator.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/routes/kitchenUser.routes.ts",
+      "to": "backend/controllers/kitchenUser.controller.ts",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "from": "backend/routes/kitchenUser.routes.ts",
+      "to": "backend/middleware/validate.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/routes/kitchenUser.routes.ts",
+      "to": "backend/validators/kitchenUser.validator.ts",
       "kind": "import",
       "line": 3
     },
@@ -4408,6 +4492,42 @@
       "line": 12
     },
     {
+      "from": "backend/services/kitchenUser.service.ts",
+      "to": "backend/middleware/auth.ts",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "from": "backend/services/kitchenUser.service.ts",
+      "to": "backend/models/admin.model.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/services/kitchenUser.service.ts",
+      "to": "backend/services/audit.service.ts",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "from": "backend/services/kitchenUser.service.ts",
+      "to": "backend/services/counter.service.ts",
+      "kind": "import",
+      "line": 5
+    },
+    {
+      "from": "backend/services/kitchenUser.service.ts",
+      "to": "backend/utils/ApiError.ts",
+      "kind": "import",
+      "line": 3
+    },
+    {
+      "from": "backend/services/kitchenUser.service.ts",
+      "to": "backend/utils/pagination.ts",
+      "kind": "import",
+      "line": 4
+    },
+    {
       "from": "backend/services/office.service.ts",
       "to": "backend/middleware/auth.ts",
       "kind": "import",
@@ -5074,6 +5194,12 @@
       "line": 2
     },
     {
+      "from": "backend/tests/kitchenAccounts.test.ts",
+      "to": "backend/app.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
       "from": "backend/tests/regressions.test.ts",
       "to": "backend/app.ts",
       "kind": "import",
@@ -5156,6 +5282,12 @@
       "to": "backend/services/consumption.service.ts",
       "kind": "import",
       "line": 5
+    },
+    {
+      "from": "backend/tests/sessionInvalidation.test.ts",
+      "to": "backend/app.ts",
+      "kind": "import",
+      "line": 2
     },
     {
       "from": "backend/tests/staffPortal.test.ts",
@@ -5273,6 +5405,12 @@
     },
     {
       "from": "backend/validators/khata.validator.ts",
+      "to": "backend/validators/common.ts",
+      "kind": "import",
+      "line": 2
+    },
+    {
+      "from": "backend/validators/kitchenUser.validator.ts",
       "to": "backend/validators/common.ts",
       "kind": "import",
       "line": 2

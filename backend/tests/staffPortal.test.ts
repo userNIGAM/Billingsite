@@ -160,6 +160,13 @@ describe('staff portal, verification queues and retention', () => {
         employmentStatus: 'ACTIVE',
       });
       expect(enabled.status).toBe(200);
+
+      // Status changes bump tokenVersion (session invalidation), so re-login.
+      const relogin = await staff.post('/api/auth/login').send({
+        identifier: STAFF_USERNAME,
+        password: STAFF_PASSWORD,
+      });
+      expect(relogin.status).toBe(200);
     });
   });
 
@@ -574,7 +581,15 @@ describe('staff portal, verification queues and retention', () => {
       expect(newPasswordLogin.status).toBe(200);
       expect(data(newPasswordLogin).admin.mustChangePassword).toBe(true);
 
-      // Replace the temp password: the flag clears and the session keeps working.
+      // Admin reset invalidated existing sessions (tokenVersion bump). Re-login with reset password.
+      const reloginAfterReset = await staff.post('/api/auth/login').send({
+        identifier: STAFF_USERNAME,
+        password: 'ResetPass999!',
+      });
+      expect(reloginAfterReset.status).toBe(200);
+
+      // Replace the temp password: the flag clears. Password change also rotates tokenVersion,
+      // so this session receives a fresh cookie and remains valid.
       const changed = await staff.post('/api/me/change-password').send({
         currentPassword: 'ResetPass999!',
         newPassword: 'WorkingPass777!',

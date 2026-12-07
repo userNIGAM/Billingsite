@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { csrfProtection } from '../middleware/csrf';
-import { requireAdmin, requireAuth } from '../middleware/auth';
+import { requireAdmin, requireAuth, requireRole } from '../middleware/auth';
 import healthRoutes from './health.routes';
 import authRoutes from './auth.routes';
 import meRoutes from './me.routes';
@@ -20,6 +20,7 @@ import reportRoutes from './report.routes';
 import settingsRoutes from './settings.routes';
 import auditLogRoutes from './auditLog.routes';
 import staffUserRoutes from './staffUser.routes';
+import kitchenUserRoutes from './kitchenUser.routes';
 import orderRoutes from './order.routes';
 import visitorOrderRoutes from './visitorOrder.routes';
 import paymentRequestRoutes from './paymentRequest.routes';
@@ -37,24 +38,25 @@ router.use('/auth', authRoutes);
 // handler instead of being swallowed by requireAuth.
 //
 // `requireAdmin` gates the management surfaces a staff account must never
-// reach. The shared read surfaces staff DO need (menu, customer search,
-// orders, their own submissions) stay open to both signed-in roles and apply
-// per-route guards where a mutation needs to stay admin-only.
+// reach. Shared work surfaces needed by staff stay open to ADMIN/STAFF and
+// apply per-route guards where a mutation must stay admin-only. KITCHEN is a
+// separate portal role and must not access admin/staff surfaces.
 router.use('/me', csrfProtection, requireAuth, meRoutes);
 router.use('/khatas', csrfProtection, requireAuth, requireAdmin, khataRoutes);
 router.use('/bosses', csrfProtection, requireAuth, requireAdmin, bossRoutes);
 router.use('/offices', csrfProtection, requireAuth, requireAdmin, officeRoutes);
 router.use('/staff', csrfProtection, requireAuth, requireAdmin, staffRoutes);
 router.use('/staff-users', csrfProtection, requireAuth, requireAdmin, staffUserRoutes);
-router.use('/items', csrfProtection, requireAuth, itemRoutes);
-router.use('/customers', csrfProtection, requireAuth, customerRoutes);
-router.use('/consumption', csrfProtection, requireAuth, consumptionRoutes);
-router.use('/orders', csrfProtection, requireAuth, orderRoutes);
-router.use('/visitor-orders', csrfProtection, requireAuth, visitorOrderRoutes);
-router.use('/payment-requests', csrfProtection, requireAuth, paymentRequestRoutes);
-router.use('/customer-requests', csrfProtection, requireAuth, customerRequestRoutes);
-router.use('/bills', csrfProtection, requireAuth, billRoutes);
-router.use('/payments', csrfProtection, requireAuth, paymentRoutes);
+router.use('/kitchen-users', csrfProtection, requireAuth, requireAdmin, kitchenUserRoutes);
+router.use('/items', csrfProtection, requireAuth, requireRole('ADMIN', 'STAFF'), itemRoutes);
+router.use('/customers', csrfProtection, requireAuth, requireRole('ADMIN', 'STAFF'), customerRoutes);
+router.use('/consumption', csrfProtection, requireAuth, requireRole('ADMIN', 'STAFF'), consumptionRoutes);
+router.use('/orders', csrfProtection, requireAuth, requireRole('ADMIN', 'STAFF'), orderRoutes);
+router.use('/visitor-orders', csrfProtection, requireAuth, requireRole('ADMIN', 'STAFF'), visitorOrderRoutes);
+router.use('/payment-requests', csrfProtection, requireAuth, requireRole('ADMIN', 'STAFF'), paymentRequestRoutes);
+router.use('/customer-requests', csrfProtection, requireAuth, requireRole('ADMIN', 'STAFF'), customerRequestRoutes);
+router.use('/bills', csrfProtection, requireAuth, requireRole('ADMIN', 'STAFF'), billRoutes);
+router.use('/payments', csrfProtection, requireAuth, requireRole('ADMIN', 'STAFF'), paymentRoutes);
 router.use('/expenses', csrfProtection, requireAuth, requireAdmin, expenseRoutes);
 router.use('/expense-categories', csrfProtection, requireAuth, requireAdmin, expenseCategoryRoutes);
 router.use('/dashboard', csrfProtection, requireAuth, requireAdmin, dashboardRoutes);
