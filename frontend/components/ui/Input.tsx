@@ -1,4 +1,4 @@
-﻿import { forwardRef, useEffect, useId, useState } from 'react';
+import { forwardRef, useEffect, useId, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import NepaliDate from 'nepali-date-converter';
@@ -203,7 +203,7 @@ const BSDateInput = forwardRef<HTMLInputElement, InputProps>(function BSDateInpu
               <button type="button" className="text-xs text-brand-700" onClick={() => { emit(todayBusinessDate()); setOpen(false); }}>
                 Today (BS)
               </button>
-              {selectedBs ? <span className="text-[10px] text-gray-500">AD: {(() => { try { return bsToAd(selectedBs); } catch { return ''; } })()}</span> : null}
+              {selectedBs ? <span className="text-[10px] text-gray-500">AD: {(() => { try { return bsToAd(selectedBs); } catch { return ''; } })()}</span> : <span className="text-[10px] text-gray-400">Select BS date</span>}
             </div>
           </div>
         ) : null}

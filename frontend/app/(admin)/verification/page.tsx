@@ -16,7 +16,7 @@ import { paymentRequestService } from '../../../lib/services/queueService';
 import { ApiError } from '../../../lib/apiClient';
 import type { PaymentRequest } from '../../../types/api';
 import { formatNPR, paisaToRupees, rupeesToPaisa } from '../../../utils/money';
-import { formatDateTime, todayBusinessDate } from '../../../utils/date';
+import { formatDate, formatDateTime, todayBusinessDate } from '../../../utils/date';
 
 const PAGE_SIZE = 20;
 type Filter = 'PENDING' | 'APPROVED' | 'REJECTED' | 'CANCELLED' | 'ALL';
@@ -201,7 +201,7 @@ export default function PaymentVerificationPage() {
                         <span className="ml-1 text-xs text-gray-500">{request.digitalChannel}</span>
                       ) : null}
                     </Td>
-                    <Td className="text-xs text-gray-500">{request.paymentDate}</Td>
+                    <Td className="text-xs text-gray-500">{formatDate(request.paymentDate)}</Td>
                     <Td className="text-xs text-gray-500">
                       {request.submittedByNameSnapshot}
                       <span className="block text-gray-400">{formatDateTime(request.createdAt)}</span>

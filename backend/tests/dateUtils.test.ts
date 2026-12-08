@@ -1,4 +1,4 @@
-﻿import {
+import {
   adToBs,
   bsToAd,
   addDays,
@@ -36,6 +36,14 @@ describe('Bikram Sambat business dates', () => {
     }
   });
 
+  it('round-trips BS->AD->BS for representative BS dates', () => {
+    const samples = ['2080-12-30', '2081-01-01', '2082-04-01', '2083-08-18', '2083-08-21'];
+    for (const bs of samples) {
+      if (!validateDateStr(bs)) continue;
+      expect(adToBs(bsToAd(bs))).toBe(bs);
+    }
+  });
+
   it('handles variable month lengths and month navigation boundaries', () => {
     expect(startOfMonthDate('2083-01')).toBe('2083-01-01');
     const end = endOfMonthDate('2083-01');
@@ -47,8 +55,11 @@ describe('Bikram Sambat business dates', () => {
   it('rejects malformed, impossible, and unsupported dates', () => {
     expect(validateDateStr('2083-1-01')).toBe(false);
     expect(validateDateStr('2083-13-01')).toBe(false);
+    expect(validateDateStr('2083-08-32')).toBe(false);
     expect(validateDateStr('1999-01-01')).toBe(false); // outside supported range
+    expect(validateDateStr('2091-01-01')).toBe(false); // outside supported range
     expect(() => adToBs('2026-02-30')).toThrow();
+    expect(() => adToBs('2026-13-01')).toThrow();
     expect(() => bsToAd('not-a-date')).toThrow();
   });
 
