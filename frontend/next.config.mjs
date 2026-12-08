@@ -39,7 +39,8 @@ const nextConfig = {
   experimental: {
     agentUpgrade: 'security',
   },
-  allowedDevOrigins: ['192.168.100.33'],
+  // Includes localhost/127.0.0.1 so local manual testing works when opened by IP/host variant.
+  allowedDevOrigins: ['192.168.100.33', '127.0.0.1', 'localhost'],
   async rewrites() {
     return [{ source: '/api/:path*', destination: `${backendUrl}/api/:path*` }];
   },
