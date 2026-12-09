@@ -47,6 +47,9 @@ export const env = {
   jwtSecret: required('JWT_SECRET'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '7d',
   adminSetupToken: process.env.ADMIN_SETUP_TOKEN ?? '',
+  adminName: process.env.ADMIN_NAME ?? '',
+  adminEmail: process.env.ADMIN_EMAIL ?? '',
+  adminPassword: process.env.ADMIN_PASSWORD ?? '',
 
   frontendUrl,
 
