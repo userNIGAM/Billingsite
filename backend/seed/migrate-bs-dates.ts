@@ -1,5 +1,5 @@
 ﻿/**
- * One-time AD business-date migration / corrective audit.
+ * One-time AD->BS business-date migration / corrective audit.
  *
  * Safe usage:
  *   npm run migrate:bs-dates -- --dry-run
@@ -13,29 +13,17 @@
  * because that value can be either an AD date or a BS date. This script does
  * NOT guess for ambiguous values. It reports them for manual review unless
  * --assume-ad is explicitly provided.
+ *
+ * For ambiguous production corrections, prefer the reviewed-mapping workflow:
+ *   npx tsx seed/export-bs-date-review.ts
+ *   npx tsx seed/apply-bs-date-corrections.ts --mapping reviewed.json --dry-run
  */
 import mongoose from 'mongoose';
 import { env } from '../config/env';
 import { adToBs, validateDateStr } from '../utils/date';
+import { BUSINESS_DATE_MAPPINGS } from './bsDateAudit';
 
-type Mapping = { collection: string; fields: string[] };
-
-const mappings: Mapping[] = [
-  { collection: 'consumptiontransactions', fields: ['businessDate'] },
-  { collection: 'dailyconsumptions', fields: ['businessDate'] },
-  { collection: 'payments', fields: ['paymentDate'] },
-  { collection: 'paymentrequests', fields: ['paymentDate'] },
-  { collection: 'bills', fields: ['businessDate', 'periodStart', 'periodEnd', 'lineItems.*.businessDate'] },
-  { collection: 'monthlysummaries', fields: ['periodKey', 'periodStart', 'periodEnd'] },
-  { collection: 'expenses', fields: ['businessDate'] },
-  { collection: 'khatas', fields: ['startDate', 'endDate'] },
-  { collection: 'bosses', fields: ['startDate', 'endDate'] },
-  { collection: 'staff', fields: ['startDate', 'endDate'] },
-  { collection: 'customerrequests', fields: ['startDate'] },
-  { collection: 'stafforders', fields: ['businessDate'] },
-  { collection: 'temporaryvisitororders', fields: ['businessDate', 'retentionDeleteAfter'] },
-  { collection: 'stockmovements', fields: ['businessDate'] },
-];
+const mappings = BUSINESS_DATE_MAPPINGS.map((m) => ({ collection: m.collection, fields: m.fields }));
 
 const VERSION = 'bs-business-date-v1';
 const isApply = process.argv.includes('--apply');
@@ -127,6 +115,9 @@ async function main(): Promise<void> {
 
   try {
     console.log(`Mode: ${isDryRun ? 'DRY RUN (no writes)' : 'APPLY'}${assumeAd ? ' [assume-ad]' : ''}`);
+    if (isApply && assumeAd) {
+      throw new Error('Refusing --apply --assume-ad for bulk correction. Use reviewed mapping workflow (seed/export-bs-date-review.ts + seed/apply-bs-date-corrections.ts).');
+    }
     for (const mapping of mappings) {
       if (!(await db.listCollections({ name: mapping.collection }).hasNext())) {
         console.log(`Skip missing collection: ${mapping.collection}`);

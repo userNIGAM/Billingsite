@@ -11,6 +11,7 @@
     "test": "jest --runInBand",
     "seed": "tsx seed/seed.ts",
     "seed:khatas": "tsx seed/khatas.ts",
+    "seed:new-khatas": "tsx seed/seed-khatas.ts",
     "seed:catalog": "tsx seed/catalog.ts",
     "seed:khaja-2026-11-20": "tsx seed/khaja-2026-11-20.ts",
     "seed:khaja-nov": "tsx seed/khaja-nov-2026.ts",

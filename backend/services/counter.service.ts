@@ -1,17 +1,18 @@
 ﻿import { Counter } from '../models/counter.model';
 import { todayBusinessDate } from '../utils/date';
+import type { ClientSession } from 'mongoose';
 
-async function nextSequence(key: string): Promise<number> {
+async function nextSequence(key: string, session?: ClientSession): Promise<number> {
   const counter = await Counter.findByIdAndUpdate(
     key,
     { $inc: { seq: 1 } },
-    { new: true, upsert: true, setDefaultsOnInsert: true }
+    { new: true, upsert: true, setDefaultsOnInsert: true, session }
   );
   return counter?.seq ?? 1;
 }
 
-export function nextKhataCode(): Promise<string> {
-  return nextSequence('khata').then((seq) => `KH-${String(seq).padStart(6, '0')}`);
+export function nextKhataCode(session?: ClientSession): Promise<string> {
+  return nextSequence('khata', session).then((seq) => `KH-${String(seq).padStart(6, '0')}`);
 }
 
 export function nextTransactionCode(): Promise<string> {

@@ -28,7 +28,7 @@ const khataSchema = new Schema(
     defaultStaffBillingResponsibility: {
       type: String,
       enum: ['OFFICE', 'SELF'],
-      default: 'OFFICE',
+      default: 'SELF',
     },
     // Office-only: which payers this khata supports (DIRECT / GROUPS / MIXED).
     // Null for individual khatas.

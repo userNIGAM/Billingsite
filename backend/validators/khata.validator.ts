@@ -24,7 +24,7 @@ export const createOfficeSchema = z.object({
   // GROUPS = bosses/staff only (no office ledger); MIXED = both (default, so
   // every office structure the old API allowed stays reachable).
   billingMode: z.enum(['DIRECT', 'GROUPS', 'MIXED']).optional().default('MIXED'),
-  defaultStaffBillingResponsibility: z.enum(['OFFICE', 'SELF']).optional().default('OFFICE'),
+  defaultStaffBillingResponsibility: z.enum(['OFFICE', 'SELF']).optional().default('SELF'),
   // `initialBoss` (single) is kept as a legacy alias for `initialBosses`.
   initialBoss: z.object({
     name: z.string().trim().min(1).max(120),

@@ -105,6 +105,9 @@ describe('Canteen Khata API — end to end', () => {
       khataId: officeKhataId,
       bossId: extraBossId,
       name: 'Kumar Rai',
+      // Explicit: this staff member must bill through the boss group (the
+      // later "staff consumption routes into its boss billing group" test).
+      billingResponsibility: 'OFFICE',
       startDate: '2026-01-01',
     });
     expect(staffRes.status).toBe(201);

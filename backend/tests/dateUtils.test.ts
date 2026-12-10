@@ -10,17 +10,19 @@ import {
 } from '../utils/date';
 
 describe('Bikram Sambat business dates', () => {
-  it('converts reported reference dates correctly (AD <-> BS)', () => {
+  it('converts reported reference dates correctly (English <-> BS)', () => {
     expect(adToBs('2026-12-04')).toBe('2083-08-18');
     expect(bsToAd('2083-08-18')).toBe('2026-12-04');
     expect(formatBusinessDate('2083-08-18')).toBe(
-      'Mangsir 18, 2083 BS (2083-08-18) | December 4, 2026 AD (2026-12-04)'
+      'Mangsir 18, 2083 BS (2083-08-18) | December 4, 2026 (2026-12-04)'
     );
 
     expect(adToBs('2026-12-07')).toBe('2083-08-21');
     expect(bsToAd('2083-08-21')).toBe('2026-12-07');
     expect(formatDualDate('2083-08-21')).toContain('Mangsir 21, 2083 BS');
-    expect(formatDualDate('2083-08-21')).toContain('December 7, 2026 AD');
+    expect(formatDualDate('2083-08-21')).toContain('December 7, 2026');
+    expect(formatDualDate('2083-08-21')).not.toContain(' AD');
+    expect(formatDualDate('2083-08-21')).not.toMatch(/\bAD\b/);
   });
 
   it('converts known boundaries accurately', () => {
@@ -29,14 +31,14 @@ describe('Bikram Sambat business dates', () => {
     expect(bsToAd('2081-01-01')).toBe('2024-04-13');
   });
 
-  it('round-trips AD->BS->AD for representative dates', () => {
+  it('round-trips English->BS->English for representative dates', () => {
     const samples = ['2026-01-15', '2024-02-29', '2026-04-13', '2026-04-14', '2026-12-04', '2026-12-07'];
     for (const ad of samples) {
       expect(bsToAd(adToBs(ad))).toBe(ad);
     }
   });
 
-  it('round-trips BS->AD->BS for representative BS dates', () => {
+  it('round-trips BS->English->BS for representative BS dates', () => {
     const samples = ['2080-12-30', '2081-01-01', '2082-04-01', '2083-08-18', '2083-08-21'];
     for (const bs of samples) {
       if (!validateDateStr(bs)) continue;
@@ -63,7 +65,7 @@ describe('Bikram Sambat business dates', () => {
     expect(() => bsToAd('not-a-date')).toThrow();
   });
 
-  it('does not confuse AD-looking strings that are also valid BS strings by silently converting them', () => {
+  it('does not confuse English-looking strings that are also valid BS strings by silently converting them', () => {
     // 2026-12-07 is a valid BS date string (Chaitra 7, 2026 BS) in this dataset.
     expect(validateDateStr('2026-12-07')).toBe(true);
     expect(formatBusinessDate('2026-12-07')).toContain('Chaitra 7, 2026 BS');

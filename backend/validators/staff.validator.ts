@@ -5,7 +5,7 @@ export const createStaffSchema = z.object({
   khataId: objectId,
   bossId: objectId.optional(),
   name: z.string().trim().min(1, 'Staff name is required').max(120),
-  billingResponsibility: z.enum(['OFFICE', 'SELF']).optional().default('OFFICE'),
+  billingResponsibility: z.enum(['OFFICE', 'SELF']).optional(),
   openingBalancePaisa: z.coerce.number().int().min(0).optional().default(0),
   phone: z.string().trim().max(40).optional().default(''),
   address: z.string().trim().max(200).optional().default(''),

@@ -122,7 +122,7 @@ export async function createKhata(input: CreateKhataInput, admin: CurrentAdmin) 
           startDate: input.startDate,
           billingStartDay: input.billingStartDay ?? 1,
           defaultStaffBillingResponsibility: input.type === 'OFFICE'
-            ? input.defaultStaffBillingResponsibility ?? 'OFFICE'
+            ? input.defaultStaffBillingResponsibility ?? 'SELF'
             : undefined,
           // Offices: the office's OWN opening lives on the khata now (only
           // billed when billingMode is DIRECT or MIXED — GROUPS rejects a
@@ -162,7 +162,7 @@ export async function createKhata(input: CreateKhataInput, admin: CurrentAdmin) 
 
       for (const person of input.initialStaff ?? []) {
         assertStaffOpening(
-          person.billingResponsibility ?? input.defaultStaffBillingResponsibility ?? 'OFFICE',
+          person.billingResponsibility ?? input.defaultStaffBillingResponsibility ?? 'SELF',
           person.openingBalancePaisa ?? 0
         );
         // No boss index resolved = office pool (bossId null, valid in MIXED).
@@ -183,7 +183,7 @@ export async function createKhata(input: CreateKhataInput, admin: CurrentAdmin) 
               address: person.address ?? '',
               billingResponsibility: person.billingResponsibility
                 ?? input.defaultStaffBillingResponsibility
-                ?? 'OFFICE',
+                ?? 'SELF',
               openingBalancePaisa: person.openingBalancePaisa ?? 0,
               status: 'ACTIVE',
               startDate: input.startDate,
@@ -281,6 +281,7 @@ export async function getKhataDetail(id: string) {
 
   let bosses: Array<{ _id: string; name: string; phone: string; address: string; openingBalancePaisa: number; isDefault: boolean; status: string; duePaisa: number; staffCount: number }> = [];
   let staff: Awaited<ReturnType<typeof listStaff>>['rows'] = [];
+  let legacyOfficeOpeningPaisa = 0;
   if (khata.type === 'OFFICE') {
     const bossDocs = await Boss.find({ khataId: khata._id }).lean();
     const bossIds = bossDocs.map((b) => String(b._id));
@@ -291,6 +292,16 @@ export async function getKhataDetail(id: string) {
       listStaff({ khataId: id, page: 1, limit: 100 }),
     ]);
     staff = staffList.rows;
+    const legacyDefaultBoss = bossDocs.find((b) => b.isDefault);
+    if (
+      (khata.openingBalancePaisa ?? 0) === 0
+      && legacyDefaultBoss
+      && (bossBillCounts.get(String(legacyDefaultBoss._id)) ?? 0) === 0
+    ) {
+      // Old offices kept their own direct due on a hidden default boss. That
+      // balance belongs to the office-owned ledger, not to the members.
+      legacyOfficeOpeningPaisa = legacyDefaultBoss.openingBalancePaisa ?? 0;
+    }
     bosses = bossDocs.map((b) => {
       const id = String(b._id);
       // Boss opening shows as due only until their first group bill exists.
@@ -309,6 +320,27 @@ export async function getKhataDetail(id: string) {
     });
   }
 
+  let officeOwnedOutstandingPaisa = 0;
+  let memberOutstandingPaisa = 0;
+  if (khata.type === 'OFFICE') {
+    const [officeRows] = await Promise.all([
+      Bill.aggregate<{ due: number; count: number }>([
+        { $match: { khataId: khata._id, bossId: null, staffId: null, scope: 'OFFICE', isVoided: false } },
+        { $group: { _id: null, due: { $sum: '$duePaisa' }, count: { $sum: 1 } } },
+      ]),
+    ]);
+    const officeBillCount = officeRows[0]?.count ?? 0;
+    officeOwnedOutstandingPaisa =
+      (officeRows[0]?.due ?? 0)
+      + ((khata.billingMode === 'DIRECT' || khata.billingMode === 'MIXED') && officeBillCount === 0
+        ? (khata.openingBalancePaisa ?? 0)
+        : 0)
+      + legacyOfficeOpeningPaisa;
+    memberOutstandingPaisa = due - officeOwnedOutstandingPaisa;
+  } else {
+    officeOwnedOutstandingPaisa = due;
+  }
+
   // An office's own opening lives on the khata itself now. Legacy offices
   // created before billingMode existed may still carry it on an old default
   // "Office Direct" boss — surface that value until the migration moves it.
@@ -319,6 +351,9 @@ export async function getKhataDetail(id: string) {
   return {
     khata: { ...khata, _id: String(khata._id), openingBalancePaisa },
     duePaisa: due,
+    officeOwnedOutstandingPaisa,
+    memberOutstandingPaisa,
+    combinedOutstandingPaisa: due,
     currentPeriod,
     bosses,
     staff,

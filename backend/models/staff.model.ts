@@ -13,7 +13,7 @@ const staffSchema = new Schema(
     billingResponsibility: {
       type: String,
       enum: STAFF_BILLING_RESPONSIBILITIES,
-      default: 'OFFICE',
+      default: 'SELF',
     },
     // Migrated paper due carried into this staff member's first personal bill.
     // Only meaningful when billingResponsibility === 'SELF'.

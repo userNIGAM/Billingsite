@@ -343,7 +343,9 @@ export async function createStaff(input: CreateStaffInput, admin: CurrentAdmin) 
     throw ApiError.validation('Every staff member of a GROUPS office must belong to a boss (bossId is required).');
   }
 
-  const billingResponsibility = input.billingResponsibility ?? khata.defaultStaffBillingResponsibility ?? 'OFFICE';
+  const billingResponsibility = input.billingResponsibility
+    ?? khata.defaultStaffBillingResponsibility
+    ?? 'SELF';
   assertStaffOpening(billingResponsibility, input.openingBalancePaisa ?? 0);
 
   const staff = await Staff.create({

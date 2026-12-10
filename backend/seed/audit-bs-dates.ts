@@ -1,83 +1,111 @@
-﻿/**
- * Dry-run audit for suspicious BS business dates.
+/**
+ * Read-only BS business-date audit.
  *
  * Usage:
  *   npx tsx seed/audit-bs-dates.ts
+ *   npx tsx seed/audit-bs-dates.ts --json
  *
- * Read-only. Does not modify data.
- * Flags records where stored BS businessDate differs from the BS date derived
- * from createdAt (Kathmandu) or where a naive AD->BS year+57/month-day copy
- * pattern is detected. Review manually before any correction.
+ * READ ONLY: no writes, no migrations, no corrections.
  */
 import mongoose from 'mongoose';
 import { env } from '../config/env';
-import { adToBs, bsToAd, toBusinessDate, validateDateStr } from '../utils/date';
+import { BUSINESS_DATE_MAPPINGS, classifyDateValue, isDateStr, isMonthStr } from './bsDateAudit';
 
-type Mapping = { collection: string; fields: string[]; createdAt?: boolean };
-
-const mappings: Mapping[] = [
-  { collection: 'consumptiontransactions', fields: ['businessDate'], createdAt: true },
-  { collection: 'dailyconsumptions', fields: ['businessDate'], createdAt: true },
-  { collection: 'payments', fields: ['paymentDate'], createdAt: true },
-  { collection: 'paymentrequests', fields: ['paymentDate'], createdAt: true },
-  { collection: 'bills', fields: ['businessDate', 'periodStart', 'periodEnd'], createdAt: true },
-  { collection: 'expenses', fields: ['businessDate'], createdAt: true },
-  { collection: 'stafforders', fields: ['businessDate'], createdAt: true },
-  { collection: 'temporaryvisitororders', fields: ['businessDate'], createdAt: true },
-];
-
-function naiveYearShiftBs(value: string): string | null {
-  // Wrong pattern: AD YYYY-MM-DD was "converted" by adding 56/57 to year and keeping month/day.
-  // If stored BS is Y-M-D, possible source AD is (Y-57)-M-D etc.
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
-  const [y, m, d] = value.split('-').map(Number);
-  for (const off of [56, 57, 58]) {
-    const ad = `${y - off}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-    try {
-      const correct = adToBs(ad);
-      if (correct !== value) return `${value} looks like naive year+${off} copy of AD ${ad}; correct BS would be ${correct}`;
-    } catch { /* ignore */ }
-  }
-  return null;
-}
+type Finding = ReturnType<typeof classifyDateValue>['finding'];
 
 async function main() {
   await mongoose.connect(env.mongodbUri);
   const db = mongoose.connection.db!;
-  const findings: any[] = [];
+  const json = process.argv.includes('--json');
+  const report = {
+    mode: 'READ_ONLY_AUDIT',
+    databaseName: db.databaseName,
+    collectionsInspected: [] as string[],
+    collectionsMissing: [] as string[],
+    totals: {
+      collectionsInspected: 0,
+      collectionsMissing: 0,
+      recordsInspected: 0,
+      dateValuesInspected: 0,
+      validBs: 0,
+      invalidBs: 0,
+      ambiguousAdOrBs: 0,
+      suspiciousPattern: 0,
+      manualReview: 0,
+    },
+    byCollection: {} as Record<string, any>,
+    findings: [] as NonNullable<Finding>[],
+  };
+
   try {
-    for (const mapping of mappings) {
-      if (!(await db.listCollections({ name: mapping.collection }).hasNext())) continue;
-      const cursor = db.collection(mapping.collection).find({});
+    for (const mapping of BUSINESS_DATE_MAPPINGS) {
+      const exists = await db.listCollections({ name: mapping.collection }).hasNext();
+      if (!exists) {
+        report.collectionsMissing.push(mapping.collection);
+        report.totals.collectionsMissing++;
+        report.byCollection[mapping.collection] = { missing: true };
+        continue;
+      }
+      report.collectionsInspected.push(mapping.collection);
+      report.totals.collectionsInspected++;
+      const col = db.collection(mapping.collection);
+      const stats = { recordsInspected: 0, dateValuesInspected: 0, validBs: 0, invalidBs: 0, ambiguousAdOrBs: 0, suspiciousPattern: 0, manualReview: 0 };
+      const cursor = col.find({});
       while (await cursor.hasNext()) {
-        const doc = await cursor.next();
+        const doc = await cursor.next() as Record<string, unknown> | null;
         if (!doc) continue;
+        stats.recordsInspected++; report.totals.recordsInspected++;
+
         for (const field of mapping.fields) {
-          const value = doc[field];
-          if (typeof value !== 'string') continue;
-          if (!validateDateStr(value)) {
-            findings.push({ collection: mapping.collection, id: String(doc._id), field, value, issue: 'invalid/unsupported BS date' });
-            continue;
-          }
-          const naive = naiveYearShiftBs(value);
-          if (naive) findings.push({ collection: mapping.collection, id: String(doc._id), field, value, issue: naive, adEquivalent: bsToAd(value) });
-          if (mapping.createdAt && doc.createdAt instanceof Date) {
-            const createdBs = toBusinessDate(doc.createdAt);
-            // only flag large mismatch (> 31 days) to avoid timezone-boundary noise
-            const adStored = bsToAd(value);
-            const adCreated = bsToAd(createdBs);
-            const diffDays = Math.round((new Date(adStored + 'T00:00:00Z').getTime() - new Date(adCreated + 'T00:00:00Z').getTime()) / 86400000);
-            if (Math.abs(diffDays) > 31) {
-              findings.push({ collection: mapping.collection, id: String(doc._id), field, value, issue: `stored BS differs from createdAt-derived BS by ${diffDays} days`, createdAt: doc.createdAt.toISOString(), createdAtBs: createdBs });
+          const inspect = (fieldPath: string, value: unknown) => {
+            if (value === null || value === undefined || value === '') return;
+            if (!(isDateStr(value) || isMonthStr(value) || typeof value === 'string' || typeof value === 'number')) {
+              // still count/report unexpected type
             }
+            stats.dateValuesInspected++; report.totals.dateValuesInspected++;
+            const result = classifyDateValue({
+              collection: mapping.collection,
+              id: String(doc._id),
+              fieldPath,
+              value,
+              doc,
+              hasCreatedAtContext: mapping.hasCreatedAtContext,
+            });
+            if (result.kind === 'valid_bs') { stats.validBs++; report.totals.validBs++; return; }
+            const finding = result.finding!;
+            report.findings.push(finding);
+            if (result.kind === 'invalid_bs') { stats.invalidBs++; report.totals.invalidBs++; stats.manualReview++; report.totals.manualReview++; }
+            else if (result.kind === 'ambiguous_ad_or_bs') { stats.ambiguousAdOrBs++; report.totals.ambiguousAdOrBs++; stats.manualReview++; report.totals.manualReview++; }
+            else if (result.kind === 'suspicious_pattern') { stats.suspiciousPattern++; report.totals.suspiciousPattern++; stats.manualReview++; report.totals.manualReview++; }
+          };
+
+          if (field.includes('.*.')) {
+            const [arrayName, childPath] = field.split('.*.');
+            const rows = Array.isArray(doc[arrayName]) ? (doc[arrayName] as Record<string, unknown>[]) : [];
+            rows.forEach((row, index) => inspect(`${arrayName}.${index}.${childPath}`, row?.[childPath]));
+          } else {
+            inspect(field, doc[field]);
           }
         }
       }
+      report.byCollection[mapping.collection] = stats;
     }
-    console.log(JSON.stringify({ findingsCount: findings.length, findings }, null, 2));
-    console.log('Read-only audit complete. No data modified.');
+
+    // sanity: manualReview should equal invalid+ambiguous+suspicious
+    const sum = report.totals.invalidBs + report.totals.ambiguousAdOrBs + report.totals.suspiciousPattern;
+    if (sum !== report.totals.manualReview) {
+      report.totals.manualReview = sum;
+    }
+
+    if (json) {
+      console.log(JSON.stringify(report, null, 2));
+    } else {
+      console.log(JSON.stringify(report, null, 2));
+    }
+    console.error('Read-only audit complete. No data modified.');
   } finally {
     await mongoose.disconnect();
   }
 }
+
 main().catch((e) => { console.error(e); process.exitCode = 1; });
