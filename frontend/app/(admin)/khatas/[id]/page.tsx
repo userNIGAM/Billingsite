@@ -70,7 +70,16 @@ export default function KhataDetailPage() {
     );
   }
 
-  const { khata, bosses: bossRows, staff: staffRows, duePaisa, currentPeriod } = detail.data;
+  const {
+    khata,
+    bosses: bossRows,
+    staff: staffRows,
+    duePaisa,
+    officeOwnedOutstandingPaisa,
+    memberOutstandingPaisa,
+    combinedOutstandingPaisa,
+    currentPeriod,
+  } = detail.data;
   const billingMode = khata.billingMode ?? (khata.type === 'OFFICE' ? 'MIXED' : null);
   const isDirectOffice = khata.type === 'OFFICE' && billingMode === 'DIRECT';
   const isGroupsOffice = khata.type === 'OFFICE' && billingMode === 'GROUPS';
@@ -135,10 +144,26 @@ export default function KhataDetailPage() {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
-          label="Outstanding"
-          value={formatNPR(duePaisa)}
-          tone={duePaisa > 0 ? 'warning' : 'positive'}
+          label={khata.type === 'OFFICE' ? 'Office-owned outstanding' : 'Outstanding'}
+          value={formatNPR(khata.type === 'OFFICE' ? (officeOwnedOutstandingPaisa ?? 0) : duePaisa)}
+          tone={(khata.type === 'OFFICE' ? officeOwnedOutstandingPaisa ?? 0 : duePaisa) > 0 ? 'warning' : 'positive'}
         />
+        {khata.type === 'OFFICE' ? (
+          <StatCard
+            label="Member outstanding"
+            value={formatNPR(memberOutstandingPaisa ?? 0)}
+            hint="Informational only; not added to office-owned outstanding"
+            tone={(memberOutstandingPaisa ?? 0) > 0 ? 'warning' : 'positive'}
+          />
+        ) : null}
+        {khata.type === 'OFFICE' ? (
+          <StatCard
+            label="Combined outstanding"
+            value={formatNPR(combinedOutstandingPaisa ?? 0)}
+            hint="Office and member balances combined for information only"
+            tone={(combinedOutstandingPaisa ?? 0) > 0 ? 'warning' : 'positive'}
+          />
+        ) : null}
         <StatCard
           label={khata.type === 'OFFICE' ? 'Office opening balance' : 'Opening balance'}
           value={formatNPR(khata.openingBalancePaisa)}
@@ -223,6 +248,8 @@ export default function KhataDetailPage() {
             bossRows={bossRows}
             staffRows={staffRows}
             duePaisa={duePaisa}
+            officeOwnedOutstandingPaisa={officeOwnedOutstandingPaisa}
+            combinedOutstandingPaisa={combinedOutstandingPaisa}
             currentPeriod={currentPeriod}
             billingMode={billingMode}
             billingModeLabel={billingModeLabel}
@@ -303,6 +330,8 @@ function OverviewTab({
   bossRows,
   staffRows,
   duePaisa,
+  officeOwnedOutstandingPaisa,
+  combinedOutstandingPaisa,
   currentPeriod,
   billingMode,
   billingModeLabel,
@@ -350,6 +379,8 @@ function OverviewTab({
     duePaisa?: number;
   }>;
   duePaisa: number;
+  officeOwnedOutstandingPaisa: number;
+  combinedOutstandingPaisa: number;
   currentPeriod: { periodStart: string; periodEnd: string };
   billingMode: string | null;
   billingModeLabel: Record<string, string>;
@@ -425,7 +456,9 @@ function OverviewTab({
 
         <section className="rounded-lg border border-gray-200">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 px-4 py-3">
-            <h2 className="text-sm font-semibold text-gray-900">Ledger totals</h2>
+            <h2 className="text-sm font-semibold text-gray-900">
+              {khata.type === 'OFFICE' ? 'All associated ledgers' : 'Ledger totals'}
+            </h2>
             <span className="text-xs text-gray-500">{rangeLabel}</span>
           </div>
           {summaryLoading ? (
@@ -440,28 +473,36 @@ function OverviewTab({
                 <p className="text-xs text-gray-500">{summary.orderTotals.quantity} qty</p>
               </div>
               <div>
-                <p className="text-xs uppercase tracking-wide text-gray-500">Sales</p>
+                <p className="text-xs uppercase tracking-wide text-gray-500">
+                  {khata.type === 'OFFICE' ? 'Combined sales' : 'Sales'}
+                </p>
                 <p className="mt-1 font-semibold text-gray-900">
                   {formatNPR(summary.orderTotals.amountPaisa)}
                 </p>
               </div>
               <div>
-                <p className="text-xs uppercase tracking-wide text-gray-500">Payments</p>
+                <p className="text-xs uppercase tracking-wide text-gray-500">
+                  {khata.type === 'OFFICE' ? 'Combined payments' : 'Payments'}
+                </p>
                 <p className="mt-1 font-semibold text-gray-900">
                   {formatNPR(summary.paymentTotals.amountPaisa)}
                 </p>
                 <p className="text-xs text-gray-500">{summary.paymentTotals.count} receipts</p>
               </div>
               <div>
-                <p className="text-xs uppercase tracking-wide text-gray-500">Billed</p>
+                <p className="text-xs uppercase tracking-wide text-gray-500">
+                  {khata.type === 'OFFICE' ? 'Combined billed' : 'Billed'}
+                </p>
                 <p className="mt-1 font-semibold text-gray-900">
                   {formatNPR(summary.billTotals.billedTotalPaisa)}
                 </p>
               </div>
               <div>
-                <p className="text-xs uppercase tracking-wide text-gray-500">Outstanding</p>
+                <p className="text-xs uppercase tracking-wide text-gray-500">
+                  {khata.type === 'OFFICE' ? 'Combined outstanding (informational)' : 'Outstanding'}
+                </p>
                 <p className="mt-1 font-semibold text-amber-700">
-                  {formatNPR(summary.billTotals.outstandingPaisa)}
+                  {formatNPR(khata.type === 'OFFICE' ? combinedOutstandingPaisa ?? 0 : summary.billTotals.outstandingPaisa)}
                 </p>
               </div>
               <div>
@@ -480,9 +521,11 @@ function OverviewTab({
 
       <div className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
         <div className="rounded-lg border border-gray-200 px-4 py-3">
-          <p className="text-xs uppercase tracking-wide text-gray-500">Outstanding now</p>
-          <p className={`mt-1 text-xl font-semibold tabular-nums ${duePaisa > 0 ? 'text-amber-700' : 'text-brand-700'}`}>
-            {formatNPR(duePaisa)}
+          <p className="text-xs uppercase tracking-wide text-gray-500">
+            {khata.type === 'OFFICE' ? 'Office-owned outstanding now' : 'Outstanding now'}
+          </p>
+          <p className={`mt-1 text-xl font-semibold tabular-nums ${(khata.type === 'OFFICE' ? officeOwnedOutstandingPaisa : duePaisa) > 0 ? 'text-amber-700' : 'text-brand-700'}`}>
+            {formatNPR(khata.type === 'OFFICE' ? officeOwnedOutstandingPaisa ?? 0 : duePaisa)}
           </p>
         </div>
         <div className="rounded-lg border border-gray-200 px-4 py-3">
@@ -1162,7 +1205,7 @@ interface BossStaffRow {
   name: string;
   phone: string;
   address: string;
-  billingResponsibility: 'OFFICE' | 'SELF';
+  billingResponsibility: '' | 'OFFICE' | 'SELF';
   openingBalance: string;
 }
 
@@ -1195,7 +1238,7 @@ function AddBossModal({
         name: '',
         phone: '',
         address: '',
-        billingResponsibility: 'OFFICE',
+        billingResponsibility: '',
         openingBalance: '0',
       },
     ]);
@@ -1228,6 +1271,10 @@ function AddBossModal({
       setError('Every staff row needs a name, or remove the empty one.');
       return;
     }
+    if (staffRows.some((row) => !row.billingResponsibility)) {
+      setError("Choose who pays for every staff row's orders.");
+      return;
+    }
     setSaving(true);
     setError('');
     try {
@@ -1246,7 +1293,7 @@ function AddBossModal({
           name: row.name.trim(),
           phone: row.phone.trim() || undefined,
           address: row.address.trim() || undefined,
-          billingResponsibility: row.billingResponsibility,
+          billingResponsibility: row.billingResponsibility as 'OFFICE' | 'SELF',
           openingBalancePaisa:
             row.billingResponsibility === 'SELF' ? rupeesToPaisa(Number(row.openingBalance) || 0) : 0,
         });
@@ -1347,13 +1394,15 @@ function AddBossModal({
                 >
                   <Select
                     label="Who pays for orders?"
+                    required
                     value={row.billingResponsibility}
                     onChange={(e) =>
                       updateStaffRow(row.key, {
-                        billingResponsibility: e.target.value as 'OFFICE' | 'SELF',
+                        billingResponsibility: e.target.value as '' | 'OFFICE' | 'SELF',
                       })
                     }
                   >
+                    <option value="">Choose who pays…</option>
                     <option value="OFFICE">Boss pays (office)</option>
                     <option value="SELF">Staff pays personally</option>
                   </Select>

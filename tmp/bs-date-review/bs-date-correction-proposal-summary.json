@@ -1,0 +1,13 @@
+{
+  "total": 2133,
+  "counts": {
+    "STRONGLY_SUSPECTED": 2132,
+    "AMBIGUOUS": 1
+  },
+  "byGroup": {
+    "A_stored_equals_createdAt_kathmandu_ad": 226,
+    "B_backdated_stored_before_createdAt": 965,
+    "C_no_createdAt_dailyconsumption_derived_record": 940,
+    "B_stored_differs_from_createdAt": 2
+  }
+}

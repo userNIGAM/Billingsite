@@ -146,6 +146,46 @@ customers, items, transactions, or bills, run `npm run seed` from `backend/`.
 The dashboard starts with live, zero-valued totals and empty states until you
 add real records through the admin UI.
 
+### Seeding the new zero-balance khata catalog
+
+`npm run seed:new-khatas` creates the 27 offices, 15 bosses, 32 staff, and 28
+individual khatas for the new database. Every opening balance is `0`; it
+creates **no** bills, payments, orders, expenses, summaries, or opening
+transactions. The seed is idempotent: re-running it only creates anything that
+is still missing, and it aborts without writing if an existing record
+conflicts with the expected name, office structure, or responsibility.
+
+It is manual-only and is never invoked by the server, build, or deployment.
+It loads `backend/.env` and uses the application's existing `MONGODB_URI` when
+`SEED_MONGODB_URI` is not explicitly supplied. No other database URI is ever
+used. The database name must match exactly in the URI, the expected-name
+variable, and the confirmation flag:
+
+```powershell
+cd backend
+# Optional one-run override; otherwise MONGODB_URI from backend/.env is used.
+# $env:SEED_MONGODB_URI = "mongodb://<host>:27017/<new-db-name>"
+$env:SEED_EXPECTED_DATABASE_NAME = "<database-name-from-the-URI>"
+$env:SEED_APPROVED_MONGODB_HOSTS = "<host-from-the-URI>"   # comma-separated, exact hosts
+npm run seed:new-khatas -- --confirm-seed=<database-name-from-the-URI>
+```
+
+The script prints only the target database name before writing. It refuses
+missing/ambiguous targets, production or production-like names, the old
+`khata`/`test` databases, system databases, mismatched hosts, and
+`NODE_ENV=production`. The target must support multi-document transactions (a
+replica set or sharded cluster); the seed refuses to write otherwise. Run it
+only after the new empty database exists.
+
+### Seeding the khaja menu items
+
+`npm run seed:khaja-items` upserts the 42-item khaja menu (khana, eggs, chau
+chau, chana/chola, half/full plates, tea, coffee, water, and sodas) into the
+`canteen_khata` database. It matches items by name, so re-running updates
+prices in place and never duplicates a product; existing item `_id`s are
+preserved. It refuses to run with `NODE_ENV=production` or against the old
+`9r6azur` cluster, and only writes to `canteen_khata`.
+
 ## 8. Running in Development
 
 ```bash

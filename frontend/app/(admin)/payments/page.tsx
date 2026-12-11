@@ -17,7 +17,7 @@ import { Pagination } from '../../../components/ui/Pagination';
 import { useToast } from '../../../providers/ToastProvider';
 import { useAsync } from '../../../hooks/useAsync';
 import { khataService } from '../../../lib/services/khataService';
-import { billService, paymentService } from '../../../lib/services/operationService';
+import { paymentService } from '../../../lib/services/operationService';
 import { ApiError } from '../../../lib/apiClient';
 import type { DigitalChannel, Payment, PaymentMethod } from '../../../types/api';
 import { formatNPR, rupeesToPaisa } from '../../../utils/money';
@@ -270,16 +270,8 @@ function RecordPaymentModal({
       if (!khataId || !selected) return Promise.resolve(0);
       if (selected.type === 'OFFICE') {
         if (officePayer === 'office') {
-          // Office ledger = bills scoped OFFICE + office opening balance.
-          return billService
-            .list({ khataId, page: 1, limit: 100 }, signal)
-            .then(async (bills) => {
-              const officeDue = bills.rows
-                .filter((b) => b.scope === 'OFFICE' && !b.isVoided)
-                .reduce((sum, b) => sum + b.duePaisa, 0);
-              const khata = await khataService.detail(khataId, signal);
-              return officeDue + (khata.khata.openingBalancePaisa ?? 0);
-            });
+          return khataService.detail(khataId, signal)
+            .then((detail) => detail.officeOwnedOutstandingPaisa);
         }
         if (officePayer.startsWith('staff:')) {
           return khataService.staffSummary(officePayer.slice(6), signal).then((summary) => summary.duePaisa);
@@ -297,6 +289,8 @@ function RecordPaymentModal({
 
   async function save() {
     if (!khataId) { setError('Choose a khata.'); return; }
+    if (balance.loading) { setError('Wait for the selected payer balance to load.'); return; }
+    if (balance.error) { setError(`Could not verify the selected payer balance: ${balance.error}`); return; }
     if (selected?.type === 'OFFICE' && !officePayer) {
       setError('Choose who is paying — the office, a boss, or a self-paying staff member.');
       return;
@@ -355,7 +349,7 @@ function RecordPaymentModal({
       footer={
         <>
           <Button variant="secondary" onClick={onClose} disabled={saving}>Cancel</Button>
-          <Button onClick={save} loading={saving}>Record</Button>
+          <Button onClick={save} loading={saving} disabled={balance.loading || Boolean(balance.error)}>Record</Button>
         </>
       }
     >

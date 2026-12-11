@@ -1,0 +1,165 @@
+{
+  "mode": "READ_ONLY_EXPORT",
+  "databaseName": "test",
+  "generatedAt": "2026-12-07T14:51:06.188Z",
+  "outDir": "../tmp/bs-date-review",
+  "collectionsInspected": [
+    "consumptiontransactions",
+    "dailyconsumptions",
+    "payments",
+    "paymentrequests",
+    "bills",
+    "monthlysummaries",
+    "expenses",
+    "khatas",
+    "bosses",
+    "staffs",
+    "customerrequests",
+    "stafforders",
+    "temporaryvisitororders",
+    "stockmovements"
+  ],
+  "collectionsMissing": [],
+  "totals": {
+    "recordsInspected": 2131,
+    "dateValuesInspected": 2133,
+    "validBs": 0,
+    "invalidBs": 0,
+    "ambiguousAdOrBs": 2133,
+    "suspiciousPattern": 0,
+    "manualReview": 2133
+  },
+  "byCollection": {
+    "consumptiontransactions": {
+      "recordsInspected": 1075,
+      "dateValuesInspected": 1075,
+      "validBs": 0,
+      "invalidBs": 0,
+      "ambiguousAdOrBs": 1075,
+      "suspiciousPattern": 0,
+      "manualReview": 1075
+    },
+    "dailyconsumptions": {
+      "recordsInspected": 940,
+      "dateValuesInspected": 940,
+      "validBs": 0,
+      "invalidBs": 0,
+      "ambiguousAdOrBs": 940,
+      "suspiciousPattern": 0,
+      "manualReview": 940
+    },
+    "payments": {
+      "recordsInspected": 3,
+      "dateValuesInspected": 3,
+      "validBs": 0,
+      "invalidBs": 0,
+      "ambiguousAdOrBs": 3,
+      "suspiciousPattern": 0,
+      "manualReview": 3
+    },
+    "paymentrequests": {
+      "recordsInspected": 0,
+      "dateValuesInspected": 0,
+      "validBs": 0,
+      "invalidBs": 0,
+      "ambiguousAdOrBs": 0,
+      "suspiciousPattern": 0,
+      "manualReview": 0
+    },
+    "bills": {
+      "recordsInspected": 1,
+      "dateValuesInspected": 2,
+      "validBs": 0,
+      "invalidBs": 0,
+      "ambiguousAdOrBs": 2,
+      "suspiciousPattern": 0,
+      "manualReview": 2
+    },
+    "monthlysummaries": {
+      "recordsInspected": 0,
+      "dateValuesInspected": 0,
+      "validBs": 0,
+      "invalidBs": 0,
+      "ambiguousAdOrBs": 0,
+      "suspiciousPattern": 0,
+      "manualReview": 0
+    },
+    "expenses": {
+      "recordsInspected": 0,
+      "dateValuesInspected": 0,
+      "validBs": 0,
+      "invalidBs": 0,
+      "ambiguousAdOrBs": 0,
+      "suspiciousPattern": 0,
+      "manualReview": 0
+    },
+    "khatas": {
+      "recordsInspected": 61,
+      "dateValuesInspected": 62,
+      "validBs": 0,
+      "invalidBs": 0,
+      "ambiguousAdOrBs": 62,
+      "suspiciousPattern": 0,
+      "manualReview": 62
+    },
+    "bosses": {
+      "recordsInspected": 16,
+      "dateValuesInspected": 16,
+      "validBs": 0,
+      "invalidBs": 0,
+      "ambiguousAdOrBs": 16,
+      "suspiciousPattern": 0,
+      "manualReview": 16
+    },
+    "staffs": {
+      "recordsInspected": 35,
+      "dateValuesInspected": 35,
+      "validBs": 0,
+      "invalidBs": 0,
+      "ambiguousAdOrBs": 35,
+      "suspiciousPattern": 0,
+      "manualReview": 35
+    },
+    "customerrequests": {
+      "recordsInspected": 0,
+      "dateValuesInspected": 0,
+      "validBs": 0,
+      "invalidBs": 0,
+      "ambiguousAdOrBs": 0,
+      "suspiciousPattern": 0,
+      "manualReview": 0
+    },
+    "stafforders": {
+      "recordsInspected": 0,
+      "dateValuesInspected": 0,
+      "validBs": 0,
+      "invalidBs": 0,
+      "ambiguousAdOrBs": 0,
+      "suspiciousPattern": 0,
+      "manualReview": 0
+    },
+    "temporaryvisitororders": {
+      "recordsInspected": 0,
+      "dateValuesInspected": 0,
+      "validBs": 0,
+      "invalidBs": 0,
+      "ambiguousAdOrBs": 0,
+      "suspiciousPattern": 0,
+      "manualReview": 0
+    },
+    "stockmovements": {
+      "recordsInspected": 0,
+      "dateValuesInspected": 0,
+      "validBs": 0,
+      "invalidBs": 0,
+      "ambiguousAdOrBs": 0,
+      "suspiciousPattern": 0,
+      "manualReview": 0
+    }
+  },
+  "files": {
+    "detailsCsv": "..\\tmp\\bs-date-review\\bs-date-review.csv",
+    "summaryJson": "..\\tmp\\bs-date-review\\bs-date-review-summary.json",
+    "byCollectionCsv": "..\\tmp\\bs-date-review\\bs-date-review-by-collection.csv"
+  }
+}

@@ -36,6 +36,9 @@ export interface KhataSummary {
 export interface KhataDetail {
   khata: Khata;
   duePaisa: number;
+  officeOwnedOutstandingPaisa: number;
+  memberOutstandingPaisa: number;
+  combinedOutstandingPaisa: number;
   currentPeriod: Period;
   bosses: Array<{
     _id: string;

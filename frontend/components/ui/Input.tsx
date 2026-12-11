@@ -142,15 +142,15 @@ const BSDateInput = forwardRef<HTMLInputElement, InputProps>(function BSDateInpu
   const blanks = Array.from({ length: first.getDay() });
 
   const selectedBs = isBsDateStr(draft) ? draft : null;
-  let adPreview = '';
+  let preview = '';
   if (selectedBs) {
-    try { adPreview = formatDualDate(selectedBs); } catch { adPreview = ''; }
+    try { preview = formatDualDate(selectedBs); } catch { preview = ''; }
   }
 
   return (
     <Field
       label={label}
-      hint={adPreview || hint || 'Bikram Sambat (BS) date (YYYY-MM-DD). AD date shown for reference.'}
+      hint={preview || hint || 'Bikram Sambat (BS) date (YYYY-MM-DD). English date shown for reference.'}
       error={error}
       required={required}
       className={className}
@@ -203,7 +203,7 @@ const BSDateInput = forwardRef<HTMLInputElement, InputProps>(function BSDateInpu
               <button type="button" className="text-xs text-brand-700" onClick={() => { emit(todayBusinessDate()); setOpen(false); }}>
                 Today (BS)
               </button>
-              {selectedBs ? <span className="text-[10px] text-gray-500">AD: {(() => { try { return bsToAd(selectedBs); } catch { return ''; } })()}</span> : <span className="text-[10px] text-gray-400">Select BS date</span>}
+              {selectedBs ? <span className="text-[10px] text-gray-500">English: {(() => { try { return bsToAd(selectedBs); } catch { return ''; } })()}</span> : <span className="text-[10px] text-gray-400">Select BS date</span>}
             </div>
           </div>
         ) : null}

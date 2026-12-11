@@ -559,7 +559,7 @@ Legend: ᵘ = unique, ᵖᵘ = partial unique.
 7. `unitCostPaisa` snapshotted onto every consumption row for real COGS (accuracy badge depends on cost prices being entered).
 8. Seed data scaled up to ~2-3 months of transaction history (beyond the spec's bare minimum) so dashboard charts/reports have meaningful data.
 
-## Step 3A (implemented, backend foundation) � KITCHEN role + account management
+## Step 3A (implemented, backend foundation) � KITCHEN role + account management
 
 - Roles: Admin.role now supports ADMIN | STAFF | KITCHEN (same collection/auth system). Added 	okenVersion (default 0) for JWT session invalidation.
 - Auth: JWT payload includes {sub, role, tokenVersion}. equireAuth reloads account and rejects missing/disabled accounts and tokenVersion mismatch (401). Login remains POST /api/auth/login (identifier=email/username/staffCode) with HttpOnly cookie.
@@ -567,3 +567,13 @@ Legend: ᵘ = unique, ᵖᵘ = partial unique.
 - Admin-only Kitchen account management endpoints (CSRF+auth+requireAdmin): GET/POST /api/kitchen-users, GET/PATCH /api/kitchen-users/:id, PATCH /api/kitchen-users/:id/status, POST /api/kitchen-users/:id/reset-password. Server forces role=KITCHEN; password hashes never returned.
 - Authorization boundaries: KITCHEN may authenticate and use /api/me/self password change/logout; KITCHEN is blocked (403) from admin-only prefixes and ADMIN/STAFF work surfaces (/items,/customers,/consumption,/orders,/visitor-orders,/payment-requests,/customer-requests,/bills,/payments) via route-level equireRole('ADMIN','STAFF'). Existing per-route admin-only mutations (e.g. payment/bill/consumption void, payment-request approve/edit/reject, item mutations) remain.
 - No public kitchen registration; no role self-assignment; no Kitchen UI/order workflow/realtime in this step.
+
+## BS Date Audit / Safe Correction Workflow (2026-04-08)
+
+- Read-only audit is the only allowed first step for production data. No migration/correction writes without explicit owner approval.
+- ackend/seed/bsDateAudit.ts defines the canonical business-date field mapping (actual MongoDB collection names, including staffs) and shared classification.
+- ackend/seed/audit-bs-dates.ts is read-only: reports totals for records inspected, date values inspected, valid BS, invalid BS, ambiguous AD/BS, suspicious pattern, manual review, and missing collections. It does not double-count the same field.
+- ackend/seed/export-bs-date-review.ts is read-only: exports 	mp/bs-date-review/bs-date-review.csv, s-date-review-summary.json, and s-date-review-by-collection.csv for owner review. Each row includes collection, document id, field path, stored value, BS-interpretation AD equivalent, AD-interpretation BS equivalent, createdAt context (UTC + Kathmandu AD/BS), and NEEDS_OWNER_CONFIRMATION. createdAt is context only, never source-of-truth.
+- ackend/seed/bsDateCorrectionMapping.ts validates reviewed mapping JSON (ersion:1, explicit entries with collection/documentId/fieldPath/originalStoredValue/confirmedIntendedBsDate/evidenceSource/reviewerConfirmed). Rejects missing confirmation, duplicates, invalid BS, unknown collection/field paths, and bad original-value format.
+- ackend/seed/apply-bs-date-corrections.ts applies ONLY reviewed mapping files. Default dry-run. --apply requires --backup. Refuses --assume-ad. Rechecks current DB value against originalStoredValue before write (rejects mismatch/concurrent change), skips already-corrected rows, writes audit log fields (sDateCorrectionVersion, sDateCorrectionLog), and emits before/after report JSON.
+- Never infer intended dates from createdAt/updatedAt or fixed offsets. Unreviewed ambiguous values remain unchanged.

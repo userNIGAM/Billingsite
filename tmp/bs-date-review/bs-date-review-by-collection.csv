@@ -1,0 +1,15 @@
+collection,missing,recordsInspected,dateValuesInspected,validBs,invalidBs,ambiguousAdOrBs,suspiciousPattern,manualReview
+consumptiontransactions,,1075,1075,0,0,1075,0,1075
+dailyconsumptions,,940,940,0,0,940,0,940
+payments,,3,3,0,0,3,0,3
+paymentrequests,,0,0,0,0,0,0,0
+bills,,1,2,0,0,2,0,2
+monthlysummaries,,0,0,0,0,0,0,0
+expenses,,0,0,0,0,0,0,0
+khatas,,61,62,0,0,62,0,62
+bosses,,16,16,0,0,16,0,16
+staffs,,35,35,0,0,35,0,35
+customerrequests,,0,0,0,0,0,0,0
+stafforders,,0,0,0,0,0,0,0
+temporaryvisitororders,,0,0,0,0,0,0,0
+stockmovements,,0,0,0,0,0,0,0

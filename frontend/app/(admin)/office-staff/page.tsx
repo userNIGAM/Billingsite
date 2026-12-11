@@ -180,7 +180,6 @@ export default function StaffPage() {
             _id: k._id,
             name: k.displayName,
             billingMode: k.billingMode ?? 'MIXED',
-            defaultStaffBillingResponsibility: k.defaultStaffBillingResponsibility ?? 'OFFICE',
           }))}
         onClose={() => setAddOpen(false)}
         onSaved={() => {
@@ -253,7 +252,7 @@ function TransferStaffModal({
     >
       <div className="flex flex-col gap-3">
         <Select label="New boss" value={bossId} onChange={(e) => setBossId(e.target.value)}>
-          <option value="">Office pool (no boss — office pays)</option>
+          <option value="">Office pool (no boss)</option>
           {(bosses.data ?? []).map((b) => (
             <option key={b._id} value={b._id}>{b.name}</option>
           ))}
@@ -283,7 +282,6 @@ function AddStaffModal({
     _id: string;
     name: string;
     billingMode: string;
-    defaultStaffBillingResponsibility: 'OFFICE' | 'SELF';
   }>;
   onClose: () => void;
   onSaved: () => void;
@@ -294,7 +292,9 @@ function AddStaffModal({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
-  const [billingResponsibility, setBillingResponsibility] = useState<'OFFICE' | 'SELF'>('OFFICE');
+  // No implicit default: the admin must explicitly choose who pays. A
+  // boss/staff membership must never silently become an OFFICE liability.
+  const [billingResponsibility, setBillingResponsibility] = useState<'' | 'OFFICE' | 'SELF'>('');
   const [openingBalance, setOpeningBalance] = useState('0');
   const [startDate, setStartDate] = useState('');
   const [notes, setNotes] = useState('');
@@ -320,6 +320,10 @@ function AddStaffModal({
     }
     if (isGroups && !bossId) {
       setError('A GROUPS office bills only through its bosses — pick a boss for this staff member.');
+      return;
+    }
+    if (!billingResponsibility) {
+      setError("Choose who pays for this staff member's orders.");
       return;
     }
     setSaving(true);
@@ -367,9 +371,9 @@ function AddStaffModal({
             const nextKhataId = e.target.value;
             setKhataId(nextKhataId);
             setBossId('');
-            setBillingResponsibility(
-              khatas.find((khata) => khata._id === nextKhataId)?.defaultStaffBillingResponsibility ?? 'OFFICE'
-            );
+            // Reset the choice so switching offices cannot inherit an old
+            // OFFICE/SELF answer from a different khata.
+            setBillingResponsibility('');
           }}
         >
           <option value="">Select a khata…</option>
@@ -386,7 +390,7 @@ function AddStaffModal({
             onChange={(e) => setBossId(e.target.value)}
           >
             <option value="">
-              {isGroups ? 'Pick a boss…' : 'Office pool (no boss — office pays)'}
+              {isGroups ? 'Pick a boss…' : 'Office pool (no boss)'}
             </option>
             {(bosses.data ?? []).map((b) => (
               <option key={b._id} value={b._id}>{b.name}</option>
@@ -396,9 +400,11 @@ function AddStaffModal({
 
         <Select
           label="Who pays for this staff member's orders?"
+          required
           value={billingResponsibility}
-          onChange={(e) => setBillingResponsibility(e.target.value as 'OFFICE' | 'SELF')}
+          onChange={(e) => setBillingResponsibility(e.target.value as '' | 'OFFICE' | 'SELF')}
         >
+          <option value="">Choose who pays…</option>
           <option value="OFFICE">Office pays; balance goes to the office group</option>
           <option value="SELF">Staff pays; separate balance, bill shows the office</option>
         </Select>

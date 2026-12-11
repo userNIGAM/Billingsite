@@ -1,0 +1,283 @@
+{
+  "total": 2133,
+  "A": {
+    "count": 226,
+    "byCol": {
+      "consumptiontransactions": 120,
+      "payments": 1,
+      "khatas": 57,
+      "bosses": 16,
+      "staffs": 32
+    }
+  },
+  "B": {
+    "count": 967,
+    "byCol": {
+      "consumptiontransactions": 955,
+      "payments": 2,
+      "bills": 2,
+      "khatas": 5,
+      "staffs": 3
+    }
+  },
+  "C": {
+    "count": 940,
+    "byCol": {
+      "dailyconsumptions": 940
+    }
+  },
+  "D_backdated": {
+    "count": 965,
+    "byCol": {
+      "consumptiontransactions": 955,
+      "payments": 2,
+      "bills": 1,
+      "khatas": 4,
+      "staffs": 3
+    }
+  },
+  "B_examples": [
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b0284d4c47baab695f4703c",
+      "field": "businessDate",
+      "stored": "2026-11-21",
+      "created_utc": "2026-11-22T05:59:48.262Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-05",
+      "ctx": "{\"transactionCode\":\"TX-2026-000047\",\"khataId\":\"6ad4d14606a04fb39edcaac7\",\"consumerType\":\"BOSS\",\"consumerId\":\"6ad4d14706a04fb39edcaac9\",\"consumerNameSnapshot\":\"Srijana Mam\",\"consumerContextSnapshot\":\"Sunlight • Boss\",\"itemId\":\"6ad50236eb7acc889231a0f7\",\"itemNameSnapshot\":\"Tea\",\"servingLabel\":\"Milk\",\"quantity\":5,\"totalPaisa\":10000,\"businessDate\":\"2026-11-21\",\"createdAt\":\"2026-11-22T05:59:48.262Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b028610c47baab695f47179",
+      "field": "businessDate",
+      "stored": "2026-10-13",
+      "created_utc": "2026-11-22T06:05:04.380Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-06-27",
+      "ctx": "{\"transactionCode\":\"TX-2026-000049\",\"khataId\":\"6ad4d14606a04fb39edcaac7\",\"consumerType\":\"BOSS\",\"consumerId\":\"6ad4d14706a04fb39edcaac9\",\"consumerNameSnapshot\":\"Srijana Mam\",\"consumerContextSnapshot\":\"Sunlight • Boss\",\"itemId\":\"6ad50236eb7acc889231a0f7\",\"itemNameSnapshot\":\"Tea\",\"servingLabel\":\"Milk\",\"quantity\":2,\"totalPaisa\":4000,\"businessDate\":\"2026-10-13\",\"createdAt\":\"2026-11-22T06:05:04.380Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b028611c47baab695f47187",
+      "field": "businessDate",
+      "stored": "2026-10-14",
+      "created_utc": "2026-11-22T06:05:05.794Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-06-28",
+      "ctx": "{\"transactionCode\":\"TX-2026-000050\",\"khataId\":\"6ad4d14606a04fb39edcaac7\",\"consumerType\":\"BOSS\",\"consumerId\":\"6ad4d14706a04fb39edcaac9\",\"consumerNameSnapshot\":\"Srijana Mam\",\"consumerContextSnapshot\":\"Sunlight • Boss\",\"itemId\":\"6ad50236eb7acc889231a0f7\",\"itemNameSnapshot\":\"Tea\",\"servingLabel\":\"Milk\",\"quantity\":3,\"totalPaisa\":6000,\"businessDate\":\"2026-10-14\",\"createdAt\":\"2026-11-22T06:05:05.794Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b028a90c47baab695f473a6",
+      "field": "businessDate",
+      "stored": "2026-11-20",
+      "created_utc": "2026-11-22T06:24:16.334Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-04",
+      "ctx": "{\"transactionCode\":\"TX-2026-000052\",\"khataId\":\"6ad4d14e06a04fb39edcab01\",\"consumerType\":\"STAFF\",\"consumerId\":\"6ad4d14f06a04fb39edcab0d\",\"consumerNameSnapshot\":\"Rebecca Grand\",\"consumerContextSnapshot\":\"Grand • Office pool\",\"itemId\":\"6ad50236eb7acc889231a0f7\",\"itemNameSnapshot\":\"Tea\",\"servingLabel\":\"Milk\",\"quantity\":1,\"totalPaisa\":2000,\"businessDate\":\"2026-11-20\",\"createdAt\":\"2026-11-22T06:24:16.334Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b03036ec00a98974c3df1e8",
+      "field": "businessDate",
+      "stored": "2026-11-20",
+      "created_utc": "2026-11-22T14:59:58.233Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-04",
+      "ctx": "{\"transactionCode\":\"TX-2026-000060\",\"khataId\":\"6ad4d14b06a04fb39edcaae9\",\"consumerType\":\"BOSS\",\"consumerId\":\"6ad4d14c06a04fb39edcaaeb\",\"consumerNameSnapshot\":\"Kedar Sir\",\"consumerContextSnapshot\":\"HK Manpower • Boss\",\"itemId\":\"6b002f21b7872bb0ec8af125\",\"itemNameSnapshot\":\"Chola murai\",\"servingLabel\":\"Full Plate\",\"quantity\":1,\"totalPaisa\":5000,\"businessDate\":\"2026-11-20\",\"createdAt\":\"2026-11-22T14:59:58.233Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b030371c00a98974c3df1f7",
+      "field": "businessDate",
+      "stored": "2026-11-20",
+      "created_utc": "2026-11-22T15:00:01.126Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-04",
+      "ctx": "{\"transactionCode\":\"TX-2026-000061\",\"khataId\":\"6ad4d15106a04fb39edcab1e\",\"consumerType\":\"INDIVIDUAL\",\"consumerId\":\"6ad4d15106a04fb39edcab1e\",\"consumerNameSnapshot\":\"Bibek Bhai\",\"consumerContextSnapshot\":\"Individual\",\"itemId\":\"6ad50236eb7acc889231a0f7\",\"itemNameSnapshot\":\"Tea\",\"servingLabel\":\"Milk\",\"quantity\":1,\"totalPaisa\":2000,\"businessDate\":\"2026-11-20\",\"createdAt\":\"2026-11-22T15:00:01.126Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b030374c00a98974c3df204",
+      "field": "businessDate",
+      "stored": "2026-11-20",
+      "created_utc": "2026-11-22T15:00:04.213Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-04",
+      "ctx": "{\"transactionCode\":\"TX-2026-000062\",\"khataId\":\"6ad4d15106a04fb39edcab1e\",\"consumerType\":\"INDIVIDUAL\",\"consumerId\":\"6ad4d15106a04fb39edcab1e\",\"consumerNameSnapshot\":\"Bibek Bhai\",\"consumerContextSnapshot\":\"Individual\",\"itemId\":\"6ad5023aeb7acc889231a12a\",\"itemNameSnapshot\":\"Surya\",\"servingLabel\":\"Per Piece\",\"quantity\":1,\"totalPaisa\":2500,\"businessDate\":\"2026-11-20\",\"createdAt\":\"2026-11-22T15:00:04.213Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b030377c00a98974c3df213",
+      "field": "businessDate",
+      "stored": "2026-11-20",
+      "created_utc": "2026-11-22T15:00:07.400Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-04",
+      "ctx": "{\"transactionCode\":\"TX-2026-000063\",\"khataId\":\"6ad4d14506a04fb39edcaab8\",\"consumerType\":\"STAFF\",\"consumerId\":\"6ad4d14506a04fb39edcaaba\",\"consumerNameSnapshot\":\"Asmit\",\"consumerContextSnapshot\":\"Sharon • Office pool\",\"itemId\":\"6b002f21b7872bb0ec8af125\",\"itemNameSnapshot\":\"Chola murai\",\"servingLabel\":\"Full Plate\",\"quantity\":1,\"totalPaisa\":5000,\"businessDate\":\"2026-11-20\",\"createdAt\":\"2026-11-22T15:00:07.400Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b03037ac00a98974c3df222",
+      "field": "businessDate",
+      "stored": "2026-11-20",
+      "created_utc": "2026-11-22T15:00:10.163Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-04",
+      "ctx": "{\"transactionCode\":\"TX-2026-000064\",\"khataId\":\"6ad4d15206a04fb39edcab27\",\"consumerType\":\"INDIVIDUAL\",\"consumerId\":\"6ad4d15206a04fb39edcab27\",\"consumerNameSnapshot\":\"Prashant Bhattarai\",\"consumerContextSnapshot\":\"Individual\",\"itemId\":\"6ad5023aeb7acc889231a126\",\"itemNameSnapshot\":\"Sikhar Ice\",\"servingLabel\":\"Per Piece\",\"quantity\":1,\"totalPaisa\":2000,\"businessDate\":\"2026-11-20\",\"createdAt\":\"2026-11-22T15:00:10.163Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b03037dc00a98974c3df22f",
+      "field": "businessDate",
+      "stored": "2026-11-20",
+      "created_utc": "2026-11-22T15:00:13.150Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-04",
+      "ctx": "{\"transactionCode\":\"TX-2026-000065\",\"khataId\":\"6ad4d15206a04fb39edcab2d\",\"consumerType\":\"INDIVIDUAL\",\"consumerId\":\"6ad4d15206a04fb39edcab2d\",\"consumerNameSnapshot\":\"Dipak Tiwari\",\"consumerContextSnapshot\":\"Individual\",\"itemId\":\"6ad5023aeb7acc889231a12a\",\"itemNameSnapshot\":\"Surya\",\"servingLabel\":\"Per Piece\",\"quantity\":2,\"totalPaisa\":5000,\"businessDate\":\"2026-11-20\",\"createdAt\":\"2026-11-22T15:00:13.150Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b030380c00a98974c3df240",
+      "field": "businessDate",
+      "stored": "2026-11-20",
+      "created_utc": "2026-11-22T15:00:16.867Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-04",
+      "ctx": "{\"transactionCode\":\"TX-2026-000066\",\"khataId\":\"6ad4d14206a04fb39edcaa98\",\"consumerType\":\"BOSS\",\"consumerId\":\"6ad4d14206a04fb39edcaa9a\",\"consumerNameSnapshot\":\"Santosh\",\"consumerContextSnapshot\":\"Siddha Global • Boss\",\"itemId\":\"6ad50236eb7acc889231a0f7\",\"itemNameSnapshot\":\"Tea\",\"servingLabel\":\"Milk\",\"quantity\":1,\"totalPaisa\":2000,\"businessDate\":\"2026-11-20\",\"createdAt\":\"2026-11-22T15:00:16.867Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b030384c00a98974c3df250",
+      "field": "businessDate",
+      "stored": "2026-11-20",
+      "created_utc": "2026-11-22T15:00:20.542Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-04",
+      "ctx": "{\"transactionCode\":\"TX-2026-000067\",\"khataId\":\"6ad4d14206a04fb39edcaa98\",\"consumerType\":\"BOSS\",\"consumerId\":\"6ad4d14206a04fb39edcaa9a\",\"consumerNameSnapshot\":\"Santosh\",\"consumerContextSnapshot\":\"Siddha Global • Boss\",\"itemId\":\"6ad50231eb7acc889231a0b0\",\"itemNameSnapshot\":\"Chicken Momo\",\"servingLabel\":\"Full Plate\",\"quantity\":1,\"totalPaisa\":12000,\"businessDate\":\"2026-11-20\",\"createdAt\":\"2026-11-22T15:00:20.542Z\"}"
+    }
+  ],
+  "D_examples": [
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b0284d4c47baab695f4703c",
+      "field": "businessDate",
+      "stored": "2026-11-21",
+      "created_utc": "2026-11-22T05:59:48.262Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-05",
+      "ctx": "{\"transactionCode\":\"TX-2026-000047\",\"khataId\":\"6ad4d14606a04fb39edcaac7\",\"consumerType\":\"BOSS\",\"consumerId\":\"6ad4d14706a04fb39edcaac9\",\"consumerNameSnapshot\":\"Srijana Mam\",\"consumerContextSnapshot\":\"Sunlight • Boss\",\"itemId\":\"6ad50236eb7acc889231a0f7\",\"itemNameSnapshot\":\"Tea\",\"servingLabel\":\"Milk\",\"quantity\":5,\"totalPaisa\":10000,\"businessDate\":\"2026-11-21\",\"createdAt\":\"2026-11-22T05:59:48.262Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b028610c47baab695f47179",
+      "field": "businessDate",
+      "stored": "2026-10-13",
+      "created_utc": "2026-11-22T06:05:04.380Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-06-27",
+      "ctx": "{\"transactionCode\":\"TX-2026-000049\",\"khataId\":\"6ad4d14606a04fb39edcaac7\",\"consumerType\":\"BOSS\",\"consumerId\":\"6ad4d14706a04fb39edcaac9\",\"consumerNameSnapshot\":\"Srijana Mam\",\"consumerContextSnapshot\":\"Sunlight • Boss\",\"itemId\":\"6ad50236eb7acc889231a0f7\",\"itemNameSnapshot\":\"Tea\",\"servingLabel\":\"Milk\",\"quantity\":2,\"totalPaisa\":4000,\"businessDate\":\"2026-10-13\",\"createdAt\":\"2026-11-22T06:05:04.380Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b028611c47baab695f47187",
+      "field": "businessDate",
+      "stored": "2026-10-14",
+      "created_utc": "2026-11-22T06:05:05.794Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-06-28",
+      "ctx": "{\"transactionCode\":\"TX-2026-000050\",\"khataId\":\"6ad4d14606a04fb39edcaac7\",\"consumerType\":\"BOSS\",\"consumerId\":\"6ad4d14706a04fb39edcaac9\",\"consumerNameSnapshot\":\"Srijana Mam\",\"consumerContextSnapshot\":\"Sunlight • Boss\",\"itemId\":\"6ad50236eb7acc889231a0f7\",\"itemNameSnapshot\":\"Tea\",\"servingLabel\":\"Milk\",\"quantity\":3,\"totalPaisa\":6000,\"businessDate\":\"2026-10-14\",\"createdAt\":\"2026-11-22T06:05:05.794Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b028a90c47baab695f473a6",
+      "field": "businessDate",
+      "stored": "2026-11-20",
+      "created_utc": "2026-11-22T06:24:16.334Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-04",
+      "ctx": "{\"transactionCode\":\"TX-2026-000052\",\"khataId\":\"6ad4d14e06a04fb39edcab01\",\"consumerType\":\"STAFF\",\"consumerId\":\"6ad4d14f06a04fb39edcab0d\",\"consumerNameSnapshot\":\"Rebecca Grand\",\"consumerContextSnapshot\":\"Grand • Office pool\",\"itemId\":\"6ad50236eb7acc889231a0f7\",\"itemNameSnapshot\":\"Tea\",\"servingLabel\":\"Milk\",\"quantity\":1,\"totalPaisa\":2000,\"businessDate\":\"2026-11-20\",\"createdAt\":\"2026-11-22T06:24:16.334Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b03036ec00a98974c3df1e8",
+      "field": "businessDate",
+      "stored": "2026-11-20",
+      "created_utc": "2026-11-22T14:59:58.233Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-04",
+      "ctx": "{\"transactionCode\":\"TX-2026-000060\",\"khataId\":\"6ad4d14b06a04fb39edcaae9\",\"consumerType\":\"BOSS\",\"consumerId\":\"6ad4d14c06a04fb39edcaaeb\",\"consumerNameSnapshot\":\"Kedar Sir\",\"consumerContextSnapshot\":\"HK Manpower • Boss\",\"itemId\":\"6b002f21b7872bb0ec8af125\",\"itemNameSnapshot\":\"Chola murai\",\"servingLabel\":\"Full Plate\",\"quantity\":1,\"totalPaisa\":5000,\"businessDate\":\"2026-11-20\",\"createdAt\":\"2026-11-22T14:59:58.233Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b030371c00a98974c3df1f7",
+      "field": "businessDate",
+      "stored": "2026-11-20",
+      "created_utc": "2026-11-22T15:00:01.126Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-04",
+      "ctx": "{\"transactionCode\":\"TX-2026-000061\",\"khataId\":\"6ad4d15106a04fb39edcab1e\",\"consumerType\":\"INDIVIDUAL\",\"consumerId\":\"6ad4d15106a04fb39edcab1e\",\"consumerNameSnapshot\":\"Bibek Bhai\",\"consumerContextSnapshot\":\"Individual\",\"itemId\":\"6ad50236eb7acc889231a0f7\",\"itemNameSnapshot\":\"Tea\",\"servingLabel\":\"Milk\",\"quantity\":1,\"totalPaisa\":2000,\"businessDate\":\"2026-11-20\",\"createdAt\":\"2026-11-22T15:00:01.126Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b030374c00a98974c3df204",
+      "field": "businessDate",
+      "stored": "2026-11-20",
+      "created_utc": "2026-11-22T15:00:04.213Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-04",
+      "ctx": "{\"transactionCode\":\"TX-2026-000062\",\"khataId\":\"6ad4d15106a04fb39edcab1e\",\"consumerType\":\"INDIVIDUAL\",\"consumerId\":\"6ad4d15106a04fb39edcab1e\",\"consumerNameSnapshot\":\"Bibek Bhai\",\"consumerContextSnapshot\":\"Individual\",\"itemId\":\"6ad5023aeb7acc889231a12a\",\"itemNameSnapshot\":\"Surya\",\"servingLabel\":\"Per Piece\",\"quantity\":1,\"totalPaisa\":2500,\"businessDate\":\"2026-11-20\",\"createdAt\":\"2026-11-22T15:00:04.213Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b030377c00a98974c3df213",
+      "field": "businessDate",
+      "stored": "2026-11-20",
+      "created_utc": "2026-11-22T15:00:07.400Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-04",
+      "ctx": "{\"transactionCode\":\"TX-2026-000063\",\"khataId\":\"6ad4d14506a04fb39edcaab8\",\"consumerType\":\"STAFF\",\"consumerId\":\"6ad4d14506a04fb39edcaaba\",\"consumerNameSnapshot\":\"Asmit\",\"consumerContextSnapshot\":\"Sharon • Office pool\",\"itemId\":\"6b002f21b7872bb0ec8af125\",\"itemNameSnapshot\":\"Chola murai\",\"servingLabel\":\"Full Plate\",\"quantity\":1,\"totalPaisa\":5000,\"businessDate\":\"2026-11-20\",\"createdAt\":\"2026-11-22T15:00:07.400Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b03037ac00a98974c3df222",
+      "field": "businessDate",
+      "stored": "2026-11-20",
+      "created_utc": "2026-11-22T15:00:10.163Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-04",
+      "ctx": "{\"transactionCode\":\"TX-2026-000064\",\"khataId\":\"6ad4d15206a04fb39edcab27\",\"consumerType\":\"INDIVIDUAL\",\"consumerId\":\"6ad4d15206a04fb39edcab27\",\"consumerNameSnapshot\":\"Prashant Bhattarai\",\"consumerContextSnapshot\":\"Individual\",\"itemId\":\"6ad5023aeb7acc889231a126\",\"itemNameSnapshot\":\"Sikhar Ice\",\"servingLabel\":\"Per Piece\",\"quantity\":1,\"totalPaisa\":2000,\"businessDate\":\"2026-11-20\",\"createdAt\":\"2026-11-22T15:00:10.163Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b03037dc00a98974c3df22f",
+      "field": "businessDate",
+      "stored": "2026-11-20",
+      "created_utc": "2026-11-22T15:00:13.150Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-04",
+      "ctx": "{\"transactionCode\":\"TX-2026-000065\",\"khataId\":\"6ad4d15206a04fb39edcab2d\",\"consumerType\":\"INDIVIDUAL\",\"consumerId\":\"6ad4d15206a04fb39edcab2d\",\"consumerNameSnapshot\":\"Dipak Tiwari\",\"consumerContextSnapshot\":\"Individual\",\"itemId\":\"6ad5023aeb7acc889231a12a\",\"itemNameSnapshot\":\"Surya\",\"servingLabel\":\"Per Piece\",\"quantity\":2,\"totalPaisa\":5000,\"businessDate\":\"2026-11-20\",\"createdAt\":\"2026-11-22T15:00:13.150Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b030380c00a98974c3df240",
+      "field": "businessDate",
+      "stored": "2026-11-20",
+      "created_utc": "2026-11-22T15:00:16.867Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-04",
+      "ctx": "{\"transactionCode\":\"TX-2026-000066\",\"khataId\":\"6ad4d14206a04fb39edcaa98\",\"consumerType\":\"BOSS\",\"consumerId\":\"6ad4d14206a04fb39edcaa9a\",\"consumerNameSnapshot\":\"Santosh\",\"consumerContextSnapshot\":\"Siddha Global • Boss\",\"itemId\":\"6ad50236eb7acc889231a0f7\",\"itemNameSnapshot\":\"Tea\",\"servingLabel\":\"Milk\",\"quantity\":1,\"totalPaisa\":2000,\"businessDate\":\"2026-11-20\",\"createdAt\":\"2026-11-22T15:00:16.867Z\"}"
+    },
+    {
+      "collection": "consumptiontransactions",
+      "id": "6b030384c00a98974c3df250",
+      "field": "businessDate",
+      "stored": "2026-11-20",
+      "created_utc": "2026-11-22T15:00:20.542Z",
+      "created_ad": "2026-11-22",
+      "candidate_bs": "2083-08-04",
+      "ctx": "{\"transactionCode\":\"TX-2026-000067\",\"khataId\":\"6ad4d14206a04fb39edcaa98\",\"consumerType\":\"BOSS\",\"consumerId\":\"6ad4d14206a04fb39edcaa9a\",\"consumerNameSnapshot\":\"Santosh\",\"consumerContextSnapshot\":\"Siddha Global • Boss\",\"itemId\":\"6ad50231eb7acc889231a0b0\",\"itemNameSnapshot\":\"Chicken Momo\",\"servingLabel\":\"Full Plate\",\"quantity\":1,\"totalPaisa\":12000,\"businessDate\":\"2026-11-20\",\"createdAt\":\"2026-11-22T15:00:20.542Z\"}"
+    }
+  ]
+}

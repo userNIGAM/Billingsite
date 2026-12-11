@@ -208,7 +208,8 @@ function AddStaffModal({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
-  const [billingResponsibility, setBillingResponsibility] = useState<'OFFICE' | 'SELF'>('OFFICE');
+  // No implicit default: choosing OFFICE is an explicit liability decision.
+  const [billingResponsibility, setBillingResponsibility] = useState<'' | 'OFFICE' | 'SELF'>('');
   const [openingBalance, setOpeningBalance] = useState('0');
   const [startDate, setStartDate] = useState('');
   const [notes, setNotes] = useState('');
@@ -218,6 +219,10 @@ function AddStaffModal({
   async function save() {
     if (!name.trim()) {
       setError('A name is required.');
+      return;
+    }
+    if (!billingResponsibility) {
+      setError("Choose who pays for this staff member's orders.");
       return;
     }
     setSaving(true);
@@ -268,9 +273,11 @@ function AddStaffModal({
         <Input label="Address" value={address} onChange={(e) => setAddress(e.target.value)} />
         <Select
           label="Who pays for this staff member's orders?"
+          required
           value={billingResponsibility}
-          onChange={(event) => setBillingResponsibility(event.target.value as 'OFFICE' | 'SELF')}
+          onChange={(event) => setBillingResponsibility(event.target.value as '' | 'OFFICE' | 'SELF')}
         >
+          <option value="">Choose who pays…</option>
           <option value="OFFICE">Office pays</option>
           <option value="SELF">Staff pays personally; bill shows the office</option>
         </Select>

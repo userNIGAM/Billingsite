@@ -107,7 +107,6 @@ export default function NewKhataPage() {
         ...(type === 'OFFICE'
           ? {
               billingMode,
-              defaultStaffBillingResponsibility: 'OFFICE' as const,
               initialBosses: hasBoss
                 ? [
                     {
